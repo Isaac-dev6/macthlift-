@@ -23,9 +23,7 @@ export function CopyButton({ text }: { text: string }) {
       type="button"
       onClick={copy}
       data-copy={text}
-      className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full px-4 text-base font-bold transition active:scale-95 ${
-        copied ? "bg-accent text-ink" : "bg-white/[0.08] text-fg hover:bg-white/[0.12]"
-      }`}
+      className={`ml-pill min-h-11 shrink-0 transition active:scale-95 ${copied ? "!bg-accent !text-ink" : "hover:border-accent/50"}`}
     >
       <Icon name={copied ? "check" : "copy"} className="size-4" strokeWidth={2.5} />
       <span data-label>{copied ? t("copied") : t("copy")}</span>

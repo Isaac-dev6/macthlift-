@@ -1,43 +1,38 @@
 @import "tailwindcss";
 
 /*
- * Design tokens: change the look of the whole app here.
- * One accent only (electric lime). Red is reserved for problems.
+ * MatchLift design tokens (colours chosen by the owner).
+ * Components below are the WIT site's components (tag, two-tone title, pill CTA,
+ * cards, dot band, rail, FAQ) adapted to a dark theme and a lime accent.
  */
 @theme {
-  --color-ink: #050506;
-  --color-surface: #111113;
-  --color-surface-2: #1a1a1d;
-  --color-line: #27272b;
-  --color-fg: #f6f6f4;
-  --color-muted: #9d9da5;
-  --color-accent: #c8ff2e;
-  --color-accent-strong: #d9ff6b;
-  --color-good: #c8ff2e;
-  --color-bad: #ff5b4f;
+  --color-ink: #0a0a0b; /* background */
+  --color-surface: #16181d; /* cards */
+  --color-surface-2: #1e2128; /* raised parts inside cards */
+  --color-line: #2a2e37;
+  --color-fg: #ffffff;
+  --color-muted: #9ca3af;
+  --color-accent: #c6ff3e;
+  --color-accent-strong: #d6ff74;
+  --color-good: #c6ff3e;
+  --color-bad: #ff4d4d;
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "SF Pro Display", "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-mont), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-gmono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --animate-fade-up: fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   --animate-gauge: gauge 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-spin-slow: spin 2.4s linear infinite;
-  --animate-pulse-soft: pulse-soft 1.6s ease-in-out infinite;
 
   @keyframes fade-up {
     from {
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(22px);
     }
   }
   @keyframes gauge {
     from {
       stroke-dashoffset: 100;
-    }
-  }
-  @keyframes pulse-soft {
-    50% {
-      opacity: 0.45;
     }
   }
 }
@@ -53,15 +48,331 @@ body {
   background: var(--color-ink);
   color: var(--color-fg);
   font-family: var(--font-sans);
+  letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
-  /* Tilted cards and glows must never create a sideways scroll on phones. */
   overflow-x: clip;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 2px;
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Background textures ---------- */
+
+/* Film grain over the whole page (WIT .wb-grain). */
+.ml-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Dot grid band, faded at top and bottom (WIT .p-band--well). */
+.ml-dots {
+  background: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.08) 1px, transparent 1.4px) 0 0 / 22px 22px;
+  mask-image: linear-gradient(transparent, #000 120px calc(100% - 120px), transparent);
+}
+
+/* Perspective grid + lime lamp behind a hero. */
+.ml-hero-bg {
+  position: absolute;
+  inset: -1rem -1.25rem auto;
+  height: 30rem;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ml-hero-bg::before {
+  content: "";
+  position: absolute;
+  inset: 35% -50% -40%;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  transform: perspective(420px) rotateX(58deg);
+  mask-image: radial-gradient(60% 70% at 50% 30%, #000 30%, transparent 80%);
+}
+.ml-hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 55% 45% at 50% 0, rgb(198 255 62 / 0.16), transparent 70%);
+}
+
+/* ---------- Tag: recessed track + raised pill (WIT .p-tag) ---------- */
+
+.ml-tag {
+  display: inline-flex;
+  max-width: 100%;
+  border-radius: 999px;
+  padding: 4px;
+  background: linear-gradient(#060607, #0c0d0f 58%, #111317);
+  box-shadow:
+    inset 0 2px 3px rgb(0 0 0 / 0.6),
+    inset 0 -1px rgb(255 255 255 / 0.05),
+    0 1px rgb(255 255 255 / 0.04);
+}
+.ml-tag > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 999px;
+  padding: 0.45rem 1.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #e5e7eb;
+  background: linear-gradient(#23262e, #1a1c22);
+  box-shadow:
+    0 1px 1px rgb(0 0 0 / 0.4),
+    0 2px 5px rgb(0 0 0 / 0.35),
+    0 6px 14px -6px rgb(0 0 0 / 0.7),
+    inset 0 1px rgb(255 255 255 / 0.08);
+}
+.ml-tag--accent > span {
+  color: var(--color-accent);
+}
+.ml-tag--bad > span {
+  color: var(--color-bad);
+}
+
+/* ---------- Two-tone title (WIT .p-title) ---------- */
+
+.ml-title {
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+  font-size: clamp(1.75rem, 8vw, 2.2rem);
+  text-wrap: balance;
+}
+.ml-title > span {
+  display: block;
+}
+.ml-title > span + span {
+  color: var(--color-muted);
+}
+
+.ml-lead {
+  color: var(--color-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Small uppercase mono labels (WIT .p-mono), never below 13px. */
+.ml-mono {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.8rem;
+}
+
+/* ---------- Cards ---------- */
+
+.ml-card {
+  background: var(--color-surface);
+  border: 1px solid rgb(255 255 255 / 0.06);
+  border-radius: 28px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.3),
+    0 20px 40px -28px rgb(0 0 0 / 0.9);
+}
+
+/* Glowing panel (WIT .p-panel), lime or red. */
+.ml-panel {
+  position: relative;
+  overflow: clip;
+  background: linear-gradient(180deg, #1a1d23, var(--color-surface) 40%);
+  border-radius: 30px;
+  box-shadow:
+    0 0 0 1px rgb(198 255 62 / 0.14),
+    0 0 30px rgb(198 255 62 / 0.06),
+    0 18px 36px -14px rgb(0 0 0 / 0.6),
+    0 70px 120px -40px rgb(0 0 0 / 0.75);
+}
+.ml-panel--bad {
+  box-shadow:
+    0 0 0 1px rgb(255 77 77 / 0.22),
+    0 0 30px rgb(255 77 77 / 0.07),
+    0 18px 36px -14px rgb(0 0 0 / 0.6);
+}
+
+/* Small chip (WIT .p-pill). */
+.ml-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 2.2rem;
+  border-radius: 999px;
+  padding: 0 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-fg);
+  background: var(--color-surface-2);
+  border: 1px solid rgb(255 255 255 / 0.09);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.3),
+    inset 0 1px rgb(255 255 255 / 0.05);
+}
+
+/* Round icon button (WIT header buttons, FAQ +). */
+.ml-round {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: var(--color-surface);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+}
+
+/* ---------- Pill CTA with spinning light ring (WIT .p-cta) ---------- */
+
+@property --cta-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes ml-cta-spin {
+  to {
+    --cta-a: 360deg;
+  }
+}
+
+.ml-cta {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: 100%;
+  min-height: 3.6rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.ml-cta:active {
+  transform: scale(0.98);
+}
+.ml-cta__bg,
+.ml-cta__ring {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.ml-cta__bg {
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(220deg, #e2ff95, #c6ff3e 45%, #a3d92a);
+  box-shadow:
+    -21px 16px 10px rgb(198 255 62 / 0.03),
+    -12px 9px 9px rgb(198 255 62 / 0.08),
+    -5px 4px 6px rgb(198 255 62 / 0.14),
+    0 16px 34px -12px rgb(198 255 62 / 0.5);
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.ml-cta__ring {
+  inset: 2px;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--cta-a),
+    transparent 0deg,
+    rgb(255 255 255 / 0.95) 40deg,
+    transparent 80deg,
+    transparent 180deg,
+    rgb(255 255 255 / 0.4) 230deg,
+    transparent 270deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box exclude,
+    linear-gradient(#fff 0 0);
+  animation: ml-cta-spin 4.5s linear infinite;
+}
+.ml-cta:hover .ml-cta__bg {
+  transform: scale(1.03);
+}
+.ml-cta--dark {
+  color: var(--color-fg);
+}
+.ml-cta--dark .ml-cta__bg {
+  background: linear-gradient(220deg, #2e323b, #16181d);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.08),
+    -5px 4px 6px rgb(0 0 0 / 0.3),
+    0 16px 30px -14px rgb(0 0 0 / 0.8);
+}
+.ml-cta--light {
+  color: var(--color-fg);
+}
+.ml-cta--light .ml-cta__bg {
+  background: var(--color-surface);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.12),
+    0 6px 16px -8px rgb(0 0 0 / 0.6);
+}
+.ml-cta--light .ml-cta__ring {
+  display: none;
+}
+.ml-cta:disabled,
+.ml-cta[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+.ml-cta:disabled .ml-cta__ring {
+  display: none;
+}
+
+/* ---------- Horizontal rail of cards (WIT .p-rail) ---------- */
+
+.ml-rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  margin-inline: -1.25rem;
+  padding: 4px 1.25rem 22px;
+  scroll-padding-inline: 1.25rem;
+}
+.ml-rail::-webkit-scrollbar {
+  display: none;
+}
+.ml-rail > * {
+  flex: 0 0 80%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* ---------- FAQ accordion (WIT FAQ) ---------- */
+
+.ml-faq summary {
+  list-style: none;
+  cursor: pointer;
+}
+.ml-faq summary::-webkit-details-marker {
+  display: none;
+}
+.ml-faq[open] .ml-faq__plus {
+  transform: rotate(45deg);
 }
 
 @media (prefers-reduced-motion: reduce) {

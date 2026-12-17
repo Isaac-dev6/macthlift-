@@ -10,7 +10,9 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
 
   return (
     <LegalPage
-      title={t("title")}
+      tag={t("title")}
+      heading={t("heading")}
+      heading2={t("heading2")}
       draft={t("draft")}
       sections={[
         { title: t("whatTitle"), body: t("whatText") },

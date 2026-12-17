@@ -80,7 +80,7 @@ export function ScoreGauge({
         <line x1={t1x} y1={t1y} x2={t2x} y2={t2y} stroke="var(--color-fg)" strokeWidth="3" strokeLinecap="round" />
       </svg>
       <div className="absolute inset-x-0 top-[30%] flex flex-col items-center">
-        <span className={`${s.num} leading-none font-black tracking-[-0.06em] tabular-nums`}>{value}</span>
+        <span className={`${s.num} leading-none font-extrabold tracking-[-0.07em] tabular-nums`}>{value}</span>
         <span className={`${s.unit} mt-1 font-bold text-muted`}>{unit}</span>
       </div>
     </div>

@@ -5,6 +5,8 @@ const PATHS = {
   plus: <path d="M12 5v14M5 12h14" />,
   arrowRight: <path d="M5 12h14M13 5l7 7-7 7" />,
   arrowLeft: <path d="M19 12H5M11 19l-7-7 7-7" />,
+  arrowUpRight: <path d="M7 17 17 7M8 7h9v9" />,
+  swipe: <path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4" />,
   lock: (
     <>
       <rect x="4" y="11" width="16" height="10" rx="2.5" />

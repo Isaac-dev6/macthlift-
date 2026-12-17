@@ -8,7 +8,11 @@
     "switchLanguageLabel": "Switch to French",
     "privacy": "Privacy",
     "terms": "Terms and legal notice",
-    "home": "Home"
+    "home": "Home",
+    "footerTagline": "Your dating profile coach.",
+    "footerInfo": "Information",
+    "footerCopy": "© 2026 MatchLift (working name)",
+    "swipe": "Swipe the cards"
   },
   "home": {
     "title": "Your profile is costing you matches.",
@@ -25,7 +29,7 @@
     "beforeTag2": "Empty bio",
     "afterTag1": "Keep",
     "afterTag2": "Bio with a hook",
-    "discoverTitle": "What you'll find out",
+    "discoverTitle": "What you'll find out.",
     "discover1": "Photos to keep or delete",
     "discover1Text": "Every photo judged, no sugar-coating.",
     "discover2": "The right order",
@@ -34,9 +38,15 @@
     "discover3Text": "Three styles, ready to copy.",
     "discover4": "Your opening lines",
     "discover4Text": "10 messages to start the conversation.",
-    "exampleTitle": "Sample result",
+    "exampleTitle": "Sample result.",
     "judgeNote": "We judge your photos, their order and your bio. Never your looks.",
-    "finalTitle": "Ready to see what's holding you back?"
+    "finalTitle": "Ready to see what's holding you back?",
+    "discoverTag": "The diagnosis",
+    "discoverTitle2": "Four answers, no fluff.",
+    "exampleTag": "Example",
+    "exampleTitle2": "One score, two mistakes.",
+    "finalTag": "Free to start",
+    "visualTag": "Before / after"
   },
   "questions": {
     "title": "A few questions",
@@ -77,8 +87,8 @@
     "finish": "Go to photos"
   },
   "upload": {
-    "title": "Show us your profile",
-    "subtitle": "Screenshots or your photos directly. We handle the rest.",
+    "title": "Show us your profile.",
+    "subtitle": "Screenshots or your photos directly, in your profile's order.",
     "guideTitle": "What we need",
     "guide1": "Your profile",
     "guide2": "Your photos",
@@ -96,7 +106,9 @@
     "guide1Text": "Screenshots, in order",
     "guide2Text": "All the ones on it",
     "guide3Text": "And your prompts",
-    "privacy": "Private. Your photos are deleted after 7 days. Never shared, never sold."
+    "privacy": "Private. Your photos are deleted after 7 days. Never shared, never sold.",
+    "tag": "Your screenshots",
+    "title2": "We handle the rest."
   },
   "analyzing": {
     "eyebrow": "Analyzing",
@@ -116,24 +128,27 @@
     "title": "Your score",
     "outOf": "/100",
     "scoreHint": "We rate how your profile is put together, not your looks.",
-    "errorsTitle": "The 2 mistakes holding your profile back",
-    "lockedTitle": "In your full diagnosis",
+    "errorsTitle": "The 2 mistakes",
+    "lockedTitle": "What you unlock.",
     "locked1": "A ranking of every photo",
     "locked2": "Which photos to keep and which to delete",
     "locked3": "The recommended order",
     "locked4": "Your bio rewritten in 3 styles",
     "locked5": "10 ready-to-send openers",
     "locked6": "Your action plan",
-    "lockedBadge": "Locked",
     "unlockCta": "Unlock my full diagnosis",
     "target": "A strong profile: 80 and up",
     "impact": "Estimated impact",
     "impactHigh": "High",
-    "impactMedium": "Medium"
+    "impactMedium": "Medium",
+    "errorsTag": "Free diagnosis",
+    "errorsTitle2": "holding your profile back.",
+    "errorLabel": "Mistake {n}",
+    "lockedTag": "Full diagnosis",
+    "lockedTitle2": "Everything to fix your profile."
   },
   "unlock": {
-    "title": "Unlock my full diagnosis",
-    "subtitle": "Everything you need to fix your profile, step by step.",
+    "title": "Unlock your diagnosis.",
     "includesTitle": "What you unlock",
     "emailLabel": "Your email",
     "emailPlaceholder": "you@example.com",
@@ -143,27 +158,41 @@
     "demoNote": "Demo: no payment. The button takes you straight to the full diagnosis.",
     "secureNote": "Payment secured by a specialist provider. We never see your card.",
     "errorEmail": "Enter a valid email address.",
-    "errorWaiver": "Tick the box to continue."
+    "errorWaiver": "Tick the box to continue.",
+    "tag": "Full diagnosis",
+    "title2": "Everything to fix your profile."
   },
   "report": {
-    "title": "Your full diagnosis",
+    "title": "Your full diagnosis.",
     "subscoresTitle": "Score breakdown",
-    "photosTitle": "Your photos, ranked",
+    "photosTitle": "Your photos, ranked.",
     "photosHint": "In the real version, your own thumbnails appear here.",
     "keep": "Keep",
     "remove": "Delete",
-    "rank": "#{rank}",
-    "orderTitle": "Recommended order",
-    "biosTitle": "Your bio, 3 styles",
-    "openersTitle": "10 openers",
-    "planTitle": "Your action plan",
+    "orderTitle": "The right order.",
+    "biosTitle": "Your bio, 3 styles.",
+    "openersTitle": "10 opening lines.",
+    "planTitle": "Your action plan.",
     "copy": "Copy",
     "copied": "Copied",
     "saveTitle": "Keep this link",
     "saveText": "Your diagnosis stays available for 90 days with your secret link. We also email it to you.",
     "orderHint": "Left to right, as it will appear on your profile.",
     "toAdd": "To add",
-    "scoreTitle": "Your score"
+    "tag": "Full diagnosis",
+    "title2": "Here's how to fix your profile.",
+    "photosTag": "Photos",
+    "photosTitle2": "Best to worst.",
+    "orderTag": "Order",
+    "orderTitle2": "Your best photo first.",
+    "biosTag": "Bio",
+    "biosTitle2": "Pick, copy, paste.",
+    "openersTag": "Messages",
+    "openersTitle2": "Ready to send.",
+    "planTag": "Plan",
+    "planTitle2": "Tick as you go.",
+    "photosKeep": "{n} to keep",
+    "photosRemove": "{n} to delete"
   },
   "deleteData": {
     "photos": "Delete my photos now",
@@ -182,7 +211,9 @@
     "deleteTitle": "Delete everything, right now",
     "deleteText": "On your diagnosis there are two buttons: \"Delete my photos now\" and \"Delete my whole analysis\". Deletion is immediate.",
     "whereTitle": "Where your data lives",
-    "whereText": "On servers in the European Union, in private storage. Photo metadata (including GPS location) is removed before upload."
+    "whereText": "On servers in the European Union, in private storage. Photo metadata (including GPS location) is removed before upload.",
+    "heading": "Your data.",
+    "heading2": "Our commitments."
   },
   "terms": {
     "title": "Terms and legal notice",
@@ -196,7 +227,9 @@
     "withdrawalTitle": "Right of withdrawal",
     "withdrawalText": "The full diagnosis is digital content delivered immediately. By ticking the box before payment, you waive your 14-day right of withdrawal.",
     "ageTitle": "Minimum age",
-    "ageText": "The service is for people aged 18 or over."
+    "ageText": "The service is for people aged 18 or over.",
+    "heading": "The rules.",
+    "heading2": "In plain words."
   },
   "errors": {
     "notFoundTitle": "Page not found",

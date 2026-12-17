@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
-import { ButtonLink, buttonStyles, PageTitle } from "@/components/ui";
+import { CtaLayers, ctaClass, CtaLink, SectionHead } from "@/components/ui";
 
 export default function ErrorPage({ error, retry }: { error: Error & { digest?: string }; retry: () => void }) {
   const t = useTranslations("errors");
@@ -13,13 +13,14 @@ export default function ErrorPage({ error, retry }: { error: Error & { digest?: 
 
   return (
     <div className="space-y-3 pt-10 pb-6">
-      <PageTitle title={t("errorTitle")} subtitle={t("errorText")} />
-      <button type="button" onClick={() => retry()} className={buttonStyles.primary}>
+      <SectionHead tag="Oups" tone="bad" first={t("errorTitle")} lead={t("errorText")} as="h1" />
+      <button type="button" onClick={() => retry()} className={ctaClass()}>
+        <CtaLayers />
         {t("retry")}
       </button>
-      <ButtonLink href="/" variant="secondary">
+      <CtaLink href="/" variant="light" icon={null}>
         {t("home")}
-      </ButtonLink>
+      </CtaLink>
     </div>
   );
 }

@@ -8,7 +8,9 @@ export default async function TermsPage({ params }: PageProps<"/[locale]/terms">
 
   return (
     <LegalPage
-      title={t("title")}
+      tag={t("title")}
+      heading={t("heading")}
+      heading2={t("heading2")}
       draft={t("draft")}
       sections={[
         { title: t("publisherTitle"), body: t("publisherText") },

@@ -29,6 +29,7 @@ const browser = await chromium.launch();
 const context = await browser.newContext({ ...devices["iPhone 13"] });
 const states = [];
 let css = "";
+let htmlClass = "";
 
 /** Serialises the page body, rewriting links to #state ids and tagging interactive bits. */
 async function capture(page, id, kind, extra = {}) {
@@ -85,7 +86,17 @@ for (const locale of LOCALES) {
   await go("");
   if (!css) {
     const hrefs = await page.$$eval('link[rel="stylesheet"]', (ls) => ls.map((l) => l.href));
-    for (const href of hrefs) css += await (await fetch(href)).text();
+    for (const href of hrefs) {
+      let sheet = await (await fetch(href)).text();
+      // Inline the self-hosted fonts so the single file needs nothing else.
+      for (const [, url] of sheet.matchAll(/url\(([^)]+\.woff2)\)/g)) {
+        const bytes = Buffer.from(await (await fetch(new URL(url.replace(/["']/g, ""), href))).arrayBuffer());
+        sheet = sheet.replaceAll(url, `data:font/woff2;base64,${bytes.toString("base64")}`);
+      }
+      css += sheet;
+    }
+    // Keep the font variables the layout sets on <html>.
+    htmlClass = await page.evaluate(() => document.documentElement.className);
   }
   await capture(page, `${locale}-home`, "page");
 
@@ -187,8 +198,8 @@ const runtime = `
       const label = span.textContent;
       navigator.clipboard?.writeText(copy.dataset.text).then(() => {
         span.textContent = S[lang(sectionOf(copy).dataset.state)].copied;
-        copy.classList.add('bg-accent', 'text-ink');
-        setTimeout(() => { span.textContent = label; copy.classList.remove('bg-accent', 'text-ink'); }, 1800);
+        copy.classList.add('!bg-accent', '!text-ink');
+        setTimeout(() => { span.textContent = label; copy.classList.remove('!bg-accent', '!text-ink'); }, 1800);
       }).catch(() => {});
       return;
     }
@@ -222,7 +233,7 @@ const runtime = `
       }
       for (const f of [...e.target.files].slice(0, s.maxImages - grid.children.length)) {
         const li = document.createElement('li');
-        li.className = 'relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 bg-surface-2';
+        li.className = 'relative aspect-[3/4] overflow-hidden rounded-[20px] border border-white/10 bg-surface-2';
         const img = document.createElement('img');
         img.src = URL.createObjectURL(f); img.alt = ''; img.className = 'size-full object-cover';
         li.append(img); grid.append(li);
@@ -230,7 +241,7 @@ const runtime = `
       const n = grid.children.length;
       const count = sec.querySelector('[data-act=count]');
       count.textContent = count.textContent.replace(/^\\d+/, n);
-      sec.querySelector('[data-act=upload-submit]').textContent = n ? s.submit : s.submitDemo;
+      sec.querySelector('[data-act=upload-submit] [data-label]').textContent = n ? s.submit : s.submitDemo;
       e.target.value = '';
     }
   });
@@ -261,12 +272,12 @@ const runtime = `
 const hot = `<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>`;
 
 const doc = `<!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="${htmlClass}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MatchLift, aperçu de l'étape 1.5 (design)</title>
-<meta name="claude:search" content="Clickable mobile preview of MatchLift, a dating-profile review app, in French and English. You tap through the whole journey: home, questions, photo upload, analysis, free score, unlock screen and full report. Dark premium design with electric lime accents, profile-card visuals and a large score gauge. All data is made up.">
+<title>MatchLift, aperçu de l'étape 1.6 (design)</title>
+<meta name="claude:search" content="Clickable mobile preview of MatchLift, a dating-profile review app, in French and English. You tap through the whole journey: home, questions, photo upload, analysis, free score, unlock screen and full report. Near-black design with lime accents, Montserrat type, pill buttons, recessed section tags, swipeable card rails and a large score gauge. All data is made up.">
 <style>${css}
 section[hidden]{display:none!important}
 </style>

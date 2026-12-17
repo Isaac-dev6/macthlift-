@@ -2,115 +2,151 @@ import type { ComponentProps, ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { Icon, type IconName } from "./Icon";
 
-const base =
-  "flex w-full items-center justify-center gap-2 rounded-2xl px-4 text-center font-bold tracking-tight transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-35 disabled:shadow-none";
+/*
+ * Shared building blocks, modelled on the WIT site's components
+ * (see the .ml-* classes in src/app/globals.css).
+ */
 
-export const buttonStyles = {
-  /** The one big action of the screen. */
-  primary: `${base} min-h-16 bg-accent text-lg text-ink shadow-[0_12px_40px_-12px_rgb(200_255_46/0.65)] hover:bg-accent-strong`,
-  secondary: `${base} min-h-14 border border-line bg-surface text-lg text-fg hover:bg-surface-2`,
-  ghost: `${base} min-h-12 text-base font-semibold text-muted hover:text-fg`,
-};
+type CtaVariant = "lime" | "dark" | "light";
 
-type Variant = keyof typeof buttonStyles;
+export function ctaClass(variant: CtaVariant = "lime") {
+  return variant === "lime" ? "ml-cta" : `ml-cta ml-cta--${variant}`;
+}
 
-export function ButtonLink({
-  variant = "primary",
+/** Background + spinning ring of a pill CTA. Put it first inside the button or link. */
+export function CtaLayers() {
+  return (
+    <>
+      <span aria-hidden className="ml-cta__bg" />
+      <span aria-hidden className="ml-cta__ring" />
+    </>
+  );
+}
+
+/** Big pill link, WIT style: label + ↗ arrow. */
+export function CtaLink({
+  variant = "lime",
+  icon = "arrowUpRight",
   className = "",
-  arrow = false,
   children,
   ...props
-}: ComponentProps<typeof Link> & { variant?: Variant; arrow?: boolean }) {
+}: ComponentProps<typeof Link> & { variant?: CtaVariant; icon?: IconName | null }) {
   return (
-    <Link {...props} className={`${buttonStyles[variant]} ${className}`}>
-      {children}
-      {arrow ? <Icon name="arrowRight" className="size-5" strokeWidth={2.5} /> : null}
+    <Link {...props} className={`${ctaClass(variant)} ${className}`}>
+      <CtaLayers />
+      <span data-label>{children}</span>
+      {icon ? <Icon name={icon} className="size-4" strokeWidth={2.5} /> : null}
     </Link>
   );
 }
 
-export function Card({
+/** Recessed section label (WIT "Annonces", "Services", "FAQ"). */
+export function Tag({
   children,
+  tone = "default",
   className = "",
 }: {
   children: ReactNode;
+  tone?: "default" | "accent" | "bad";
+  className?: string;
+}) {
+  const toneClass = tone === "default" ? "" : `ml-tag--${tone}`;
+  return (
+    <span className={`ml-tag ${toneClass} ${className}`}>
+      <span>{children}</span>
+    </span>
+  );
+}
+
+/** Two-tone title: first line white, second line grey. */
+export function Title({
+  first,
+  second,
+  as: As = "h2",
+  className = "",
+}: {
+  first: string;
+  second?: string;
+  as?: "h1" | "h2";
   className?: string;
 }) {
   return (
-    <div
-      className={`rounded-3xl border border-white/[0.07] bg-surface p-5 shadow-[0_20px_50px_-30px_rgb(0_0_0/0.9)] ${className}`}
-    >
-      {children}
-    </div>
+    <As className={`ml-title ${className}`}>
+      <span>{first}</span>
+      {second ? <span>{second}</span> : null}
+    </As>
   );
 }
 
-export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return (
-    <p className={`text-sm font-bold tracking-[0.14em] text-accent uppercase ${className}`}>{children}</p>
-  );
-}
-
-export function PageTitle({
-  title,
-  subtitle,
-  eyebrow,
+/** Section header: tag, two-tone title, optional lead. */
+export function SectionHead({
+  tag,
+  first,
+  second,
+  lead,
+  as = "h2",
+  tone,
+  className = "",
 }: {
-  title: string;
-  subtitle?: string;
-  eyebrow?: string;
+  tag?: string;
+  first: string;
+  second?: string;
+  lead?: string;
+  as?: "h1" | "h2";
+  tone?: "default" | "accent" | "bad";
+  className?: string;
 }) {
   return (
-    <header className="mb-8">
-      {eyebrow ? <Eyebrow className="mb-3">{eyebrow}</Eyebrow> : null}
-      <h1 className="text-[2.35rem] leading-[1.02] font-black tracking-[-0.035em] text-balance">{title}</h1>
-      {subtitle ? <p className="mt-4 text-lg leading-snug text-muted">{subtitle}</p> : null}
+    <header className={`mb-7 ${className}`}>
+      {tag ? (
+        <Tag tone={tone} className="mb-5">
+          {tag}
+        </Tag>
+      ) : null}
+      <Title first={first} second={second} as={as} />
+      {lead ? <p className="ml-lead mt-4">{lead}</p> : null}
     </header>
   );
 }
 
-/** Section heading with an optional "01"-style index. */
-export function SectionTitle({
+export function Mono({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <p className={`ml-mono ${className}`}>{children}</p>;
+}
+
+export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <div className={`ml-card p-5 ${className}`}>{children}</div>;
+}
+
+export function Panel({
   children,
-  index,
-  hint,
+  tone = "accent",
+  className = "",
 }: {
   children: ReactNode;
-  index?: number;
-  hint?: string;
+  tone?: "accent" | "bad";
+  className?: string;
 }) {
-  return (
-    <div className="mb-5">
-      <h2 className="flex items-baseline gap-3 text-2xl leading-tight font-black tracking-[-0.025em]">
-        {index ? (
-          <span className="text-base font-bold text-accent tabular-nums">{String(index).padStart(2, "0")}</span>
-        ) : null}
-        <span>{children}</span>
-      </h2>
-      {hint ? <p className="mt-2 text-base text-muted">{hint}</p> : null}
-    </div>
-  );
+  return <div className={`ml-panel ${tone === "bad" ? "ml-panel--bad" : ""} ${className}`}>{children}</div>;
 }
 
 export function Note({ children, icon = "shield" }: { children: ReactNode; icon?: IconName }) {
   return (
-    <div className="flex gap-3 rounded-2xl border border-white/[0.07] bg-surface px-4 py-3.5 text-base leading-snug text-muted">
+    <div className="ml-card flex gap-3 rounded-3xl px-4 py-4 text-base leading-snug text-muted">
       <Icon name={icon} className="mt-0.5 size-5 text-accent" />
       <div>{children}</div>
     </div>
   );
 }
 
+/** Keep / remove badge, sits on photos like WIT's "À vendre". */
 export function Badge({ tone, children }: { tone: "keep" | "remove" | "neutral"; children: ReactNode }) {
   const styles = {
     keep: "bg-accent text-ink",
     remove: "bg-bad text-white",
-    neutral: "bg-white/10 text-fg",
+    neutral: "bg-ink/75 text-fg backdrop-blur",
   }[tone];
   return (
-    <span
-      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-sm leading-none font-extrabold ${styles}`}
-    >
+    <span className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm leading-none font-bold ${styles}`}>
       {tone === "keep" ? <Icon name="check" className="size-3.5" strokeWidth={3.5} /> : null}
       {tone === "remove" ? <Icon name="x" className="size-3.5" strokeWidth={3.5} /> : null}
       {children}

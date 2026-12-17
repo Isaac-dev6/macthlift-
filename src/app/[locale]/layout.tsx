@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { productConfig } from "@/config/product";
 import { routing } from "@/i18n/routing";
+import { geistMono, montserrat } from "../fonts";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0c0f",
+  themeColor: "#0A0A0B",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -31,11 +32,12 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   setRequestLocale(locale);
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className={`${montserrat.variable} ${geistMono.variable}`}>
       <body className="flex min-h-dvh flex-col">
+        <div aria-hidden className="ml-grain" />
         <NextIntlClientProvider>
           <SiteHeader />
-          <main className="mx-auto w-full max-w-md flex-1 px-5 pt-4">{children}</main>
+          <main className="relative mx-auto w-full max-w-md flex-1 px-5 pt-2">{children}</main>
           <SiteFooter />
         </NextIntlClientProvider>
       </body>

@@ -8,7 +8,11 @@
     "switchLanguageLabel": "Passer en anglais",
     "privacy": "Confidentialité",
     "terms": "CGV et mentions légales",
-    "home": "Accueil"
+    "home": "Accueil",
+    "footerTagline": "Le coach de ton profil de rencontre.",
+    "footerInfo": "Informations",
+    "footerCopy": "© 2026 MatchLift (nom de travail)",
+    "swipe": "Glisse les cartes"
   },
   "home": {
     "title": "Ton profil te coûte des matchs.",
@@ -25,7 +29,7 @@
     "beforeTag2": "Bio vide",
     "afterTag1": "Garder",
     "afterTag2": "Bio qui accroche",
-    "discoverTitle": "Ce que tu vas découvrir",
+    "discoverTitle": "Ce que tu vas découvrir.",
     "discover1": "Photos à garder ou à supprimer",
     "discover1Text": "Chaque photo jugée, sans détour.",
     "discover2": "L'ordre recommandé",
@@ -34,9 +38,15 @@
     "discover3Text": "Trois styles, prêts à copier.",
     "discover4": "Tes premières phrases",
     "discover4Text": "10 messages pour lancer la conversation.",
-    "exampleTitle": "Exemple de résultat",
+    "exampleTitle": "Exemple de résultat.",
     "judgeNote": "On juge tes photos, leur ordre et ta bio. Jamais ton physique.",
-    "finalTitle": "Prêt à voir ce qui bloque ?"
+    "finalTitle": "Prêt à voir ce qui bloque ?",
+    "discoverTag": "Le diagnostic",
+    "discoverTitle2": "Quatre réponses, zéro blabla.",
+    "exampleTag": "Exemple",
+    "exampleTitle2": "Un score, deux erreurs.",
+    "finalTag": "Gratuit pour commencer",
+    "visualTag": "Avant / après"
   },
   "questions": {
     "title": "Quelques questions",
@@ -77,8 +87,8 @@
     "finish": "Passer aux photos"
   },
   "upload": {
-    "title": "Montre-nous ton profil",
-    "subtitle": "Des captures d'écran ou directement tes photos. On s'occupe du reste.",
+    "title": "Montre-nous ton profil.",
+    "subtitle": "Des captures d'écran ou directement tes photos, dans l'ordre de ton profil.",
     "guideTitle": "Ce qu'il nous faut",
     "guide1": "Ton profil",
     "guide2": "Tes photos",
@@ -96,7 +106,9 @@
     "guide1Text": "Captures, dans l'ordre",
     "guide2Text": "Toutes celles du profil",
     "guide3Text": "Et tes prompts",
-    "privacy": "Privé. Tes photos sont supprimées après 7 jours. Jamais partagées, jamais revendues."
+    "privacy": "Privé. Tes photos sont supprimées après 7 jours. Jamais partagées, jamais revendues.",
+    "tag": "Tes captures",
+    "title2": "On s'occupe du reste."
   },
   "analyzing": {
     "eyebrow": "Analyse en cours",
@@ -116,24 +128,27 @@
     "title": "Ton score",
     "outOf": "/100",
     "scoreHint": "On note l'exécution de ton profil, pas ton physique.",
-    "errorsTitle": "Les 2 erreurs qui bloquent ton profil",
-    "lockedTitle": "Dans ton diagnostic complet",
+    "errorsTitle": "Les 2 erreurs",
+    "lockedTitle": "Ce que tu débloques.",
     "locked1": "Le classement de chacune de tes photos",
     "locked2": "Les photos à garder et à supprimer",
     "locked3": "L'ordre recommandé",
     "locked4": "Ta bio réécrite en 3 styles",
     "locked5": "10 premières phrases prêtes à envoyer",
     "locked6": "Ton plan d'action",
-    "lockedBadge": "Verrouillé",
     "unlockCta": "Débloquer mon diagnostic complet",
     "target": "Un bon profil : 80 et plus",
     "impact": "Impact estimé",
     "impactHigh": "Fort",
-    "impactMedium": "Moyen"
+    "impactMedium": "Moyen",
+    "errorsTag": "Diagnostic gratuit",
+    "errorsTitle2": "qui bloquent ton profil.",
+    "errorLabel": "Erreur {n}",
+    "lockedTag": "Diagnostic complet",
+    "lockedTitle2": "Tout pour réparer ton profil."
   },
   "unlock": {
-    "title": "Débloquer mon diagnostic complet",
-    "subtitle": "Tout ce qu'il faut pour réparer ton profil, étape par étape.",
+    "title": "Débloque ton diagnostic.",
     "includesTitle": "Ce que tu débloques",
     "emailLabel": "Ton e-mail",
     "emailPlaceholder": "toi@exemple.com",
@@ -143,27 +158,41 @@
     "demoNote": "Démo : aucun paiement. Le bouton t'emmène directement au diagnostic complet.",
     "secureNote": "Paiement sécurisé par un prestataire spécialisé. Nous ne voyons jamais ta carte.",
     "errorEmail": "Entre une adresse e-mail valide.",
-    "errorWaiver": "Coche la case pour continuer."
+    "errorWaiver": "Coche la case pour continuer.",
+    "tag": "Diagnostic complet",
+    "title2": "Tout pour réparer ton profil."
   },
   "report": {
-    "title": "Ton diagnostic complet",
+    "title": "Ton diagnostic complet.",
     "subscoresTitle": "Détail du score",
-    "photosTitle": "Tes photos, classées",
+    "photosTitle": "Tes photos, classées.",
     "photosHint": "Dans la vraie version, tu verras tes propres miniatures ici.",
     "keep": "Garder",
     "remove": "Supprimer",
-    "rank": "N°{rank}",
-    "orderTitle": "L'ordre recommandé",
-    "biosTitle": "Ta bio, en 3 styles",
-    "openersTitle": "10 premières phrases",
-    "planTitle": "Ton plan d'action",
+    "orderTitle": "L'ordre recommandé.",
+    "biosTitle": "Ta bio, en 3 styles.",
+    "openersTitle": "10 premières phrases.",
+    "planTitle": "Ton plan d'action.",
     "copy": "Copier",
     "copied": "Copié",
     "saveTitle": "Garde ce lien",
     "saveText": "Ton diagnostic reste accessible 90 jours avec ton lien secret. On te l'envoie aussi par e-mail.",
     "orderHint": "De gauche à droite, comme sur ton profil.",
     "toAdd": "À ajouter",
-    "scoreTitle": "Ton score"
+    "tag": "Diagnostic complet",
+    "title2": "Voilà comment réparer ton profil.",
+    "photosTag": "Photos",
+    "photosTitle2": "De la meilleure à la pire.",
+    "orderTag": "Ordre",
+    "orderTitle2": "Ta meilleure photo d'abord.",
+    "biosTag": "Bio",
+    "biosTitle2": "Choisis, copie, colle.",
+    "openersTag": "Messages",
+    "openersTitle2": "Prêtes à envoyer.",
+    "planTag": "Plan",
+    "planTitle2": "Coche au fur et à mesure.",
+    "photosKeep": "{n} à garder",
+    "photosRemove": "{n} à supprimer"
   },
   "deleteData": {
     "photos": "Supprimer mes photos maintenant",
@@ -182,7 +211,9 @@
     "deleteTitle": "Supprimer tout, tout de suite",
     "deleteText": "Sur ton diagnostic, deux boutons : « Supprimer mes photos maintenant » et « Supprimer toute mon analyse ». La suppression est immédiate.",
     "whereTitle": "Où sont tes données",
-    "whereText": "Sur des serveurs situés dans l'Union européenne, dans un espace privé. Les métadonnées de tes photos (dont la position GPS) sont retirées avant l'envoi."
+    "whereText": "Sur des serveurs situés dans l'Union européenne, dans un espace privé. Les métadonnées de tes photos (dont la position GPS) sont retirées avant l'envoi.",
+    "heading": "Tes données.",
+    "heading2": "Nos engagements."
   },
   "terms": {
     "title": "CGV et mentions légales",
@@ -196,7 +227,9 @@
     "withdrawalTitle": "Droit de rétractation",
     "withdrawalText": "Le diagnostic complet est un contenu numérique fourni immédiatement. En cochant la case prévue avant le paiement, tu renonces à ton droit de rétractation de 14 jours.",
     "ageTitle": "Âge minimum",
-    "ageText": "Le service est réservé aux personnes de 18 ans ou plus."
+    "ageText": "Le service est réservé aux personnes de 18 ans ou plus.",
+    "heading": "Les règles.",
+    "heading2": "En clair."
   },
   "errors": {
     "notFoundTitle": "Page introuvable",

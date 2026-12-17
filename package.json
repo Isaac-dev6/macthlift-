@@ -10,6 +10,8 @@
     "preview:build": "node scripts/build-preview.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/montserrat": "^5.3.1",
     "next": "16.5.3",
     "next-intl": "^4.17.3",
     "react": "19.3.1",

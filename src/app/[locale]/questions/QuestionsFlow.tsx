@@ -37,42 +37,47 @@ export function QuestionsFlow() {
     }
   }
 
-  const backClass =
-    "-ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-base font-semibold text-muted hover:text-fg";
+  const backClass = "inline-flex items-center gap-3 text-base font-semibold text-muted hover:text-fg";
+  const backInner = (
+    <>
+      <span className="ml-round size-10">
+        <Icon name="arrowLeft" className="size-4" />
+      </span>
+      {tc("back")}
+    </>
+  );
+  const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
-    <div className="pb-6">
+    <div className="pt-2 pb-6">
       <div className="flex items-center justify-between">
         {index === 0 ? (
           <Link href="/" className={backClass}>
-            <Icon name="arrowLeft" /> {tc("back")}
+            {backInner}
           </Link>
         ) : (
           <button type="button" onClick={() => setIndex(index - 1)} className={backClass}>
-            <Icon name="arrowLeft" /> {tc("back")}
+            {backInner}
           </button>
         )}
-        <p className="text-base font-bold text-muted tabular-nums">
-          {tc("stepOf", { current: index + 1, total: QUESTIONS.length })}
+        <p className="ml-mono text-muted" aria-label={tc("stepOf", { current: index + 1, total: QUESTIONS.length })}>
+          <span className="text-accent">{pad(index + 1)}</span> / {pad(QUESTIONS.length)}
         </p>
       </div>
 
-      <div className="mt-3 flex gap-1.5" aria-hidden>
+      <div className="mt-5 flex gap-1.5" aria-hidden>
         {QUESTIONS.map((q, i) => (
           <span
             key={q.id}
             className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${
-              i <= index ? "bg-accent shadow-[0_0_12px_rgb(200_255_46/0.5)]" : "bg-surface-2"
+              i <= index ? "bg-accent shadow-[0_0_12px_rgb(198_255_62/0.5)]" : "bg-surface-2"
             }`}
           />
         ))}
       </div>
 
-      <h1
-        key={question.id}
-        className="animate-fade-up mt-10 text-[2.15rem] leading-[1.05] font-black tracking-[-0.035em] text-balance"
-      >
-        {t(question.label)}
+      <h1 key={question.id} className="ml-title animate-fade-up mt-10">
+        <span>{t(question.label)}</span>
       </h1>
 
       <div className="mt-8 space-y-3" role="radiogroup" aria-label={t(question.label)}>
@@ -85,18 +90,14 @@ export function QuestionsFlow() {
               role="radio"
               aria-checked={active}
               onClick={() => choose(option)}
-              className={`group flex min-h-[4.5rem] w-full items-center justify-between gap-4 rounded-[1.4rem] border px-5 text-left text-xl font-bold tracking-tight transition active:scale-[0.98] ${
-                active
-                  ? "border-accent bg-accent/10 text-fg"
-                  : "border-white/[0.08] bg-surface text-fg hover:border-white/20"
+              className={`ml-card group flex min-h-[4.6rem] w-full items-center justify-between gap-4 rounded-[24px] py-3 pr-3 pl-6 text-left text-lg font-semibold tracking-[-0.02em] transition active:scale-[0.98] ${
+                active ? "!border-accent/70 shadow-[0_0_0_1px_rgb(198_255_62/0.4),0_0_30px_rgb(198_255_62/0.1)]" : "hover:!border-white/20"
               }`}
             >
               {t(option)}
               <span
                 aria-hidden
-                className={`flex size-9 shrink-0 items-center justify-center rounded-full transition ${
-                  active ? "bg-accent text-ink" : "bg-white/[0.06] text-muted group-hover:text-fg"
-                }`}
+                className={`ml-round transition ${active ? "!border-accent !bg-accent text-ink" : "text-muted group-hover:text-fg"}`}
               >
                 <Icon name={active ? "check" : "arrowRight"} className="size-4" strokeWidth={2.5} />
               </span>
@@ -105,7 +106,7 @@ export function QuestionsFlow() {
         })}
       </div>
 
-      {isLast ? <p className="mt-6 text-center text-base text-muted">{t("finish")}</p> : null}
+      {isLast ? <p className="ml-mono mt-6 text-center text-muted">{t("finish")}</p> : null}
     </div>
   );
 }
