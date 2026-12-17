@@ -61,7 +61,7 @@ export function UploadForm() {
             full ? "pointer-events-none opacity-40" : ""
           }`}
         >
-          <span className="flex size-16 items-center justify-center rounded-full bg-accent text-ink shadow-[0_10px_40px_-8px_rgb(200_255_46/0.6)]">
+          <span className="flex size-16 items-center justify-center rounded-full bg-accent text-ink">
             <Icon name="plus" className="size-8" strokeWidth={2.75} />
           </span>
           <span className="mt-5 text-2xl font-bold tracking-[-0.04em]">{t("dropTitle")}</span>
@@ -123,12 +123,12 @@ export function UploadForm() {
         <Note>{t("privacy")}</Note>
         {productConfig.demoMode ? <Note icon="phone">{t("demoNote")}</Note> : null}
 
-        <label className="ml-card flex cursor-pointer items-start gap-4 rounded-3xl p-4 text-base leading-snug font-medium">
+        <label className="ml-card flex cursor-pointer items-start gap-4 p-4 text-base leading-snug font-medium">
           <input
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
-            className="mt-0.5 size-6 shrink-0 accent-[var(--color-accent)]"
+            className="ml-check"
           />
           <span>{t("consent")}</span>
         </label>

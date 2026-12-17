@@ -20,7 +20,7 @@ export function LegalPage({
     <div className="pt-4 pb-6">
       <SectionHead tag={tag} first={heading} second={heading2} as="h1" />
       <Note icon="alert">{draft}</Note>
-      <div className="ml-card mt-6 rounded-[30px] p-2">
+      <div className="ml-card mt-6 p-2">
         {sections.map((s, i) => (
           <details key={s.title} className="ml-faq group border-white/[0.06] [&+&]:border-t" open={i === 0}>
             <summary className="flex min-h-16 items-center justify-between gap-4 rounded-3xl px-4 py-3 text-lg leading-snug font-semibold group-open:bg-surface-2">

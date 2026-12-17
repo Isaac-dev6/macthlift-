@@ -43,6 +43,13 @@ const PATHS = {
   message: <path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12Z" />,
   order: <path d="m3 8 4-4 4 4M7 4v16M21 16l-4 4-4-4M17 20V4" />,
   bolt: <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" />,
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  ),
+  bang: <path d="M12 6.5v7M12 17.5h.01" />,
   list: <path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01" />,
   alert: (
     <>

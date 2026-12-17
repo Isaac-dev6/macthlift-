@@ -163,6 +163,9 @@ const strings = Object.fromEntries(
 );
 
 const sections = states
+  // SVG ids (fake photo gradients) repeat across screens; a hidden screen's defs don't paint,
+  // so each screen gets its own id suffix.
+  .map((s, n) => ({ ...s, html: s.html.replace(/(id="|url\(#|href="#)(fp-[\w-]+)/g, `$1$2-s${n}`) }))
   .map((s) => `<section data-state="${s.id}" class="flex min-h-dvh flex-col" hidden>${s.html}</section>`)
   .join("\n");
 
@@ -276,8 +279,8 @@ const doc = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MatchLift, aperçu de l'étape 1.6 (design)</title>
-<meta name="claude:search" content="Clickable mobile preview of MatchLift, a dating-profile review app, in French and English. You tap through the whole journey: home, questions, photo upload, analysis, free score, unlock screen and full report. Near-black design with lime accents, Montserrat type, pill buttons, recessed section tags, swipeable card rails and a large score gauge. All data is made up.">
+<title>MatchLift, aperçu de l'étape 1.7 (design)</title>
+<meta name="claude:search" content="Clickable mobile preview of MatchLift, a dating-profile review app, in French and English. You tap through the whole journey: home, questions, photo upload, analysis, free score, unlock screen and full report. Deep-black design with electric lime accents, very large titles, a huge condensed score, a fixed lime button at the bottom and red only for errors. All data is made up.">
 <style>${css}
 section[hidden]{display:none!important}
 </style>

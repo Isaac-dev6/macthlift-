@@ -43,7 +43,7 @@ export function AnalyzingSteps() {
             strokeLinecap="round"
             strokeDasharray={CIRC}
             strokeDashoffset={CIRC * (1 - Math.min(percent, 100) / 100)}
-            className="drop-shadow-[0_0_10px_rgb(200_255_46/0.6)] transition-[stroke-dashoffset] duration-700 ease-out"
+            className="transition-[stroke-dashoffset] duration-700 ease-out"
           />
         </svg>
         <svg viewBox="0 0 200 200" className="animate-spin-slow absolute inset-0 size-full overflow-visible" aria-hidden>
@@ -60,14 +60,14 @@ export function AnalyzingSteps() {
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-6xl font-extrabold tracking-[-0.06em] tabular-nums">
+          <span className="ml-num text-[5.5rem] text-accent">
             {Math.min(percent, 100)}
-            <span className="text-3xl text-muted">%</span>
+            <span className="text-[2.6rem]">%</span>
           </span>
         </div>
       </div>
 
-      <ol className="ml-card mt-6 rounded-[30px] p-2" aria-live="polite">
+      <ol className="ml-card mt-6 p-2" aria-live="polite">
         {STEPS.map((key, i) => {
           const state = i < current ? "done" : i === current ? "active" : "todo";
           return (

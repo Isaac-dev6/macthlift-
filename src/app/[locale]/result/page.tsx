@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { DeleteDataButtons } from "@/components/DeleteDataButtons";
+import { FakePhoto } from "@/components/FakePhoto";
 import { Icon } from "@/components/Icon";
 import { ScoreGauge } from "@/components/ScoreGauge";
 import { BottomAction, CtaLink, Panel, SectionHead, Tag } from "@/components/ui";
@@ -16,21 +17,26 @@ export default async function ResultPage({ params }: PageProps<"/[locale]/result
   return (
     <div>
       {/* Score: impossible to miss. */}
-      <section className="relative isolate pt-6 text-center">
+      <section className="relative isolate pt-6">
         <div aria-hidden className="ml-hero-bg" />
-        <Tag tone="accent">{t("title")}</Tag>
-        <div className="mt-5">
+        <Tag>{t("title")}</Tag>
+        <div className="mt-3">
           <ScoreGauge score={analysis.score} unit={t("outOf")} />
         </div>
-        <h1 className="ml-title mt-1">
-          <span className="!text-bad">{analysis.scoreLabel}.</span>
-          <span>{analysis.verdict}</span>
+        <h1 className="mt-6">
+          <span className="flex items-center gap-2 text-xl font-bold tracking-[-0.02em] text-bad">
+            <Icon name="alert" className="size-5 shrink-0" strokeWidth={2.5} />
+            {analysis.scoreLabel}.
+          </span>
+          <span className="mt-2 block text-[1.85rem] leading-[1.05] font-extrabold tracking-[-0.045em] text-balance">
+            {analysis.verdict}
+          </span>
         </h1>
-        <p className="ml-pill ml-mono mt-5 text-muted">
-          <span aria-hidden className="h-3.5 w-[3px] rounded-full bg-fg" />
+        <p className="mt-5 flex items-center gap-2.5 text-base font-medium text-muted">
+          <span aria-hidden className="h-4 w-[3px] rounded-full bg-fg" />
           {t("target")}
         </p>
-        <p className="ml-lead mt-3">{t("scoreHint")}</p>
+        <p className="ml-lead mt-2">{t("scoreHint")}</p>
       </section>
 
       {/* The two free errors, WIT "agency" cards. */}
@@ -40,20 +46,36 @@ export default async function ResultPage({ params }: PageProps<"/[locale]/result
           {analysis.freeErrors.map((error, i) => {
             const high = error.impact === "high";
             return (
-              <Panel key={error.title} tone="bad" className="p-5">
-                <div className="flex items-center justify-between gap-3">
-                  <p className="ml-mono text-bad">{t("errorLabel", { n: `0${i + 1}` })}</p>
-                  <p className="ml-mono flex items-center gap-2 text-muted">
-                    {t("impact")} ·{" "}
-                    <span className="text-bad">{high ? t("impactHigh") : t("impactMedium")}</span>
-                  </p>
+              <Panel key={error.title} tone="bad" className="p-4">
+                <div className="flex items-center gap-4">
+                  <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-surface-2">
+                    {error.scene ? (
+                      <div className="relative size-full">
+                        <FakePhoto scene={error.scene} className="size-full" />
+                        <span aria-hidden className="absolute inset-0 bg-[linear-gradient(135deg,transparent_55%,var(--color-bad)_55%)]" />
+                      </div>
+                    ) : (
+                      <Icon name="text" className="size-7 text-fg" />
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="ml-mono text-bad">{t("errorLabel", { n: `0${i + 1}` })}</p>
+                    <h3 className="mt-1 text-[1.2rem] leading-[1.15] font-bold tracking-[-0.03em]">{error.title}</h3>
+                  </div>
+                  <span className="ml-alert" aria-hidden>
+                    <Icon name="bang" className="size-4" strokeWidth={3.5} />
+                  </span>
                 </div>
-                <h3 className="mt-3 text-[1.45rem] leading-[1.15] font-bold tracking-[-0.035em]">{error.title}</h3>
-                <p className="mt-3 text-base leading-relaxed text-muted">{error.why}</p>
-                <div className="mt-5 flex gap-1.5" aria-hidden>
-                  {[0, 1, 2].map((k) => (
-                    <span key={k} className={`h-1.5 flex-1 rounded-full ${k < (high ? 3 : 2) ? "bg-bad" : "bg-white/10"}`} />
-                  ))}
+                <p className="mt-4 text-base leading-relaxed text-muted">{error.why}</p>
+                <div className="mt-4 flex items-center gap-3">
+                  <p className="ml-mono shrink-0 text-muted">
+                    {t("impact")} · <span className="text-bad">{high ? t("impactHigh") : t("impactMedium")}</span>
+                  </p>
+                  <div className="flex flex-1 gap-1.5" aria-hidden>
+                    {[0, 1, 2].map((k) => (
+                      <span key={k} className={`h-1.5 flex-1 rounded-full ${k < (high ? 3 : 2) ? "bg-bad" : "bg-white/10"}`} />
+                    ))}
+                  </div>
                 </div>
               </Panel>
             );
@@ -87,7 +109,7 @@ export default async function ResultPage({ params }: PageProps<"/[locale]/result
           </div>
           <div className="absolute inset-0 bg-gradient-to-b from-surface/20 via-surface/85 to-surface" aria-hidden />
           <div className="absolute inset-x-5 top-6 flex justify-center">
-            <span className="flex size-14 items-center justify-center rounded-full bg-accent text-ink shadow-[0_10px_40px_-8px_rgb(198_255_62/0.7)]">
+            <span className="flex size-16 items-center justify-center rounded-full border-2 border-accent/70 bg-ink/60 text-accent">
               <Icon name="lock" className="size-6" strokeWidth={2.5} />
             </span>
           </div>
@@ -111,9 +133,7 @@ export default async function ResultPage({ params }: PageProps<"/[locale]/result
       </div>
 
       <BottomAction>
-        <CtaLink href="/unlock" icon={null}>
-          {t("unlockCta")}
-        </CtaLink>
+        <CtaLink href="/unlock">{t("unlockCta")}</CtaLink>
       </BottomAction>
     </div>
   );

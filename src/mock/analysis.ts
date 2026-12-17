@@ -27,7 +27,8 @@ export type MockAnalysis = {
   /** One short, direct sentence under the score. */
   verdict: string;
   subscores: { label: string; value: number }[];
-  freeErrors: { title: string; why: string; impact: "high" | "medium" }[];
+  /** scene: thumbnail shown next to a photo error (design only). */
+  freeErrors: { title: string; why: string; impact: "high" | "medium"; scene?: PhotoScene }[];
   photos: MockPhoto[];
   /** Kept photos by id, then photos to add (no id). */
   recommendedOrder: { photoId?: string; scene: PhotoScene; label: string }[];
@@ -53,6 +54,7 @@ const fr: MockAnalysis = {
       title: "Ta première photo te coûte des matchs",
       why: "Selfie en voiture, lunettes de soleil, contre-jour : on ne voit pas ton visage. La première photo décide du swipe en moins d'une seconde. Là, elle ne donne aucune raison de s'arrêter.",
       impact: "high",
+      scene: "car",
     },
     {
       title: "Ta bio ne donne aucune prise pour te répondre",
@@ -135,6 +137,7 @@ const en: MockAnalysis = {
       title: "Your first photo is costing you matches",
       why: "Car selfie, sunglasses, backlit: nobody can see your face. Your first photo decides the swipe in under a second. Right now it gives no reason to stop.",
       impact: "high",
+      scene: "car",
     },
     {
       title: "Your bio gives people nothing to reply to",

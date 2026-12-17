@@ -43,13 +43,13 @@ export function UnlockForm() {
         </p>
       </div>
 
-      <label className={`flex cursor-pointer items-start gap-4 rounded-3xl border bg-surface p-4 text-base leading-snug ${state.error === "waiver" ? "border-bad" : "border-white/[0.07]"}`}>
+      <label className={`flex cursor-pointer items-start gap-4 rounded-[22px] border bg-surface p-4 text-base leading-snug ${state.error === "waiver" ? "border-bad" : "border-white/[0.07]"}`}>
         <input
           type="checkbox"
           name="waiver"
           checked={waiver}
           onChange={(e) => setWaiver(e.target.checked)}
-          className="mt-0.5 size-6 shrink-0 accent-[var(--color-accent)]"
+          className="ml-check"
           aria-invalid={state.error === "waiver"}
         />
         <span>{t("waiver")}</span>

@@ -23,10 +23,10 @@ export function CtaLayers() {
   );
 }
 
-/** Big pill link, WIT style: label + ↗ arrow. */
+/** Big lime button link: label + → arrow. */
 export function CtaLink({
   variant = "lime",
-  icon = "arrowUpRight",
+  icon = "arrowRight",
   className = "",
   children,
   ...props
@@ -35,12 +35,12 @@ export function CtaLink({
     <Link {...props} className={`${ctaClass(variant)} ${className}`}>
       <CtaLayers />
       <span data-label>{children}</span>
-      {icon ? <Icon name={icon} className="size-4" strokeWidth={2.5} /> : null}
+      {icon ? <Icon name={icon} className="size-5" strokeWidth={2.5} /> : null}
     </Link>
   );
 }
 
-/** Recessed section label (WIT "Annonces", "Services", "FAQ"). */
+/** Tracked uppercase section label, like « TON SCORE ». */
 export function Tag({
   children,
   tone = "default",
@@ -58,7 +58,7 @@ export function Tag({
   );
 }
 
-/** Two-tone title: first line white, second line grey. */
+/** Two-tone title: first line white, second line lime. */
 export function Title({
   first,
   second,
@@ -97,9 +97,9 @@ export function SectionHead({
   className?: string;
 }) {
   return (
-    <header className={`mb-7 ${className}`}>
+    <header className={`mb-6 ${className}`}>
       {tag ? (
-        <Tag tone={tone} className="mb-5">
+        <Tag tone={tone} className="mb-3">
           {tag}
         </Tag>
       ) : null}
@@ -131,7 +131,7 @@ export function Panel({
 
 export function Note({ children, icon = "shield" }: { children: ReactNode; icon?: IconName }) {
   return (
-    <div className="ml-card flex gap-3 rounded-3xl px-4 py-4 text-base leading-snug text-muted">
+    <div className="ml-card flex gap-3 px-4 py-4 text-base leading-snug text-muted">
       <Icon name={icon} className="mt-0.5 size-5 text-accent" />
       <div>{children}</div>
     </div>
@@ -146,7 +146,7 @@ export function Badge({ tone, children }: { tone: "keep" | "remove" | "neutral";
     neutral: "bg-ink/75 text-fg backdrop-blur",
   }[tone];
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm leading-none font-bold ${styles}`}>
+    <span className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-sm leading-none font-bold ${styles}`}>
       {tone === "keep" ? <Icon name="check" className="size-3.5" strokeWidth={3.5} /> : null}
       {tone === "remove" ? <Icon name="x" className="size-3.5" strokeWidth={3.5} /> : null}
       {children}

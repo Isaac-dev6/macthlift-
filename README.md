@@ -68,9 +68,9 @@ Remplace `/fr` par `/en` pour l'anglais, ou utilise le bouton de langue en haut 
 | Les textes de l'accueil | bloc `"home"` dans ces deux fichiers |
 | Le prix (aucun affiché pour l'instant) | `unlockPriceLabel` dans `src/config/product.ts` |
 | Le mode démo, les durées de conservation | `src/config/product.ts` |
-| Les couleurs et les composants (style WIT : tag, titre bicolore, bouton pilule, cartes, carrousel) | `src/app/globals.css` (bloc `@theme` et classes `.ml-*`) |
+| Les couleurs et les composants (étiquettes, grands titres blanc + lime, bouton lime, cartes, score géant) | `src/app/globals.css` (bloc `@theme` et classes `.ml-*`) |
 | Les briques réutilisables | `src/components/ui.tsx` |
-| Les polices (Montserrat, Geist Mono, hébergées dans le projet) | `src/app/fonts.ts` |
+| Les polices (Inter Tight pour le texte, Barlow Condensed pour le score, hébergées dans le projet) | `src/app/fonts.ts` |
 | Les icônes | `src/components/Icon.tsx` (SVG, pas d'emoji) |
 | Les fausses miniatures photo | `src/components/FakePhoto.tsx` |
 | Les données fictives (score, erreurs, bios…) | `src/mock/analysis.ts` |
@@ -90,7 +90,7 @@ src/proxy.ts           redirection vers /fr ou /en
 scripts/               génération de l'aperçu cliquable
 preview/               aperçu cliquable généré (ne pas modifier à la main)
 docs/briefs/           un brief par étape, à transmettre à un autre agent
-docs/captures/         captures iPhone de chaque écran (dernière version : etape-1.6)
+docs/captures/         captures iPhone de chaque écran (dernière version : etape-1.7)
 ```
 
 Stack : Next.js 16, TypeScript, Tailwind CSS 4, next-intl.

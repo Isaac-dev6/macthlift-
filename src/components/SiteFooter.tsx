@@ -7,7 +7,7 @@ export function SiteFooter() {
   const t = useTranslations("common");
   return (
     <footer className="mx-auto mt-16 w-full max-w-md px-2 pb-4">
-      <div className="ml-card rounded-[30px] px-6 pt-7 pb-6">
+      <div className="ml-card px-6 pt-7 pb-6">
         <Logo />
         <p className="mt-4 text-base font-semibold">{t("footerTagline")}</p>
         <p className="ml-mono mt-7 text-muted">{t("footerInfo")}</p>

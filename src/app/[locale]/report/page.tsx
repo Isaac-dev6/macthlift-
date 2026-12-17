@@ -26,14 +26,10 @@ export default async function ReportPage({ params }: PageProps<"/[locale]/report
         <div aria-hidden className="ml-hero-bg" />
         <SectionHead tag={t("tag")} tone="accent" first={t("title")} second={t("title2")} as="h1" />
         <Panel>
-          <div className="flex items-center gap-3 p-5">
-            <div className="w-32 shrink-0">
-              <ScoreGauge score={analysis.score} unit={tr("outOf")} size="sm" />
-            </div>
-            <div className="min-w-0">
-              <p className="text-xl leading-tight font-bold tracking-[-0.03em] text-bad">{analysis.scoreLabel}</p>
-              <p className="mt-1.5 text-base leading-snug text-muted">{analysis.verdict}</p>
-            </div>
+          <div className="p-5">
+            <ScoreGauge score={analysis.score} unit={tr("outOf")} size="sm" />
+            <p className="mt-5 text-xl leading-tight font-bold tracking-[-0.03em] text-bad">{analysis.scoreLabel}</p>
+            <p className="mt-1.5 text-base leading-snug text-muted">{analysis.verdict}</p>
           </div>
           <Mono className="border-t border-white/[0.07] px-5 pt-5 text-muted">{t("subscoresTitle")}</Mono>
           <div className="space-y-4 px-5 pt-4 pb-6">
@@ -66,9 +62,9 @@ export default async function ReportPage({ params }: PageProps<"/[locale]/report
             return (
               <li
                 key={photo.id}
-                className={`ml-card p-2 ${keep ? "" : "shadow-[0_0_0_1px_rgb(255_77_77/0.25)]"}`}
+                className="ml-card p-2"
               >
-                <div className="relative overflow-hidden rounded-[20px]">
+                <div className="relative overflow-hidden rounded-[16px]">
                   <FakePhoto scene={photo.scene} className={`aspect-[4/3] w-full ${keep ? "" : "saturate-50"}`} />
                   <span className="absolute top-3 left-3">
                     <Badge tone={keep ? "keep" : "remove"}>{keep ? t("keep") : t("remove")}</Badge>
@@ -153,7 +149,7 @@ export default async function ReportPage({ params }: PageProps<"/[locale]/report
       {/* Openers: one card, WIT FAQ-style rows */}
       <section>
         <SectionHead tag={t("openersTag")} first={t("openersTitle")} second={t("openersTitle2")} />
-        <ol className="ml-card rounded-[30px] px-2">
+        <ol className="ml-card px-2">
           {analysis.openers.map((opener, i) => (
             <li key={opener} className={`px-3 py-4 ${i > 0 ? "border-t border-white/[0.06]" : ""}`}>
               <div className="flex items-start gap-3">
@@ -179,7 +175,7 @@ export default async function ReportPage({ params }: PageProps<"/[locale]/report
                 {block.tasks.map((task, i) => (
                   <li key={task} className={i > 0 ? "border-t border-white/[0.06]" : ""}>
                     <label className="flex min-h-14 cursor-pointer items-start gap-3.5 px-2 py-3.5 text-base leading-snug has-[:checked]:text-muted has-[:checked]:line-through">
-                      <input type="checkbox" className="mt-0.5 size-6 shrink-0 accent-[var(--color-accent)]" />
+                      <input type="checkbox" className="ml-check" />
                       <span>{task}</span>
                     </label>
                   </li>

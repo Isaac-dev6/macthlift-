@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { productConfig } from "@/config/product";
 import { routing } from "@/i18n/routing";
-import { geistMono, montserrat } from "../fonts";
+import { barlowCondensed, interTight } from "../fonts";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -32,9 +32,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} className={`${montserrat.variable} ${geistMono.variable}`}>
+    <html lang={locale} className={`${interTight.variable} ${barlowCondensed.variable}`}>
       <body className="flex min-h-dvh flex-col">
-        <div aria-hidden className="ml-grain" />
         <NextIntlClientProvider>
           <SiteHeader />
           <main className="relative mx-auto w-full max-w-md flex-1 px-5 pt-2">{children}</main>
