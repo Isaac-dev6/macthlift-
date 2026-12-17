@@ -4,11 +4,11 @@ import { Link } from "@/i18n/navigation";
 export function SiteFooter() {
   const t = useTranslations("common");
   return (
-    <footer className="mx-auto mt-10 flex w-full max-w-md flex-wrap gap-x-6 gap-y-2 border-t border-line px-5 py-6 text-base text-muted">
-      <Link href="/privacy" className="min-h-11 py-2 hover:text-fg">
+    <footer className="mx-auto mt-12 flex w-full max-w-md flex-wrap gap-x-6 gap-y-1 border-t border-white/[0.06] px-5 pt-5 pb-8 text-base text-muted">
+      <Link href="/privacy" className="flex min-h-11 items-center hover:text-fg">
         {t("privacy")}
       </Link>
-      <Link href="/terms" className="min-h-11 py-2 hover:text-fg">
+      <Link href="/terms" className="flex min-h-11 items-center hover:text-fg">
         {t("terms")}
       </Link>
     </footer>

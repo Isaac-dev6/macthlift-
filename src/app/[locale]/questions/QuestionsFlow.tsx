@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { Icon } from "@/components/Icon";
 import { Link, useRouter } from "@/i18n/navigation";
 
 // Each question: an id, its label key and its answer keys (all in messages/*.json under "questions").
@@ -36,35 +37,45 @@ export function QuestionsFlow() {
     }
   }
 
+  const backClass =
+    "-ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-base font-semibold text-muted hover:text-fg";
+
   return (
     <div className="pb-6">
-      {index === 0 ? (
-        <Link href="/" className="mb-4 inline-flex min-h-11 items-center gap-2 text-base font-medium text-muted hover:text-fg">
-          <span aria-hidden>←</span> {tc("back")}
-        </Link>
-      ) : (
-        <button
-          type="button"
-          onClick={() => setIndex(index - 1)}
-          className="mb-4 inline-flex min-h-11 items-center gap-2 text-base font-medium text-muted hover:text-fg"
-        >
-          <span aria-hidden>←</span> {tc("back")}
-        </button>
-      )}
-
-      <p className="text-base font-medium text-muted">
-        {tc("stepOf", { current: index + 1, total: QUESTIONS.length })}
-      </p>
-      <div className="mt-2 h-2 overflow-hidden rounded-full bg-surface-2" aria-hidden>
-        <div
-          className="h-full rounded-full bg-accent transition-all duration-300"
-          style={{ width: `${((index + 1) / QUESTIONS.length) * 100}%` }}
-        />
+      <div className="flex items-center justify-between">
+        {index === 0 ? (
+          <Link href="/" className={backClass}>
+            <Icon name="arrowLeft" /> {tc("back")}
+          </Link>
+        ) : (
+          <button type="button" onClick={() => setIndex(index - 1)} className={backClass}>
+            <Icon name="arrowLeft" /> {tc("back")}
+          </button>
+        )}
+        <p className="text-base font-bold text-muted tabular-nums">
+          {tc("stepOf", { current: index + 1, total: QUESTIONS.length })}
+        </p>
       </div>
 
-      <h1 className="mt-8 text-3xl leading-tight font-bold tracking-tight">{t(question.label)}</h1>
+      <div className="mt-3 flex gap-1.5" aria-hidden>
+        {QUESTIONS.map((q, i) => (
+          <span
+            key={q.id}
+            className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${
+              i <= index ? "bg-accent shadow-[0_0_12px_rgb(200_255_46/0.5)]" : "bg-surface-2"
+            }`}
+          />
+        ))}
+      </div>
 
-      <div className="mt-6 space-y-3" role="radiogroup" aria-label={t(question.label)}>
+      <h1
+        key={question.id}
+        className="animate-fade-up mt-10 text-[2.15rem] leading-[1.05] font-black tracking-[-0.035em] text-balance"
+      >
+        {t(question.label)}
+      </h1>
+
+      <div className="mt-8 space-y-3" role="radiogroup" aria-label={t(question.label)}>
         {question.options.map((option) => {
           const active = selected === option;
           return (
@@ -74,20 +85,27 @@ export function QuestionsFlow() {
               role="radio"
               aria-checked={active}
               onClick={() => choose(option)}
-              className={`flex min-h-16 w-full items-center justify-between rounded-2xl border px-5 text-left text-lg font-semibold transition active:scale-[0.99] ${
-                active ? "border-accent bg-accent/10 text-fg" : "border-line bg-surface text-fg hover:bg-surface-2"
+              className={`group flex min-h-[4.5rem] w-full items-center justify-between gap-4 rounded-[1.4rem] border px-5 text-left text-xl font-bold tracking-tight transition active:scale-[0.98] ${
+                active
+                  ? "border-accent bg-accent/10 text-fg"
+                  : "border-white/[0.08] bg-surface text-fg hover:border-white/20"
               }`}
             >
               {t(option)}
-              <span aria-hidden className={active ? "text-accent" : "text-muted"}>
-                {active ? "●" : "→"}
+              <span
+                aria-hidden
+                className={`flex size-9 shrink-0 items-center justify-center rounded-full transition ${
+                  active ? "bg-accent text-ink" : "bg-white/[0.06] text-muted group-hover:text-fg"
+                }`}
+              >
+                <Icon name={active ? "check" : "arrowRight"} className="size-4" strokeWidth={2.5} />
               </span>
             </button>
           );
         })}
       </div>
 
-      {isLast ? <p className="mt-6 text-base text-muted">{t("finish")} →</p> : null}
+      {isLast ? <p className="mt-6 text-center text-base text-muted">{t("finish")}</p> : null}
     </div>
   );
 }

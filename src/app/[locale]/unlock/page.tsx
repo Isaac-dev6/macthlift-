@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { BackLink } from "@/components/BackLink";
+import { Icon } from "@/components/Icon";
 import { Card, Note, PageTitle } from "@/components/ui";
 import { productConfig } from "@/config/product";
 import { resolveLocale } from "@/i18n/locale-param";
@@ -15,24 +16,28 @@ export default async function UnlockPage({ params }: PageProps<"/[locale]/unlock
 
   return (
     <div className="space-y-6">
-      <BackLink href="/result" />
-      <PageTitle title={t("title")} subtitle={t("subtitle")} />
+      <div>
+        <BackLink href="/result" />
+        <PageTitle title={t("title")} subtitle={t("subtitle")} />
+      </div>
 
-      <Card>
-        <h2 className="mb-4 text-lg font-bold">{t("includesTitle")}</h2>
-        <ul className="space-y-3 text-lg">
+      <Card className="border-accent/30">
+        <h2 className="mb-4 text-sm font-bold tracking-[0.14em] text-accent uppercase">{t("includesTitle")}</h2>
+        <ul className="space-y-3.5">
           {INCLUDES.map((key) => (
-            <li key={key} className="flex gap-3">
-              <span aria-hidden className="text-accent">✓</span>
+            <li key={key} className="flex items-center gap-3 text-lg leading-tight font-bold">
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-ink">
+                <Icon name="check" className="size-4" strokeWidth={3} />
+              </span>
               <span>{tr(key)}</span>
             </li>
           ))}
         </ul>
         {/* Only shown once a price is set in src/config/product.ts. */}
-        {price ? <p className="mt-5 text-3xl font-extrabold">{price}</p> : null}
+        {price ? <p className="mt-5 text-4xl font-black tracking-tight">{price}</p> : null}
       </Card>
 
-      {productConfig.demoMode ? <Note>{t("demoNote")}</Note> : null}
+      {productConfig.demoMode ? <Note icon="bolt">{t("demoNote")}</Note> : null}
 
       <UnlockForm />
     </div>

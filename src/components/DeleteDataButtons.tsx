@@ -2,23 +2,27 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { buttonStyles } from "./ui";
+import { Icon } from "./Icon";
 
-/** Step 1: buttons only. Real deletion is wired in step 8. */
+/** Discreet delete links. Step 1: buttons only. Real deletion is wired in step 8. */
 export function DeleteDataButtons() {
   const t = useTranslations("deleteData");
   const [message, setMessage] = useState<string | null>(null);
+  const link =
+    "inline-flex min-h-11 items-center gap-2 text-base font-semibold text-muted underline-offset-4 hover:text-bad hover:underline";
 
   return (
-    <div className="space-y-3">
-      <button type="button" className={buttonStyles.secondary} onClick={() => setMessage(t("demoDone"))}>
+    <div className="flex flex-col items-center gap-0.5 pt-2">
+      <button type="button" className={link} onClick={() => setMessage(t("demoDone"))}>
+        <Icon name="trash" className="size-4" />
         {t("photos")}
       </button>
-      <button type="button" className={buttonStyles.ghost} onClick={() => setMessage(t("demoDone"))}>
+      <button type="button" className={link} onClick={() => setMessage(t("demoDone"))}>
+        <Icon name="trash" className="size-4" />
         {t("all")}
       </button>
       {message ? (
-        <p role="status" className="text-center text-base text-muted">
+        <p role="status" className="mt-2 text-center text-base text-muted">
           {message}
         </p>
       ) : null}

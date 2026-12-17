@@ -1,3 +1,4 @@
+import type { PhotoScene } from "@/components/FakePhoto";
 import type { Locale } from "@/i18n/routing";
 
 /**
@@ -11,6 +12,8 @@ export type MockPhoto = {
   id: string;
   /** Short description of what the photo shows (stands in for the image). */
   label: string;
+  /** Which fake thumbnail to draw (demo only). */
+  scene: PhotoScene;
   verdict: PhotoVerdict;
   /** 1 = best photo. */
   rank: number;
@@ -21,10 +24,13 @@ export type MockAnalysis = {
   id: string;
   score: number;
   scoreLabel: string;
+  /** One short, direct sentence under the score. */
+  verdict: string;
   subscores: { label: string; value: number }[];
-  freeErrors: { title: string; why: string }[];
+  freeErrors: { title: string; why: string; impact: "high" | "medium" }[];
   photos: MockPhoto[];
-  recommendedOrder: string[];
+  /** Kept photos by id, then photos to add (no id). */
+  recommendedOrder: { photoId?: string; scene: PhotoScene; label: string }[];
   bios: { style: string; text: string }[];
   openers: string[];
   actionPlan: { when: string; tasks: string[] }[];
@@ -34,6 +40,7 @@ const fr: MockAnalysis = {
   id: "demo-0001",
   score: 54,
   scoreLabel: "Profil sous-exploité",
+  verdict: "Tes photos cachent ce que tu as de mieux. Ça se répare.",
   subscores: [
     { label: "Qualité des photos", value: 48 },
     { label: "Variété", value: 55 },
@@ -45,26 +52,28 @@ const fr: MockAnalysis = {
     {
       title: "Ta première photo te coûte des matchs",
       why: "Selfie en voiture, lunettes de soleil, contre-jour : on ne voit pas ton visage. La première photo décide du swipe en moins d'une seconde. Là, elle ne donne aucune raison de s'arrêter.",
+      impact: "high",
     },
     {
       title: "Ta bio ne donne aucune prise pour te répondre",
       why: "« J'aime voyager et sortir avec mes potes » : la moitié des profils disent la même chose. Rien de précis, donc rien à quoi rebondir. Résultat : des matchs qui ne t'écrivent pas.",
+      impact: "medium",
     },
   ],
   photos: [
-    { id: "p3", label: "Portrait en extérieur, lumière naturelle, sourire", verdict: "keep", rank: 1, reason: "Visage net, regard caméra, lumière douce. C'est ta meilleure photo : elle doit passer en premier." },
-    { id: "p6", label: "En train de cuisiner chez toi", verdict: "keep", rank: 2, reason: "Montre une activité et donne un sujet de conversation tout trouvé." },
-    { id: "p4", label: "Randonnée, plan large", verdict: "keep", rank: 3, reason: "Bonne preuve de mode de vie. Recadre un peu pour qu'on te reconnaisse." },
-    { id: "p2", label: "Photo de groupe à quatre", verdict: "remove", rank: 4, reason: "On ne sait pas lequel tu es. Une photo de groupe ne marche que si tu es évident." },
-    { id: "p5", label: "Au bar, photo floue", verdict: "remove", rank: 5, reason: "Floue et sombre : elle tire tout le profil vers le bas." },
-    { id: "p1", label: "Selfie en voiture, lunettes de soleil", verdict: "remove", rank: 6, reason: "Visage caché, angle par en dessous, cadre de voiture : le cliché le plus swipé à gauche." },
+    { id: "p3", scene: "portrait", label: "Portrait en extérieur, lumière naturelle, sourire", verdict: "keep", rank: 1, reason: "Visage net, regard caméra, lumière douce. C'est ta meilleure photo : elle doit passer en premier." },
+    { id: "p6", scene: "cooking", label: "En train de cuisiner chez toi", verdict: "keep", rank: 2, reason: "Montre une activité et donne un sujet de conversation tout trouvé." },
+    { id: "p4", scene: "hike", label: "Randonnée, plan large", verdict: "keep", rank: 3, reason: "Bonne preuve de mode de vie. Recadre un peu pour qu'on te reconnaisse." },
+    { id: "p2", scene: "group", label: "Photo de groupe à quatre", verdict: "remove", rank: 4, reason: "On ne sait pas lequel tu es. Une photo de groupe ne marche que si tu es évident." },
+    { id: "p5", scene: "bar", label: "Au bar, photo floue", verdict: "remove", rank: 5, reason: "Floue et sombre : elle tire tout le profil vers le bas." },
+    { id: "p1", scene: "car", label: "Selfie en voiture, lunettes de soleil", verdict: "remove", rank: 6, reason: "Visage caché, angle par en dessous, cadre de voiture : le cliché le plus swipé à gauche." },
   ],
   recommendedOrder: [
-    "Portrait en extérieur (ta photo n°1)",
-    "En train de cuisiner",
-    "Randonnée, recadrée",
-    "À ajouter : photo en pied, bien habillé, de jour",
-    "À ajouter : photo avec des amis où tu es clairement au centre",
+    { photoId: "p3", scene: "portrait", label: "Portrait en extérieur" },
+    { photoId: "p6", scene: "cooking", label: "En cuisine" },
+    { photoId: "p4", scene: "hike", label: "Randonnée, recadrée" },
+    { scene: "full", label: "Photo en pied, de jour" },
+    { scene: "friends", label: "Avec des amis, au centre" },
   ],
   bios: [
     { style: "Direct", text: "Ingénieur le jour, cuisinier du dimanche. Je cherche quelqu'un avec qui tester les adresses que je note depuis deux ans. Tu choisis le quartier, je choisis le dessert." },
@@ -113,6 +122,7 @@ const en: MockAnalysis = {
   id: "demo-0001",
   score: 54,
   scoreLabel: "Under-performing profile",
+  verdict: "Your photos hide your best side. That's fixable.",
   subscores: [
     { label: "Photo quality", value: 48 },
     { label: "Variety", value: 55 },
@@ -124,26 +134,28 @@ const en: MockAnalysis = {
     {
       title: "Your first photo is costing you matches",
       why: "Car selfie, sunglasses, backlit: nobody can see your face. Your first photo decides the swipe in under a second. Right now it gives no reason to stop.",
+      impact: "high",
     },
     {
       title: "Your bio gives people nothing to reply to",
       why: "\"I love travel and hanging out with friends\" is what half of all profiles say. Nothing specific means nothing to react to. That's why matches don't message you.",
+      impact: "medium",
     },
   ],
   photos: [
-    { id: "p3", label: "Outdoor portrait, natural light, smiling", verdict: "keep", rank: 1, reason: "Sharp face, eye contact, soft light. This is your best photo: it goes first." },
-    { id: "p6", label: "Cooking at home", verdict: "keep", rank: 2, reason: "Shows an activity and hands people an easy conversation starter." },
-    { id: "p4", label: "Hiking, wide shot", verdict: "keep", rank: 3, reason: "Good lifestyle proof. Crop it a little so you're recognisable." },
-    { id: "p2", label: "Group photo of four", verdict: "remove", rank: 4, reason: "Nobody knows which one is you. Group shots only work when you're obvious." },
-    { id: "p5", label: "At a bar, blurry", verdict: "remove", rank: 5, reason: "Blurry and dark: it drags the whole profile down." },
-    { id: "p1", label: "Car selfie with sunglasses", verdict: "remove", rank: 6, reason: "Hidden face, low angle, car seat: the most left-swiped photo there is." },
+    { id: "p3", scene: "portrait", label: "Outdoor portrait, natural light, smiling", verdict: "keep", rank: 1, reason: "Sharp face, eye contact, soft light. This is your best photo: it goes first." },
+    { id: "p6", scene: "cooking", label: "Cooking at home", verdict: "keep", rank: 2, reason: "Shows an activity and hands people an easy conversation starter." },
+    { id: "p4", scene: "hike", label: "Hiking, wide shot", verdict: "keep", rank: 3, reason: "Good lifestyle proof. Crop it a little so you're recognisable." },
+    { id: "p2", scene: "group", label: "Group photo of four", verdict: "remove", rank: 4, reason: "Nobody knows which one is you. Group shots only work when you're obvious." },
+    { id: "p5", scene: "bar", label: "At a bar, blurry", verdict: "remove", rank: 5, reason: "Blurry and dark: it drags the whole profile down." },
+    { id: "p1", scene: "car", label: "Car selfie with sunglasses", verdict: "remove", rank: 6, reason: "Hidden face, low angle, car seat: the most left-swiped photo there is." },
   ],
   recommendedOrder: [
-    "Outdoor portrait (your #1 photo)",
-    "Cooking at home",
-    "Hiking, cropped",
-    "To add: full-body photo, well dressed, in daylight",
-    "To add: photo with friends where you're clearly in the centre",
+    { photoId: "p3", scene: "portrait", label: "Outdoor portrait" },
+    { photoId: "p6", scene: "cooking", label: "Cooking" },
+    { photoId: "p4", scene: "hike", label: "Hiking, cropped" },
+    { scene: "full", label: "Full-body, daylight" },
+    { scene: "friends", label: "With friends, centre" },
   ],
   bios: [
     { style: "Direct", text: "Engineer by day, Sunday cook. Looking for someone to try the places I've been saving for two years. You pick the neighbourhood, I pick dessert." },

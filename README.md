@@ -65,10 +65,12 @@ Remplace `/fr` par `/en` pour l'anglais, ou utilise le bouton de langue en haut 
 | Pour changer… | Fichier |
 |---|---|
 | Tous les textes de l'interface | `messages/fr.json` et `messages/en.json` |
-| Les textes provisoires de l'accueil | bloc `"home"` dans ces deux fichiers |
+| Les textes de l'accueil | bloc `"home"` dans ces deux fichiers |
 | Le prix (aucun affiché pour l'instant) | `unlockPriceLabel` dans `src/config/product.ts` |
 | Le mode démo, les durées de conservation | `src/config/product.ts` |
-| Les couleurs | bloc `@theme` dans `src/app/globals.css` |
+| Les couleurs (accent vert lime unique, rouge = problème) | bloc `@theme` dans `src/app/globals.css` |
+| Les icônes | `src/components/Icon.tsx` (SVG, pas d'emoji) |
+| Les fausses miniatures photo | `src/components/FakePhoto.tsx` |
 | Les données fictives (score, erreurs, bios…) | `src/mock/analysis.ts` |
 | Le prestataire de paiement | `src/lib/payments/` (point d'intégration, prestataire « demo » uniquement) |
 
@@ -86,6 +88,7 @@ src/proxy.ts           redirection vers /fr ou /en
 scripts/               génération de l'aperçu cliquable
 preview/               aperçu cliquable généré (ne pas modifier à la main)
 docs/briefs/           un brief par étape, à transmettre à un autre agent
+docs/captures/         captures iPhone de chaque écran
 ```
 
 Stack : Next.js 16, TypeScript, Tailwind CSS 4, next-intl.

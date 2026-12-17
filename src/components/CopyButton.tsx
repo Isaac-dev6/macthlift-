@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { Icon } from "./Icon";
 
 export function CopyButton({ text }: { text: string }) {
   const t = useTranslations("report");
@@ -21,9 +22,13 @@ export function CopyButton({ text }: { text: string }) {
     <button
       type="button"
       onClick={copy}
-      className="min-h-11 shrink-0 rounded-xl border border-line px-4 text-base font-semibold text-fg hover:bg-surface-2"
+      data-copy={text}
+      className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full px-4 text-base font-bold transition active:scale-95 ${
+        copied ? "bg-accent text-ink" : "bg-white/[0.08] text-fg hover:bg-white/[0.12]"
+      }`}
     >
-      {copied ? `✓ ${t("copied")}` : t("copy")}
+      <Icon name={copied ? "check" : "copy"} className="size-4" strokeWidth={2.5} />
+      <span data-label>{copied ? t("copied") : t("copy")}</span>
     </button>
   );
 }

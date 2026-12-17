@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useActionState, useState } from "react";
+import { Icon } from "@/components/Icon";
 import { BottomAction, buttonStyles } from "@/components/ui";
 import { startCheckout, type UnlockState } from "./actions";
 
@@ -20,7 +21,7 @@ export function UnlockForm() {
       <input type="hidden" name="locale" value={locale} />
 
       <div>
-        <label htmlFor="email" className="mb-2 block text-lg font-semibold">
+        <label htmlFor="email" className="mb-2 block text-lg font-extrabold">
           {t("emailLabel")}
         </label>
         <input
@@ -35,20 +36,20 @@ export function UnlockForm() {
           placeholder={t("emailPlaceholder")}
           aria-invalid={state.error === "email"}
           aria-describedby="email-hint"
-          className="min-h-14 w-full rounded-2xl border border-line bg-surface px-4 text-lg text-fg placeholder:text-muted/60 focus:border-accent focus:outline-none"
+          className={`min-h-16 w-full rounded-2xl border bg-surface px-5 text-lg text-fg placeholder:text-muted/60 focus:border-accent focus:outline-none ${state.error === "email" ? "border-bad" : "border-white/10"}`}
         />
         <p id="email-hint" className={`mt-2 text-base ${state.error === "email" ? "text-bad" : "text-muted"}`}>
           {state.error === "email" ? t("errorEmail") : t("emailHint")}
         </p>
       </div>
 
-      <label className="flex cursor-pointer items-start gap-4 rounded-2xl border border-line bg-surface p-4 text-base">
+      <label className={`flex cursor-pointer items-start gap-4 rounded-2xl border bg-surface p-4 text-base leading-snug ${state.error === "waiver" ? "border-bad" : "border-white/[0.07]"}`}>
         <input
           type="checkbox"
           name="waiver"
           checked={waiver}
           onChange={(e) => setWaiver(e.target.checked)}
-          className="mt-1 size-6 shrink-0 accent-[var(--color-accent)]"
+          className="mt-0.5 size-6 shrink-0 accent-[var(--color-accent)]"
           aria-invalid={state.error === "waiver"}
         />
         <span>{t("waiver")}</span>
@@ -59,7 +60,10 @@ export function UnlockForm() {
         <button type="submit" disabled={pending} className={buttonStyles.primary}>
           {pending ? "…" : t("cta")}
         </button>
-        <p className="mt-2 text-center text-base text-muted">{t("secureNote")}</p>
+        <p className="mt-3 text-center text-base text-muted">
+          <Icon name="lock" className="mr-1.5 inline size-4 align-[-2px]" />
+          {t("secureNote")}
+        </p>
       </BottomAction>
     </form>
   );

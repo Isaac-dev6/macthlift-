@@ -20,7 +20,7 @@ const { chromium, devices } = require("playwright");
 const BASE = process.env.PREVIEW_BASE ?? "http://localhost:3000";
 const LOCALES = ["fr", "en"];
 const QUESTION_COUNT = 5;
-const ANALYZING_STEPS = 5;
+const ANALYZING_STEPS = 4;
 const messages = Object.fromEntries(
   LOCALES.map((l) => [l, JSON.parse(readFileSync(`messages/${l}.json`, "utf8"))]),
 );
@@ -57,11 +57,9 @@ async function capture(page, id, kind, extra = {}) {
       }
       if (kind === "unlock") body.querySelector("form")?.setAttribute("data-act", "unlock");
       if (kind === "report") {
-        body.querySelectorAll("button").forEach((b) => {
-          if (b.textContent !== extra.copyLabel) return;
-          const p = b.closest(".rounded-3xl")?.querySelector("p");
+        body.querySelectorAll("button[data-copy]").forEach((b) => {
           b.setAttribute("data-act", "copy");
-          b.setAttribute("data-text", p?.textContent ?? "");
+          b.setAttribute("data-text", b.getAttribute("data-copy"));
         });
       }
       if (kind === "report" || kind === "result") {
@@ -126,7 +124,6 @@ for (const locale of LOCALES) {
     await go(`/${path}`);
     const m = messages[locale];
     await capture(page, `${locale}-${path}`, kind, {
-      copyLabel: m.report.copy,
       deleteLabels: [m.deleteData.photos, m.deleteData.all],
     });
   }
@@ -186,10 +183,12 @@ const runtime = `
     if (go) { location.hash = go.dataset.go; return; }
     const copy = e.target.closest('[data-act=copy]');
     if (copy) {
-      const label = copy.textContent;
+      const span = copy.querySelector('[data-label]') || copy;
+      const label = span.textContent;
       navigator.clipboard?.writeText(copy.dataset.text).then(() => {
-        copy.textContent = '✓ ' + S[lang(sectionOf(copy).dataset.state)].copied;
-        setTimeout(() => (copy.textContent = label), 1800);
+        span.textContent = S[lang(sectionOf(copy).dataset.state)].copied;
+        copy.classList.add('bg-accent', 'text-ink');
+        setTimeout(() => { span.textContent = label; copy.classList.remove('bg-accent', 'text-ink'); }, 1800);
       }).catch(() => {});
       return;
     }
@@ -218,12 +217,12 @@ const runtime = `
       let grid = sec.querySelector('.preview-grid');
       if (!grid) {
         grid = document.createElement('ul');
-        grid.className = 'preview-grid grid grid-cols-3 gap-3';
-        sec.querySelector('[data-act=count]').after(grid);
+        grid.className = 'preview-grid grid grid-cols-3 gap-2.5';
+        sec.querySelector('[data-act=count]').closest('label').after(grid);
       }
       for (const f of [...e.target.files].slice(0, s.maxImages - grid.children.length)) {
         const li = document.createElement('li');
-        li.className = 'aspect-[3/4] overflow-hidden rounded-2xl border border-line bg-surface-2';
+        li.className = 'relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 bg-surface-2';
         const img = document.createElement('img');
         img.src = URL.createObjectURL(f); img.alt = ''; img.className = 'size-full object-cover';
         li.append(img); grid.append(li);
@@ -266,8 +265,8 @@ const doc = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MatchLift, aperçu de l'étape 1</title>
-<meta name="claude:search" content="Clickable mobile preview of MatchLift, a dating-profile review app, in French and English. You tap through the whole journey: home, questions, photo upload, analysis, free score, unlock screen and full report. Dark premium design with gold accents. All data is made up.">
+<title>MatchLift, aperçu de l'étape 1.5 (design)</title>
+<meta name="claude:search" content="Clickable mobile preview of MatchLift, a dating-profile review app, in French and English. You tap through the whole journey: home, questions, photo upload, analysis, free score, unlock screen and full report. Dark premium design with electric lime accents, profile-card visuals and a large score gauge. All data is made up.">
 <style>${css}
 section[hidden]{display:none!important}
 </style>

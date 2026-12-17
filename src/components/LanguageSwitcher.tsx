@@ -14,9 +14,9 @@ export function LanguageSwitcher() {
       href={pathname}
       locale={other}
       aria-label={t("switchLanguageLabel")}
-      className="flex min-h-11 items-center rounded-full border border-line px-4 text-base font-medium text-muted hover:text-fg"
+      className="flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-base font-bold text-muted uppercase hover:text-fg"
     >
-      {t("switchLanguage")}
+      {other}
     </Link>
   );
 }
