@@ -25,6 +25,17 @@ Le bouton « Copier » peut ne pas marcher sur téléphone dans ce mode (le navi
 
 Sans téléphone : dans Chrome, ouvre les outils de développement (F12) et clique sur l'icône téléphone pour simuler un iPhone.
 
+### Aperçu cliquable (sans rien installer)
+
+`preview/index.html` est une copie cliquable de tous les écrans (FR et EN) en un seul fichier, générée à partir de la vraie app. Pour la régénérer après un changement :
+
+```bash
+npm run build && npm start     # dans un premier terminal
+npm run preview:build          # dans un second terminal
+```
+
+Le script utilise Playwright avec Chromium (déjà présent dans l'environnement cloud ; ailleurs : `npm i -D playwright && npx playwright install chromium`).
+
 ### Vérifications
 
 ```bash
@@ -72,6 +83,9 @@ src/i18n/              configuration des langues
 src/lib/payments/      interface de paiement, indépendante du prestataire
 src/mock/              données fictives de l'étape 1
 src/proxy.ts           redirection vers /fr ou /en
+scripts/               génération de l'aperçu cliquable
+preview/               aperçu cliquable généré (ne pas modifier à la main)
+docs/briefs/           un brief par étape, à transmettre à un autre agent
 ```
 
 Stack : Next.js 16, TypeScript, Tailwind CSS 4, next-intl.
