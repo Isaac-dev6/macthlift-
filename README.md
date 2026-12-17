@@ -1,1 +1,77 @@
-# macthlift-
+# MatchLift
+
+Application web mobile qui analyse et répare un profil de dating (Tinder, Hinge, Bumble).
+
+**État actuel : étape 1, le squelette.** Tous les écrans existent et sont reliés, en français et en anglais, avec des **données fictives**. Pas de base de données, pas d'upload réel, pas d'IA, pas de paiement, pas de clé.
+
+## Lancer le projet
+
+Il faut [Node.js](https://nodejs.org) 20 ou plus.
+
+```bash
+npm install
+npm run dev
+```
+
+Puis ouvre http://localhost:3000 : tu es redirigé vers `/fr` ou `/en` selon la langue de ton navigateur.
+
+### Tester sur ton téléphone
+
+1. Ton ordinateur et ton téléphone doivent être sur le même Wi-Fi.
+2. Lance `npm run dev -- -H 0.0.0.0`.
+3. Dans le terminal, Next.js affiche une ligne `Network: http://192.168.x.x:3000`. Ouvre cette adresse sur ton téléphone.
+
+Le bouton « Copier » peut ne pas marcher sur téléphone dans ce mode (le navigateur exige une connexion HTTPS). Il marchera une fois le site en ligne.
+
+Sans téléphone : dans Chrome, ouvre les outils de développement (F12) et clique sur l'icône téléphone pour simuler un iPhone.
+
+### Vérifications
+
+```bash
+npm run lint    # règles de code
+npm run build   # build de production (vérifie aussi les types)
+```
+
+## Le parcours
+
+| Écran | Adresse |
+|---|---|
+| Accueil | `/fr` |
+| Questions | `/fr/questions` |
+| Upload | `/fr/upload` |
+| Analyse en cours | `/fr/analyzing` |
+| Résultat gratuit | `/fr/result` |
+| Avant paiement | `/fr/unlock` |
+| Résultat complet | `/fr/report` |
+| Confidentialité | `/fr/privacy` |
+| CGV et mentions légales | `/fr/terms` |
+| Erreur 404 | toute adresse inconnue, par exemple `/fr/xyz` |
+
+Remplace `/fr` par `/en` pour l'anglais, ou utilise le bouton de langue en haut à droite.
+
+## Où changer quoi
+
+| Pour changer… | Fichier |
+|---|---|
+| Tous les textes de l'interface | `messages/fr.json` et `messages/en.json` |
+| Les textes provisoires de l'accueil | bloc `"home"` dans ces deux fichiers |
+| Le prix (aucun affiché pour l'instant) | `unlockPriceLabel` dans `src/config/product.ts` |
+| Le mode démo, les durées de conservation | `src/config/product.ts` |
+| Les couleurs | bloc `@theme` dans `src/app/globals.css` |
+| Les données fictives (score, erreurs, bios…) | `src/mock/analysis.ts` |
+| Le prestataire de paiement | `src/lib/payments/` (point d'intégration, prestataire « demo » uniquement) |
+
+## Structure
+
+```
+messages/              textes FR et EN
+src/app/[locale]/      un dossier par écran
+src/components/        éléments partagés (boutons, jauge de score, en-tête…)
+src/config/product.ts  réglages produit
+src/i18n/              configuration des langues
+src/lib/payments/      interface de paiement, indépendante du prestataire
+src/mock/              données fictives de l'étape 1
+src/proxy.ts           redirection vers /fr ou /en
+```
+
+Stack : Next.js 16, TypeScript, Tailwind CSS 4, next-intl.

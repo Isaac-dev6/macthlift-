@@ -1,0 +1,177 @@
+{
+  "common": {
+    "demoBanner": "Démo : toutes les données sont fictives",
+    "back": "Retour",
+    "next": "Suivant",
+    "stepOf": "Étape {current} sur {total}",
+    "switchLanguage": "English",
+    "switchLanguageLabel": "Passer en anglais",
+    "privacy": "Confidentialité",
+    "terms": "CGV et mentions légales",
+    "home": "Accueil"
+  },
+  "home": {
+    "eyebrow": "Texte provisoire",
+    "title": "Pas assez de matchs ? Ton profil te freine.",
+    "subtitle": "Envoie les captures de ton profil Tinder, Hinge ou Bumble. Tu reçois ton score sur 100 et tes 2 erreurs principales, gratuitement.",
+    "cta": "Analyser mon profil",
+    "bullet1": "Score sur 100 en moins d'une minute",
+    "bullet2": "Ce qu'on juge : tes photos, ton ordre, ta bio. Pas ton physique.",
+    "bullet3": "Tes photos sont supprimées automatiquement après 7 jours",
+    "sampleLabel": "Exemple de résultat",
+    "sampleError": "Ta première photo te coûte des matchs"
+  },
+  "questions": {
+    "title": "Quelques questions",
+    "subtitle": "Pour adapter le diagnostic à ta situation.",
+    "app": {
+      "label": "Sur quelle application es-tu ?",
+      "tinder": "Tinder",
+      "hinge": "Hinge",
+      "bumble": "Bumble",
+      "several": "Plusieurs"
+    },
+    "age": {
+      "label": "Quel âge as-tu ?",
+      "a20": "20 – 24 ans",
+      "a25": "25 – 29 ans",
+      "a30": "30 – 35 ans",
+      "other": "Autre"
+    },
+    "lookingFor": {
+      "label": "Qui veux-tu rencontrer ?",
+      "women": "Des femmes",
+      "men": "Des hommes",
+      "everyone": "Tout le monde"
+    },
+    "goal": {
+      "label": "Qu'est-ce que tu cherches ?",
+      "serious": "Une relation sérieuse",
+      "open": "Je verrai bien",
+      "casual": "Des rencontres légères"
+    },
+    "matches": {
+      "label": "Combien de matchs par semaine aujourd'hui ?",
+      "m0": "Aucun",
+      "m1": "1 à 3",
+      "m4": "4 à 10",
+      "m10": "Plus de 10"
+    },
+    "finish": "Passer aux photos"
+  },
+  "upload": {
+    "title": "Ton profil",
+    "subtitle": "Ajoute les captures de ton profil, ou directement tes photos et une capture de ta bio.",
+    "guideTitle": "Ce qu'il nous faut",
+    "guide1": "Toutes tes photos de profil, dans l'ordre actuel",
+    "guide2": "Une capture de ta bio et de tes prompts",
+    "guide3": "Jusqu'à {max} images",
+    "pick": "Choisir dans ma galerie",
+    "count": "{count} / {max} images",
+    "remove": "Retirer l'image {index}",
+    "demoNote": "Démo : tes images restent sur ton téléphone. Rien n'est envoyé.",
+    "consent": "J'ai 18 ans ou plus et ce sont mes propres photos.",
+    "submit": "Lancer l'analyse",
+    "submitDemo": "Continuer avec un profil de démo",
+    "consentRequired": "Coche la case pour continuer."
+  },
+  "analyzing": {
+    "title": "Analyse en cours",
+    "subtitle": "Environ 30 secondes. Ne ferme pas la page.",
+    "step1": "Lecture de tes photos",
+    "step2": "Qualité, lumière et cadrage",
+    "step3": "Variété et ordre des photos",
+    "step4": "Lecture de ta bio",
+    "step5": "Calcul de ton score",
+    "done": "Terminé"
+  },
+  "result": {
+    "title": "Ton diagnostic",
+    "scoreLabel": "Score de ton profil",
+    "outOf": "sur 100",
+    "scoreHint": "On note l'exécution de ton profil, pas ton physique.",
+    "errorsTitle": "Tes 2 erreurs principales",
+    "errorNumber": "Erreur {n}",
+    "lockedTitle": "Dans ton diagnostic complet",
+    "locked1": "Le classement de chacune de tes photos",
+    "locked2": "Les photos à garder et à supprimer",
+    "locked3": "L'ordre recommandé",
+    "locked4": "Ta bio réécrite en 3 styles",
+    "locked5": "10 premières phrases prêtes à envoyer",
+    "locked6": "Ton plan d'action",
+    "lockedBadge": "Verrouillé",
+    "unlockCta": "Débloquer mon diagnostic complet"
+  },
+  "unlock": {
+    "title": "Débloquer mon diagnostic complet",
+    "subtitle": "Tout ce qu'il faut pour réparer ton profil, étape par étape.",
+    "includesTitle": "Ce que tu reçois",
+    "emailLabel": "Ton e-mail",
+    "emailPlaceholder": "toi@exemple.com",
+    "emailHint": "Pour t'envoyer le lien de ton diagnostic. Pas de spam.",
+    "waiver": "Je veux accéder à mon diagnostic tout de suite et je renonce à mon droit de rétractation de 14 jours.",
+    "cta": "Débloquer mon diagnostic complet",
+    "demoNote": "Démo : aucun paiement. Le bouton t'emmène directement au diagnostic complet.",
+    "secureNote": "Paiement sécurisé par un prestataire spécialisé. Nous ne voyons jamais ta carte.",
+    "errorEmail": "Entre une adresse e-mail valide.",
+    "errorWaiver": "Coche la case pour continuer."
+  },
+  "report": {
+    "title": "Ton diagnostic complet",
+    "subscoresTitle": "Détail du score",
+    "photosTitle": "Tes photos, classées",
+    "photosHint": "Dans la vraie version, tu verras tes propres miniatures ici.",
+    "keep": "Garder",
+    "remove": "Supprimer",
+    "rank": "N° {rank}",
+    "orderTitle": "L'ordre recommandé",
+    "biosTitle": "Ta bio, en 3 styles",
+    "openersTitle": "10 premières phrases",
+    "planTitle": "Ton plan d'action",
+    "copy": "Copier",
+    "copied": "Copié",
+    "saveTitle": "Garde ce lien",
+    "saveText": "Ton diagnostic reste accessible 90 jours avec ton lien secret. On te l'envoie aussi par e-mail."
+  },
+  "deleteData": {
+    "photos": "Supprimer mes photos maintenant",
+    "all": "Supprimer toute mon analyse",
+    "demoDone": "Démo : rien n'a été stocké, il n'y a rien à supprimer."
+  },
+  "privacy": {
+    "title": "Confidentialité",
+    "draft": "Texte provisoire, à faire valider juridiquement avant la mise en ligne.",
+    "whatTitle": "Ce que nous collectons",
+    "whatText": "Les images que tu envoies, tes réponses aux questions et, si tu débloques le diagnostic complet, ton e-mail. Pas de compte, pas de mot de passe.",
+    "whyTitle": "Pourquoi",
+    "whyText": "Uniquement pour produire ton diagnostic. Tes images ne servent à rien d'autre : pas de reconnaissance faciale, pas de revente, pas de publicité.",
+    "keepTitle": "Combien de temps",
+    "keepText": "Tes images sont supprimées automatiquement {imagesDays} jours après l'analyse. Les résultats texte sont supprimés après {resultsDays} jours.",
+    "deleteTitle": "Supprimer tout, tout de suite",
+    "deleteText": "Sur ton diagnostic, deux boutons : « Supprimer mes photos maintenant » et « Supprimer toute mon analyse ». La suppression est immédiate.",
+    "whereTitle": "Où sont tes données",
+    "whereText": "Sur des serveurs situés dans l'Union européenne, dans un espace privé. Les métadonnées de tes photos (dont la position GPS) sont retirées avant l'envoi."
+  },
+  "terms": {
+    "title": "CGV et mentions légales",
+    "draft": "Texte provisoire, à compléter quand l'entité juridique, le prix et le prestataire de paiement seront choisis.",
+    "publisherTitle": "Éditeur",
+    "publisherText": "MatchLift (nom de travail). Raison sociale, adresse et contact : à compléter.",
+    "serviceTitle": "Le service",
+    "serviceText": "MatchLift analyse l'exécution de ton profil de rencontre (photos, ordre, bio) et donne des recommandations. Il ne garantit pas un nombre de matchs.",
+    "priceTitle": "Prix et paiement",
+    "priceText": "Prix et modalités de paiement : à compléter.",
+    "withdrawalTitle": "Droit de rétractation",
+    "withdrawalText": "Le diagnostic complet est un contenu numérique fourni immédiatement. En cochant la case prévue avant le paiement, tu renonces à ton droit de rétractation de 14 jours.",
+    "ageTitle": "Âge minimum",
+    "ageText": "Le service est réservé aux personnes de 18 ans ou plus."
+  },
+  "errors": {
+    "notFoundTitle": "Page introuvable",
+    "notFoundText": "Cette page n'existe pas ou a été supprimée.",
+    "errorTitle": "Quelque chose a planté",
+    "errorText": "Ce n'est pas toi, c'est nous. Réessaie dans un instant.",
+    "retry": "Réessayer",
+    "home": "Retour à l'accueil"
+  }
+}

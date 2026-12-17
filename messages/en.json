@@ -1,0 +1,177 @@
+{
+  "common": {
+    "demoBanner": "Demo: all data is made up",
+    "back": "Back",
+    "next": "Next",
+    "stepOf": "Step {current} of {total}",
+    "switchLanguage": "Français",
+    "switchLanguageLabel": "Switch to French",
+    "privacy": "Privacy",
+    "terms": "Terms and legal notice",
+    "home": "Home"
+  },
+  "home": {
+    "eyebrow": "Placeholder copy",
+    "title": "Not enough matches? Your profile is holding you back.",
+    "subtitle": "Send screenshots of your Tinder, Hinge or Bumble profile. Get your score out of 100 and your 2 biggest mistakes, free.",
+    "cta": "Analyze my profile",
+    "bullet1": "Score out of 100 in under a minute",
+    "bullet2": "We judge your photos, their order and your bio. Not your looks.",
+    "bullet3": "Your photos are deleted automatically after 7 days",
+    "sampleLabel": "Sample result",
+    "sampleError": "Your first photo is costing you matches"
+  },
+  "questions": {
+    "title": "A few questions",
+    "subtitle": "So the diagnosis fits your situation.",
+    "app": {
+      "label": "Which app are you on?",
+      "tinder": "Tinder",
+      "hinge": "Hinge",
+      "bumble": "Bumble",
+      "several": "Several"
+    },
+    "age": {
+      "label": "How old are you?",
+      "a20": "20 – 24",
+      "a25": "25 – 29",
+      "a30": "30 – 35",
+      "other": "Other"
+    },
+    "lookingFor": {
+      "label": "Who do you want to meet?",
+      "women": "Women",
+      "men": "Men",
+      "everyone": "Everyone"
+    },
+    "goal": {
+      "label": "What are you looking for?",
+      "serious": "A serious relationship",
+      "open": "Open to see",
+      "casual": "Something casual"
+    },
+    "matches": {
+      "label": "How many matches per week right now?",
+      "m0": "None",
+      "m1": "1 to 3",
+      "m4": "4 to 10",
+      "m10": "More than 10"
+    },
+    "finish": "Go to photos"
+  },
+  "upload": {
+    "title": "Your profile",
+    "subtitle": "Add screenshots of your profile, or your photos plus a screenshot of your bio.",
+    "guideTitle": "What we need",
+    "guide1": "All your profile photos, in their current order",
+    "guide2": "A screenshot of your bio and prompts",
+    "guide3": "Up to {max} images",
+    "pick": "Choose from my gallery",
+    "count": "{count} / {max} images",
+    "remove": "Remove image {index}",
+    "demoNote": "Demo: your images stay on your phone. Nothing is sent.",
+    "consent": "I am 18 or older and these are my own photos.",
+    "submit": "Start the analysis",
+    "submitDemo": "Continue with a demo profile",
+    "consentRequired": "Tick the box to continue."
+  },
+  "analyzing": {
+    "title": "Analyzing",
+    "subtitle": "About 30 seconds. Keep this page open.",
+    "step1": "Reading your photos",
+    "step2": "Quality, light and framing",
+    "step3": "Variety and photo order",
+    "step4": "Reading your bio",
+    "step5": "Computing your score",
+    "done": "Done"
+  },
+  "result": {
+    "title": "Your diagnosis",
+    "scoreLabel": "Your profile score",
+    "outOf": "out of 100",
+    "scoreHint": "We rate how your profile is put together, not your looks.",
+    "errorsTitle": "Your 2 biggest mistakes",
+    "errorNumber": "Mistake {n}",
+    "lockedTitle": "In your full diagnosis",
+    "locked1": "A ranking of every photo",
+    "locked2": "Which photos to keep and which to delete",
+    "locked3": "The recommended order",
+    "locked4": "Your bio rewritten in 3 styles",
+    "locked5": "10 ready-to-send openers",
+    "locked6": "Your action plan",
+    "lockedBadge": "Locked",
+    "unlockCta": "Unlock my full diagnosis"
+  },
+  "unlock": {
+    "title": "Unlock my full diagnosis",
+    "subtitle": "Everything you need to fix your profile, step by step.",
+    "includesTitle": "What you get",
+    "emailLabel": "Your email",
+    "emailPlaceholder": "you@example.com",
+    "emailHint": "So we can send you the link to your diagnosis. No spam.",
+    "waiver": "I want access to my diagnosis right away and I waive my 14-day right of withdrawal.",
+    "cta": "Unlock my full diagnosis",
+    "demoNote": "Demo: no payment. The button takes you straight to the full diagnosis.",
+    "secureNote": "Payment secured by a specialist provider. We never see your card.",
+    "errorEmail": "Enter a valid email address.",
+    "errorWaiver": "Tick the box to continue."
+  },
+  "report": {
+    "title": "Your full diagnosis",
+    "subscoresTitle": "Score breakdown",
+    "photosTitle": "Your photos, ranked",
+    "photosHint": "In the real version, your own thumbnails appear here.",
+    "keep": "Keep",
+    "remove": "Delete",
+    "rank": "#{rank}",
+    "orderTitle": "Recommended order",
+    "biosTitle": "Your bio, 3 styles",
+    "openersTitle": "10 openers",
+    "planTitle": "Your action plan",
+    "copy": "Copy",
+    "copied": "Copied",
+    "saveTitle": "Keep this link",
+    "saveText": "Your diagnosis stays available for 90 days with your secret link. We also email it to you."
+  },
+  "deleteData": {
+    "photos": "Delete my photos now",
+    "all": "Delete my whole analysis",
+    "demoDone": "Demo: nothing was stored, so there is nothing to delete."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "draft": "Placeholder text, to be reviewed by a lawyer before launch.",
+    "whatTitle": "What we collect",
+    "whatText": "The images you send, your answers to the questions and, if you unlock the full diagnosis, your email. No account, no password.",
+    "whyTitle": "Why",
+    "whyText": "Only to produce your diagnosis. Your images are used for nothing else: no facial recognition, no resale, no advertising.",
+    "keepTitle": "How long",
+    "keepText": "Your images are deleted automatically {imagesDays} days after the analysis. Text results are deleted after {resultsDays} days.",
+    "deleteTitle": "Delete everything, right now",
+    "deleteText": "On your diagnosis there are two buttons: \"Delete my photos now\" and \"Delete my whole analysis\". Deletion is immediate.",
+    "whereTitle": "Where your data lives",
+    "whereText": "On servers in the European Union, in private storage. Photo metadata (including GPS location) is removed before upload."
+  },
+  "terms": {
+    "title": "Terms and legal notice",
+    "draft": "Placeholder text, to be completed once the legal entity, price and payment provider are chosen.",
+    "publisherTitle": "Publisher",
+    "publisherText": "MatchLift (working name). Company name, address and contact: to be completed.",
+    "serviceTitle": "The service",
+    "serviceText": "MatchLift reviews how your dating profile is put together (photos, order, bio) and gives recommendations. It does not guarantee a number of matches.",
+    "priceTitle": "Price and payment",
+    "priceText": "Price and payment terms: to be completed.",
+    "withdrawalTitle": "Right of withdrawal",
+    "withdrawalText": "The full diagnosis is digital content delivered immediately. By ticking the box before payment, you waive your 14-day right of withdrawal.",
+    "ageTitle": "Minimum age",
+    "ageText": "The service is for people aged 18 or over."
+  },
+  "errors": {
+    "notFoundTitle": "Page not found",
+    "notFoundText": "This page doesn't exist or has been deleted.",
+    "errorTitle": "Something broke",
+    "errorText": "It's not you, it's us. Try again in a moment.",
+    "retry": "Try again",
+    "home": "Back to home"
+  }
+}
