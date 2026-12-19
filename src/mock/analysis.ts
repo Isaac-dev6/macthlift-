@@ -1,4 +1,4 @@
-import type { PhotoScene } from "@/components/FakePhoto";
+import type { PhotoScene } from "@/components/Photo";
 import type { Locale } from "@/i18n/routing";
 
 /**
@@ -58,10 +58,10 @@ const fr: MockAnalysis = {
   ],
   freeErrors: [
     {
-      title: "Ta première photo est un selfie miroir",
-      short: "Flash, téléphone devant le visage : on ne te voit pas.",
+      title: "Ta première photo est une photo de groupe",
+      short: "Quatre personnes de dos : on ne sait pas lequel tu es.",
       pill: "À supprimer",
-      scene: "mirror",
+      scene: "group",
     },
     {
       title: "Ta bio ne dit rien de toi",
@@ -75,8 +75,8 @@ const fr: MockAnalysis = {
     { id: "p6", scene: "cooking", label: "En cuisine chez toi", verdict: "keep", position: 2, reason: "Montre une activité et donne un sujet de conversation." },
     { id: "p4", scene: "sport", label: "À la salle de sport", verdict: "keep", position: 3, reason: "Preuve de mode de vie. Garde-la en 3e, pas avant." },
     { id: "new1", scene: "full", label: "Photo en pied, de jour", verdict: "add", position: 4, reason: "Il manque une photo en entier, prise par quelqu'un d'autre." },
-    { id: "p1", scene: "mirror", label: "Selfie miroir avec flash", verdict: "remove", reason: "Téléphone devant le visage, flash, salle de bain : le cliché le plus swipé à gauche." },
-    { id: "p2", scene: "group", label: "Photo de groupe à quatre", verdict: "remove", reason: "On ne sait pas lequel tu es." },
+    { id: "p2", scene: "group", label: "Photo de groupe, de dos", verdict: "remove", reason: "On ne sait pas lequel tu es. En première photo, c'est le pire choix." },
+    { id: "p1", scene: "drink", label: "Gros plan sur ton verre", verdict: "remove", reason: "Aucun visage : elle ne dit rien de toi et prend la place d'une vraie photo." },
     { id: "p5", scene: "bar", label: "Au bar, photo floue", verdict: "remove", reason: "Floue et sombre : elle tire tout le profil vers le bas." },
   ],
   bios: [
@@ -90,7 +90,7 @@ const fr: MockAnalysis = {
     "On a un point commun : la cuisine. Ton plat signature, c'est quoi ?",
   ],
   plan: [
-    { day: 1, title: "Aujourd'hui, 15 min", tasks: ["Supprime le selfie miroir, la photo de groupe et la photo floue.", "Mets le portrait en extérieur en premier.", "Colle l'une des trois bios."] },
+    { day: 1, title: "Aujourd'hui, 15 min", tasks: ["Supprime la photo de groupe, la photo de ton verre et la photo floue.", "Mets le portrait en extérieur en premier.", "Colle l'une des trois bios."] },
     { day: 3, title: "Jour 3", tasks: ["Fais faire une photo en pied, de jour, par un ami.", "Ajoute-la en 4e position."] },
     { day: 7, title: "Jour 7", tasks: ["Refais un scan gratuit pour voir ton nouveau score."] },
   ],
@@ -111,10 +111,10 @@ const en: MockAnalysis = {
   ],
   freeErrors: [
     {
-      title: "Your first photo is a mirror selfie",
-      short: "Flash, phone in front of your face: nobody can see you.",
+      title: "Your first photo is a group shot",
+      short: "Four people seen from behind: nobody can tell which one is you.",
       pill: "Remove",
-      scene: "mirror",
+      scene: "group",
     },
     {
       title: "Your bio says nothing about you",
@@ -128,8 +128,8 @@ const en: MockAnalysis = {
     { id: "p6", scene: "cooking", label: "Cooking at home", verdict: "keep", position: 2, reason: "Shows an activity and hands people a conversation starter." },
     { id: "p4", scene: "sport", label: "At the gym", verdict: "keep", position: 3, reason: "Lifestyle proof. Keep it third, not earlier." },
     { id: "new1", scene: "full", label: "Full-length photo, daylight", verdict: "add", position: 4, reason: "You're missing a full-length photo taken by someone else." },
-    { id: "p1", scene: "mirror", label: "Mirror selfie with flash", verdict: "remove", reason: "Phone in front of your face, flash, bathroom: the most left-swiped shot there is." },
-    { id: "p2", scene: "group", label: "Group photo of four", verdict: "remove", reason: "Nobody can tell which one is you." },
+    { id: "p2", scene: "group", label: "Group shot, from behind", verdict: "remove", reason: "Nobody can tell which one is you. As a first photo, it's the worst pick." },
+    { id: "p1", scene: "drink", label: "Close-up of your drink", verdict: "remove", reason: "No face: it says nothing about you and takes the place of a real photo." },
     { id: "p5", scene: "bar", label: "At a bar, blurry", verdict: "remove", reason: "Blurry and dark: it drags the whole profile down." },
   ],
   bios: [
@@ -143,7 +143,7 @@ const en: MockAnalysis = {
     "We have cooking in common. What's your signature dish?",
   ],
   plan: [
-    { day: 1, title: "Today, 15 min", tasks: ["Delete the mirror selfie, the group photo and the blurry one.", "Put the outdoor portrait first.", "Paste one of the three bios."] },
+    { day: 1, title: "Today, 15 min", tasks: ["Delete the group shot, the drink close-up and the blurry one.", "Put the outdoor portrait first.", "Paste one of the three bios."] },
     { day: 3, title: "Day 3", tasks: ["Have a friend take a full-length photo of you, in daylight.", "Add it in 4th position."] },
     { day: 7, title: "Day 7", tasks: ["Run a free re-scan to see your new score."] },
   ],

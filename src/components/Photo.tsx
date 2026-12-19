@@ -1,0 +1,36 @@
+import Image from "next/image";
+
+/**
+ * Example profile photos (demo only), from Unsplash under the Unsplash License.
+ * Sources: docs/credits-photos.md. From step 3 on, the user's own thumbnails replace them.
+ * The photos marked "remove" show nobody identifiable, so no real person is criticised.
+ */
+export type PhotoScene = "portrait" | "cooking" | "sport" | "full" | "group" | "bar" | "drink";
+
+export function Photo({
+  scene,
+  hero = false,
+  className = "",
+  priority = false,
+}: {
+  scene: PhotoScene;
+  /** The large home visual (wider crop). */
+  hero?: boolean;
+  className?: string;
+  priority?: boolean;
+}) {
+  // alt="": the text next to each photo already says what it shows.
+  return (
+    <span className={`relative block overflow-hidden bg-surface-2 ${className}`}>
+      <Image
+        src={`/photos/${hero ? `${scene}-hero` : scene}.webp`}
+        alt=""
+        fill
+        unoptimized
+        priority={priority}
+        sizes={hero ? "448px" : "56px"}
+        className="object-cover"
+      />
+    </span>
+  );
+}

@@ -76,7 +76,7 @@ Remplace `/fr` par `/en` pour l'anglais, ou utilise le bouton de langue en haut 
 | L'anneau de score, les graphiques, l'avant/après, la barre de navigation, le swipe | `ScoreRing.tsx`, `Charts.tsx`, `BeforeAfter.tsx`, `BottomNav.tsx`, `SwipeConfirm.tsx` dans `src/components/` |
 | La police (Inter 400/600/800, hébergée dans le projet) | `src/app/fonts.ts` |
 | Les icônes | `src/components/Icon.tsx` (SVG, pas d'emoji) |
-| Les fausses miniatures photo | `src/components/FakePhoto.tsx` |
+| Les photos d'exemple (Unsplash, libres de droits) | `public/photos/` et `src/components/Photo.tsx`, sources dans `docs/credits-photos.md` |
 | Les données fictives d'Alex, 26 ans (score 42 → 78, erreurs, bios…) | `src/mock/analysis.ts` |
 | Les données fictives du parcours (Lift Score 54, série de 4 jours, mission, scans) | `src/mock/journey.ts` |
 | Le prestataire de paiement | `src/lib/payments/` (point d'intégration, prestataire « demo » uniquement) |
@@ -96,7 +96,7 @@ scripts/               génération de l'aperçu cliquable
 preview/               aperçu cliquable généré (ne pas modifier à la main)
 docs/briefs/           un brief par étape, à transmettre à un autre agent
 docs/vision.md         vision produit en 3 niveaux et ordre de construction
-docs/captures/         captures iPhone de chaque écran (dernière version : etape-1.8)
+docs/captures/         captures iPhone de chaque écran (dernière version : etape-1.9)
 ```
 
 Stack : Next.js 16, TypeScript, Tailwind CSS 4, next-intl.

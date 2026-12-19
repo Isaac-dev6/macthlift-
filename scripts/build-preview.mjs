@@ -169,10 +169,17 @@ const strings = Object.fromEntries(
   }),
 );
 
+// Example photos (public/photos) repeat on many screens: each is embedded once, and the
+// runtime sets the src of every <img data-photo>.
+const photos = {};
 const sections = states
-  // SVG ids (fake photo gradients) repeat across screens; a hidden screen's defs don't paint,
-  // so each screen gets its own id suffix.
-  .map((s, n) => ({ ...s, html: s.html.replace(/(id="|url\(#|href="#)(fp-[\w-]+)/g, `$1$2-s${n}`) }))
+  .map((s) => ({
+    ...s,
+    html: s.html.replace(/src="\/photos\/([\w-]+)\.webp"/g, (_, name) => {
+      photos[name] ??= `data:image/webp;base64,${readFileSync(`public/photos/${name}.webp`).toString("base64")}`;
+      return `data-photo="${name}"`;
+    }),
+  }))
   .map((s) => `<section data-state="${s.id}" class="flex min-h-dvh flex-col" hidden>${s.html}</section>`)
   .join("\n");
 
@@ -195,6 +202,8 @@ const runtime = `
       timer = setTimeout(() => { location.hash = n < steps ? m[1] + '-analyzing-' + (n + 1) : m[1] + '-result'; }, n < steps ? 900 : 1300);
     }
   };
+  const P = ${JSON.stringify(photos)};
+  document.querySelectorAll('img[data-photo]').forEach((img) => { img.src = P[img.dataset.photo]; });
   addEventListener('hashchange', () => show(location.hash.slice(1)));
   show(location.hash.slice(1));
 

@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { FakePhoto } from "@/components/FakePhoto";
+import { Photo } from "@/components/Photo";
 import { BottomAction, CtaLink, Label, Note, Screen } from "@/components/ui";
 import { resolveLocale } from "@/i18n/locale-param";
 
@@ -14,7 +14,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     <Screen>
       {/* One strong visual: a profile that matches (made-up example). */}
       <figure className="relative -mx-5 -mt-2 overflow-hidden rounded-b-[24px]" aria-label={t("heroAlt")}>
-        <FakePhoto scene="portrait" className="aspect-[5/4] w-full" />
+        <Photo scene="portrait" hero priority className="aspect-[5/4] w-full" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink/90 to-transparent" />
         <figcaption className="absolute inset-x-5 bottom-4 flex items-end justify-between gap-3">
           <span className="text-xl font-bold">{t("heroName")}</span>

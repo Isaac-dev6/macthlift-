@@ -1,6 +1,6 @@
 import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
-import { FakePhoto, type PhotoScene } from "./FakePhoto";
+import { Photo, type PhotoScene } from "./Photo";
 import { Icon, type IconName } from "./Icon";
 
 /*
@@ -152,7 +152,7 @@ export function ProgressBar({ value, max = 100, label, className = "" }: { value
 export function Thumb({ scene, className = "" }: { scene: PhotoScene; className?: string }) {
   return (
     <span className={`block size-14 shrink-0 overflow-hidden rounded-2xl ${className}`}>
-      <FakePhoto scene={scene} className="size-full" />
+      <Photo scene={scene} className="size-full" />
     </span>
   );
 }
