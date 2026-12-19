@@ -286,5 +286,13 @@
     "prev": "Previous",
     "next": "Next",
     "factsAria": "What the analysis sees on this photo"
+  },
+  "appbar": {
+    "result": "Your diagnosis",
+    "report": "Your report",
+    "photos": "Your ideal order",
+    "mission": "Today",
+    "progress": "Your progress",
+    "journey": "Your journey"
   }
 }

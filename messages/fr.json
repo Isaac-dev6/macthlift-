@@ -286,5 +286,13 @@
     "prev": "Précédente",
     "next": "Suivante",
     "factsAria": "Ce que l'analyse voit sur cette photo"
+  },
+  "appbar": {
+    "result": "Ton diagnostic",
+    "report": "Ton rapport",
+    "photos": "Ton ordre idéal",
+    "mission": "Aujourd'hui",
+    "progress": "Ta progression",
+    "journey": "Ton parcours"
   }
 }

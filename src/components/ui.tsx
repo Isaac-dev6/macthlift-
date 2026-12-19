@@ -12,9 +12,21 @@ import { Icon, type IconName } from "./Icon";
  * Screen wrapper: fade + slight slide in (200 ms) on every screen.
  * fill: at least one screen tall, so a short screen still has its button at the very bottom.
  */
-export function Screen({ children, className = "", fill = false }: { children: ReactNode; className?: string; fill?: boolean }) {
+export function Screen({
+  children,
+  className = "",
+  fill = false,
+}: {
+  children: ReactNode;
+  className?: string;
+  fill?: boolean;
+}) {
   return (
-    <div className={`animate-screen ${fill ? "flex min-h-[calc(100dvh-6.5rem)] flex-col" : ""} ${className}`}>{children}</div>
+    <div
+      className={`animate-screen ${fill ? "flex min-h-[calc(100dvh-6.5rem)] flex-col" : ""} ${className}`}
+    >
+      {children}
+    </div>
   );
 }
 
@@ -30,7 +42,8 @@ export function Label({
   className?: string;
   as?: "p" | "span" | "h2";
 }) {
-  const color = tone === "accent" ? "!text-accent" : tone === "bad" ? "!text-bad" : "";
+  const color =
+    tone === "accent" ? "!text-accent" : tone === "bad" ? "!text-bad" : "";
   return <As className={`ml-label ${color} ${className}`}>{children}</As>;
 }
 
@@ -56,7 +69,15 @@ export function ScreenHead({
 }
 
 /** Section title inside a screen (card-title size). */
-export function SectionTitle({ label, title, className = "" }: { label?: string; title: string; className?: string }) {
+export function SectionTitle({
+  label,
+  title,
+  className = "",
+}: {
+  label?: string;
+  title: string;
+  className?: string;
+}) {
   return (
     <div className={`mb-3 ${className}`}>
       {label ? <Label className="mb-1.5">{label}</Label> : null}
@@ -65,9 +86,17 @@ export function SectionTitle({ label, title, className = "" }: { label?: string;
   );
 }
 
-export function Card({ children, className = "", style }: { children: ReactNode; className?: string; style?: CSSProperties }) {
+export function Card({
+  children,
+  className = "",
+  style,
+}: {
+  children: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+}) {
   return (
-    <div className={`ml-card p-5 ${className}`} style={style}>
+    <div className={`ml-card p-4 ${className}`} style={style}>
       {children}
     </div>
   );
@@ -110,7 +139,13 @@ export function SecondaryLink({
 }
 
 /** Floating bar fixed at the bottom of the screen, holding the one main button. */
-export function BottomAction({ children, className = "" }: { children: ReactNode; className?: string }) {
+export function BottomAction({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   return <div className={`ml-bottom-bar mt-auto ${className}`}>{children}</div>;
 }
 
@@ -119,7 +154,15 @@ export function BottomAction({ children, className = "" }: { children: ReactNode
 type PillTone = "keep" | "remove" | "first" | "neutral" | "accent" | "done";
 
 /** Status pill: « À GARDER » (lime text), « À SUPPRIMER » (red text), « N°1 » (lime fill). */
-export function StatusPill({ tone = "neutral", children, className = "" }: { tone?: PillTone; children: ReactNode; className?: string }) {
+export function StatusPill({
+  tone = "neutral",
+  children,
+  className = "",
+}: {
+  tone?: PillTone;
+  children: ReactNode;
+  className?: string;
+}) {
   const styles: Record<PillTone, string> = {
     keep: "text-accent",
     remove: "text-bad",
@@ -128,7 +171,9 @@ export function StatusPill({ tone = "neutral", children, className = "" }: { ton
     accent: "text-accent",
     done: "text-good",
   };
-  return <span className={`ml-pill ${styles[tone]} ${className}`}>{children}</span>;
+  return (
+    <span className={`ml-pill ${styles[tone]} ${className}`}>{children}</span>
+  );
 }
 
 /** Progress bar: 6px, lime fill, animated. thick: 10px with a lime glow (the week of missions). */
@@ -160,25 +205,43 @@ export function ProgressBar({
   );
 }
 
-/** 56×56 photo thumbnail, radius 16. */
-export function Thumb({ scene, className = "" }: { scene: PhotoScene; className?: string }) {
+/** Photo thumbnail for list rows: 48px round by default, or a 56px rounded square. */
+export function Thumb({
+  scene,
+  square = false,
+  className = "",
+}: {
+  scene: PhotoScene;
+  square?: boolean;
+  className?: string;
+}) {
   return (
-    <span className={`block size-14 shrink-0 overflow-hidden rounded-2xl ${className}`}>
+    <span
+      className={`block shrink-0 overflow-hidden ring-1 ring-white/10 ${square ? "size-14 rounded-2xl" : "size-12 rounded-full"} ${className}`}
+    >
       <Photo scene={scene} className="size-full" />
     </span>
   );
 }
 
 /** Icon tile the size of a thumbnail (for rows without a photo). */
-export function IconTile({ icon, className = "" }: { icon: IconName; className?: string }) {
+export function IconTile({
+  icon,
+  className = "",
+}: {
+  icon: IconName;
+  className?: string;
+}) {
   return (
-    <span className={`flex size-14 shrink-0 items-center justify-center rounded-2xl bg-surface-2 text-fg ${className}`}>
-      <Icon name={icon} className="size-6" strokeWidth={1.5} />
+    <span
+      className={`flex size-12 shrink-0 items-center justify-center rounded-full bg-surface-2 text-fg ${className}`}
+    >
+      <Icon name={icon} className="size-5" strokeWidth={1.75} />
     </span>
   );
 }
 
-/** List row: thumbnail left, white title, grey sub-text, control right. ~72px tall. */
+/** List row: thumbnail left, white title, one grey line, control right. ~60px tall, rows packed tight. */
 export function ListRow({
   lead,
   top,
@@ -196,12 +259,18 @@ export function ListRow({
   className?: string;
 }) {
   return (
-    <div className={`flex min-h-[4.5rem] items-center gap-3.5 ${className}`}>
+    <div className={`flex min-h-[3.75rem] items-center gap-3 ${className}`}>
       {lead}
       <div className="min-w-0 flex-1">
-        {top ? <div className="mb-1 flex items-center gap-2">{top}</div> : null}
+        {top ? (
+          <div className="mb-0.5 flex items-center gap-2">{top}</div>
+        ) : null}
         <p className="text-[0.9375rem] leading-snug font-semibold">{title}</p>
-        {sub ? <p className="mt-0.5 line-clamp-2 text-[0.8125rem] leading-snug text-muted">{sub}</p> : null}
+        {sub ? (
+          <p className="mt-px line-clamp-2 text-[0.75rem] leading-snug text-muted">
+            {sub}
+          </p>
+        ) : null}
       </div>
       {right}
     </div>
@@ -225,12 +294,20 @@ export function StatCard({
   className?: string;
 }) {
   return (
-    <div className={`ml-card flex items-end justify-between gap-3 p-4 ${className}`}>
+    <div
+      className={`ml-card flex items-end justify-between gap-3 p-4 ${className}`}
+    >
       <div className="min-w-0">
         <Label>{label}</Label>
-        <p className={`ml-num mt-2 text-[2rem] ${tone === "accent" ? "text-accent" : ""}`}>
+        <p
+          className={`ml-num mt-2 text-[1.75rem] ${tone === "accent" ? "text-accent" : ""}`}
+        >
           {value}
-          {unit ? <span className="ml-1 text-sm font-semibold text-muted">{unit}</span> : null}
+          {unit ? (
+            <span className="ml-1 text-sm font-semibold text-muted">
+              {unit}
+            </span>
+          ) : null}
         </p>
       </div>
       {chart}
@@ -239,10 +316,24 @@ export function StatCard({
 }
 
 /** Short grey note with an icon (privacy, demo, guarantees). */
-export function Note({ children, icon = "shield", className = "" }: { children: ReactNode; icon?: IconName; className?: string }) {
+export function Note({
+  children,
+  icon = "shield",
+  className = "",
+}: {
+  children: ReactNode;
+  icon?: IconName;
+  className?: string;
+}) {
   return (
-    <div className={`flex gap-3 text-[0.8125rem] leading-snug text-muted ${className}`}>
-      <Icon name={icon} className="mt-px size-4 text-muted" strokeWidth={1.75} />
+    <div
+      className={`flex gap-3 text-[0.8125rem] leading-snug text-muted ${className}`}
+    >
+      <Icon
+        name={icon}
+        className="mt-px size-4 text-muted"
+        strokeWidth={1.75}
+      />
       <div>{children}</div>
     </div>
   );
@@ -285,33 +376,44 @@ export function SegmentedBar({
       aria-label={label}
     >
       {Array.from({ length: segments }, (_, i) => (
-        <span key={i} data-on={i < on ? "" : undefined} style={i < on ? { animationDelay: `${i * 25}ms` } : undefined} />
+        <span
+          key={i}
+          data-on={i < on ? "" : undefined}
+          style={i < on ? { animationDelay: `${i * 25}ms` } : undefined}
+        />
       ))}
     </div>
   );
 }
 
-type DotTone = "keep" | "first" | "remove" | "add" | "done" | "today" | "locked";
+type DotTone =
+  | "keep"
+  | "first"
+  | "remove"
+  | "add"
+  | "done"
+  | "today"
+  | "locked";
 
 /** Round status mark on the right of a row: lime check, lime « 1 », red cross, dashed plus, lock. */
 export function StatusDot({ tone, label }: { tone: DotTone; label: string }) {
-  const base = "flex size-8 shrink-0 items-center justify-center rounded-full";
+  const base = "flex size-6 shrink-0 items-center justify-center rounded-full";
   const body: Record<DotTone, ReactNode> = {
-    keep: <Icon name="check" className="size-4" strokeWidth={3} />,
-    done: <Icon name="check" className="size-4" strokeWidth={3} />,
-    first: <span className="text-[0.875rem] font-extrabold">1</span>,
-    remove: <Icon name="x" className="size-4" strokeWidth={3} />,
-    add: <Icon name="plus" className="size-4" strokeWidth={2.5} />,
+    keep: <Icon name="check" className="size-3.5" strokeWidth={3.25} />,
+    done: <Icon name="check" className="size-3.5" strokeWidth={3.25} />,
+    first: <span className="text-[0.75rem] font-extrabold">1</span>,
+    remove: <Icon name="x" className="size-3.5" strokeWidth={3.25} />,
+    add: <Icon name="plus" className="size-3.5" strokeWidth={2.75} />,
     today: null,
-    locked: <Icon name="lock" className="size-3.5" strokeWidth={2} />,
+    locked: <Icon name="lock" className="size-3" strokeWidth={2.25} />,
   };
   const look: Record<DotTone, string> = {
     keep: "bg-accent text-ink",
     done: "bg-accent text-ink",
     first: "bg-accent text-ink",
     remove: "bg-bad text-ink",
-    add: "border-2 border-dashed border-accent text-accent",
-    today: "border-2 border-accent",
+    add: "border-[1.5px] border-dashed border-accent text-accent",
+    today: "border-2 border-accent shadow-[0_0_8px_rgb(198_255_62/0.5)]",
     locked: "bg-surface-2 text-label",
   };
   return (
@@ -322,12 +424,22 @@ export function StatusDot({ tone, label }: { tone: DotTone; label: string }) {
 }
 
 /** A sentence whose keyword sits in a pill: « Tes [photos] sont à revoir ». {k} marks the keyword. */
-export function KeywordPhrase({ phrase, keyword, className = "" }: { phrase: string; keyword: string; className?: string }) {
+export function KeywordPhrase({
+  phrase,
+  keyword,
+  className = "",
+}: {
+  phrase: string;
+  keyword: string;
+  className?: string;
+}) {
   const [before, after = ""] = phrase.split("{k}");
   return (
-    <p className={`text-[1.0625rem] leading-relaxed ${className}`}>
+    <p className={`text-[0.9375rem] leading-relaxed ${className}`}>
       {before}
-      <span className="mx-0.5 rounded-full bg-surface-2 px-3 py-1 font-semibold whitespace-nowrap text-fg">{keyword}</span>
+      <span className="mx-0.5 rounded-full border border-white/10 bg-surface-2 px-2.5 py-0.5 font-semibold whitespace-nowrap text-fg">
+        {keyword}
+      </span>
       {after}
     </p>
   );
@@ -347,5 +459,31 @@ export function RichText({ text }: { text: string }) {
         ),
       )}
     </>
+  );
+}
+
+/** MatchLift's coach mark: a lime disc with a double chevron pointing up ("lift"), softly glowing. */
+export function CoachMark({
+  big = false,
+  className = "",
+}: {
+  big?: boolean;
+  className?: string;
+}) {
+  return (
+    <span
+      aria-hidden
+      className={`flex shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#e4ff9a,var(--color-accent)_55%,#8fc21c)] text-ink ${
+        big
+          ? "size-14 shadow-[0_0_28px_rgb(198_255_62/0.45),inset_0_-3px_6px_rgb(0_0_0/0.18)]"
+          : "size-8 shadow-[0_0_12px_rgb(198_255_62/0.35)]"
+      } ${className}`}
+    >
+      <Icon
+        name="chevrons"
+        className={`-rotate-90 ${big ? "size-6" : "size-4"}`}
+        strokeWidth={2.75}
+      />
+    </span>
   );
 }

@@ -15,8 +15,12 @@ export function SiteHeader() {
           {t("demoBanner")}
         </div>
       ) : null}
-      <div className="mx-auto flex w-full max-w-md items-center justify-between px-5 py-3">
-        <Link href="/" aria-label={t("home")} className="flex min-h-12 items-center">
+      <div className="ml-site-bar mx-auto flex w-full max-w-md items-center justify-between px-5 py-3">
+        <Link
+          href="/"
+          aria-label={t("home")}
+          className="flex min-h-12 items-center"
+        >
           <Logo />
         </Link>
         <LanguageSwitcher />

@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { AppBar } from "@/components/AppBar";
 import { BeforeAfter } from "@/components/BeforeAfter";
 import { BottomNav } from "@/components/BottomNav";
 import { AreaChart } from "@/components/Charts";
@@ -22,15 +23,17 @@ export default async function ProgressPage({
 }: PageProps<"/[locale]/progres">) {
   const locale = await resolveLocale(params);
   const t = await getTranslations("progress");
+  const tb = await getTranslations("appbar");
   const a = getMockAnalysis(locale);
   const j = getMockJourney(locale);
 
   return (
     <>
-      <Screen className="pt-2">
+      <Screen className="pt-1">
+        <AppBar title={tb("progress")} icon="chart" className="mb-4" />
         <ScreenHead label={t("label")} title={t("title")} />
 
-        <div className="mt-6">
+        <div className="mt-5">
           <BeforeAfter
             before={a.score}
             after={a.targetScore}
@@ -43,21 +46,24 @@ export default async function ProgressPage({
         <Card className="mt-3">
           <div className="mb-3 flex items-end justify-between gap-3">
             <Label>{t("chartLabel")}</Label>
-            <p className="ml-num text-[2rem] text-accent">{j.liftScore}</p>
+            <p className="ml-num text-[1.75rem] text-accent">{j.liftScore}</p>
           </div>
           <AreaChart values={j.liftHistory} labels={j.dayLabels} />
         </Card>
 
-        <section className="mt-8">
+        <section className="mt-6">
           <SectionTitle title={t("historyTitle")} />
-          <ul className="space-y-3">
-            {j.scans.map((s) => (
-              <li key={s.label} className="ml-card px-4 py-1">
+          <ul className="ml-card px-3.5">
+            {j.scans.map((s, i) => (
+              <li
+                key={s.label}
+                className={`py-1.5 ${i > 0 ? "border-t border-white/[0.06]" : ""}`}
+              >
                 <ListRow
                   lead={
-                    <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-surface-2">
+                    <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-surface-2 ring-1 ring-white/10">
                       <span
-                        className={`ml-num text-[1.25rem] ${s.score >= a.targetScore ? "text-accent" : ""}`}
+                        className={`ml-num text-[1.0625rem] ${s.score >= a.targetScore ? "text-accent" : ""}`}
                       >
                         {s.score}
                       </span>

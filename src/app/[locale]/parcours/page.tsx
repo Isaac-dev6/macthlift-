@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { AppBar } from "@/components/AppBar";
 import { BottomNav } from "@/components/BottomNav";
 import { Sparkline } from "@/components/Charts";
 import { Icon } from "@/components/Icon";
@@ -22,16 +23,18 @@ export default async function JourneyPage({
 }: PageProps<"/[locale]/parcours">) {
   const locale = await resolveLocale(params);
   const t = await getTranslations("journey");
+  const tb = await getTranslations("appbar");
   const a = getMockAnalysis(locale);
   const j = getMockJourney(locale);
 
   return (
     <>
-      <Screen className="pt-2">
+      <Screen className="pt-1">
+        <AppBar title={tb("journey")} icon="route" className="mb-4" />
         <ScreenHead label={t("label")} title={t("title")} />
 
         {/* Lift Score: small ring + sparkline. */}
-        <div className="ml-card mt-6 flex items-center gap-4 p-4">
+        <div className="ml-card ml-tex-dots mt-5 flex items-center gap-4 p-4">
           <ScoreRing
             score={j.liftScore}
             size="sm"
@@ -59,7 +62,7 @@ export default async function JourneyPage({
                   {t("done")}
                 </StatusPill>
               </div>
-              <p className="ml-num text-[2rem]">
+              <p className="ml-num text-[1.75rem]">
                 {a.targetScore}
                 <span className="ml-0.5 text-sm font-semibold text-muted">
                   /100
@@ -70,7 +73,7 @@ export default async function JourneyPage({
 
           {/* Level 2: in progress, one focus at a time. */}
           <li>
-            <Card className="!border-accent/60">
+            <Card className="!border-accent/50 shadow-[0_0_24px_-8px_rgb(198_255_62/0.35)]">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <Label>{t("level", { n: 2 })}</Label>
@@ -80,7 +83,7 @@ export default async function JourneyPage({
               </div>
               <div className="ml-card-2 mt-4 px-4 py-3.5">
                 <Label tone="accent">{t("trackLabel")}</Label>
-                <p className="mt-1 text-[1.0625rem] font-semibold">
+                <p className="mt-1 text-[0.9375rem] font-semibold">
                   {t("track1")}
                 </p>
               </div>
@@ -89,7 +92,7 @@ export default async function JourneyPage({
                 {(["track2", "track3"] as const).map((k) => (
                   <li
                     key={k}
-                    className="flex min-h-11 items-center justify-between text-[0.9375rem] text-label"
+                    className="flex min-h-10 items-center justify-between text-[0.875rem] text-label"
                   >
                     {t(k)}
                     <Icon name="lock" className="size-4" strokeWidth={1.5} />

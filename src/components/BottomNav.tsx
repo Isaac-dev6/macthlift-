@@ -8,7 +8,11 @@ import { Photo } from "./Photo";
  * A floating dark pill, away from the edges: the active tab is a white pill with its label,
  * the others are icons; the profile is Alex's round photo on the right.
  */
-const ITEMS: { key: "home" | "journey" | "mission" | "progress"; href: string; icon: IconName }[] = [
+const ITEMS: {
+  key: "home" | "journey" | "mission" | "progress";
+  href: string;
+  icon: IconName;
+}[] = [
   { key: "home", href: "/", icon: "home" },
   { key: "journey", href: "/parcours", icon: "route" },
   { key: "mission", href: "/mission", icon: "target" },
@@ -20,8 +24,11 @@ export type NavKey = (typeof ITEMS)[number]["key"] | "profile";
 export function BottomNav({ active }: { active: NavKey }) {
   const t = useTranslations("nav");
   return (
-    <nav aria-label={t("label")} className="ml-nav fixed inset-x-0 bottom-0 z-30 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-      <ul className="mx-auto flex max-w-[26rem] items-center justify-between gap-1 rounded-full border border-line bg-surface p-1.5">
+    <nav
+      aria-label={t("label")}
+      className="ml-nav fixed inset-x-0 bottom-0 z-30 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+    >
+      <ul className="mx-auto flex max-w-[26rem] items-center justify-between gap-1 rounded-full border border-white/[0.08] bg-[rgb(28_29_34/0.72)] p-1.5 shadow-[0_12px_36px_-10px_rgb(0_0_0/0.9)] backdrop-blur-xl backdrop-saturate-150">
         {ITEMS.map((item) => {
           const on = item.key === active;
           return (
@@ -34,7 +41,11 @@ export function BottomNav({ active }: { active: NavKey }) {
                   on ? "bg-fg px-4 text-ink" : "w-12 text-muted hover:text-fg"
                 }`}
               >
-                <Icon name={item.icon} className="size-[1.375rem]" strokeWidth={on ? 2 : 1.5} />
+                <Icon
+                  name={item.icon}
+                  className="size-[1.375rem]"
+                  strokeWidth={on ? 2 : 1.5}
+                />
                 {on ? t(item.key) : null}
               </Link>
             </li>
