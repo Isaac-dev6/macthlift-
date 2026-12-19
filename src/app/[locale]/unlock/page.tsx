@@ -1,48 +1,56 @@
 import { getTranslations } from "next-intl/server";
 import { BackLink } from "@/components/BackLink";
-import { Icon } from "@/components/Icon";
-import { Note, Panel, SectionHead } from "@/components/ui";
+import { CheckDot, Label, Note, Screen, ScreenHead, StatCard } from "@/components/ui";
 import { productConfig } from "@/config/product";
 import { resolveLocale } from "@/i18n/locale-param";
+import { getMockAnalysis } from "@/mock/analysis";
 import { UnlockForm } from "./UnlockForm";
 
-const INCLUDES = ["locked1", "locked2", "locked3", "locked4", "locked5", "locked6"] as const;
+const INCLUDES = ["include1", "include2", "include3", "include4", "include5", "include6"] as const;
 
 export default async function UnlockPage({ params }: PageProps<"/[locale]/unlock">) {
   const locale = await resolveLocale(params);
   const t = await getTranslations("unlock");
-  const tr = await getTranslations("result");
+  const a = getMockAnalysis(locale);
   const price = productConfig.unlockPriceLabel?.[locale];
+  const stats = [
+    { label: t("statPhotos"), value: a.photos.filter((p) => p.verdict !== "add").length },
+    { label: t("statBios"), value: a.bios.length },
+    { label: t("statOpeners"), value: a.openers.length },
+    { label: t("statPlan"), value: 7 },
+  ];
 
   return (
-    <div className="space-y-6 pt-2">
-      <div>
-        <BackLink href="/result" />
-        <SectionHead tag={t("tag")} tone="accent" first={t("title")} second={t("title2")} as="h1" className="!mb-0" />
-      </div>
+    <Screen className="pt-1">
+      <BackLink href="/result" className="mb-6" />
+      <ScreenHead label={t("label")} title={t("title")} />
 
-      <Panel className="p-2">
-        <p className="ml-mono px-4 pt-4 pb-2 text-accent">{t("includesTitle")}</p>
-        <ul>
+      <section className="mt-6">
+        <Label className="mb-3">{t("statsLabel")}</Label>
+        <ul className="grid grid-cols-2 gap-3">
+          {stats.map((s) => (
+            <li key={s.label}>
+              <StatCard label={s.label} value={s.value} />
+            </li>
+          ))}
+        </ul>
+        <ul className="ml-card mt-3 px-5 py-1">
           {INCLUDES.map((key, i) => (
-            <li
-              key={key}
-              className={`flex min-h-14 items-center gap-3 px-4 text-base leading-tight font-semibold ${i > 0 ? "border-t border-white/[0.06]" : ""}`}
-            >
-              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-ink">
-                <Icon name="check" className="size-4" strokeWidth={3} />
-              </span>
-              <span>{tr(key)}</span>
+            <li key={key} className={`flex min-h-12 items-center gap-3 text-[0.9375rem] ${i > 0 ? "border-t border-line" : ""}`}>
+              <CheckDot />
+              {t(key)}
             </li>
           ))}
         </ul>
         {/* Only shown once a price is set in src/config/product.ts. */}
-        {price ? <p className="px-4 pt-2 pb-4 text-4xl font-extrabold tracking-tight">{price}</p> : null}
-      </Panel>
+        {price ? <p className="ml-num mt-4 text-[2.5rem]">{price}</p> : null}
+        <p className="ml-body mt-4">{t("guarantee")}</p>
+        {productConfig.demoMode ? <Note icon="bolt" className="mt-3">{t("demoNote")}</Note> : null}
+      </section>
 
-      {productConfig.demoMode ? <Note icon="bolt">{t("demoNote")}</Note> : null}
-
-      <UnlockForm />
-    </div>
+      <div className="mt-6">
+        <UnlockForm />
+      </div>
+    </Screen>
   );
 }

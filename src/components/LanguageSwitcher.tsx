@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 
-/** Round button, like the WIT header buttons. */
+/** Round button showing the other language. */
 export function LanguageSwitcher() {
   const t = useTranslations("common");
   const locale = useLocale();
@@ -15,7 +15,7 @@ export function LanguageSwitcher() {
       href={pathname}
       locale={other}
       aria-label={t("switchLanguageLabel")}
-      className="ml-round ml-mono text-fg hover:border-accent/60"
+      className="ml-round text-[0.75rem] font-semibold uppercase"
     >
       {other}
     </Link>

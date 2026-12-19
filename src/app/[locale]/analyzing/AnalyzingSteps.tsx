@@ -7,15 +7,16 @@ import { useRouter } from "@/i18n/navigation";
 
 const STEPS = ["step1", "step2", "step3", "step4"] as const;
 const STEP_MS = 900;
-const R = 88;
-const CIRC = 2 * Math.PI * R;
+const BOX = 200;
+const STROKE = 10;
+const R = (BOX - STROKE) / 2;
 
-/** Step 1: fake progress, then the free result. Step 4 will poll the real status. */
+/** Fake progress for now, then the free result. The real-analysis step will poll the real status. */
 export function AnalyzingSteps() {
   const t = useTranslations("analyzing");
   const router = useRouter();
   const [current, setCurrent] = useState(0);
-  const percent = Math.round(((current + 0.5) / STEPS.length) * 100);
+  const percent = Math.min(100, Math.round((current / STEPS.length) * 100));
 
   useEffect(() => {
     if (current >= STEPS.length) {
@@ -28,76 +29,50 @@ export function AnalyzingSteps() {
 
   return (
     <div>
-      {/* Progress ring: a slow spinning arc + the real progress. */}
-      <div className="relative mx-auto my-4 size-60">
-        <div aria-hidden className="absolute inset-8 rounded-full bg-accent/15 blur-3xl" />
-        <svg viewBox="0 0 200 200" className="relative size-full -rotate-90 overflow-visible" aria-hidden>
-          <circle cx="100" cy="100" r={R} fill="none" stroke="rgb(255 255 255 / 0.08)" strokeWidth="10" />
+      {/* Empty score ring that fills step by step. */}
+      <div className="relative mx-auto mt-8 size-[12.5rem]">
+        <svg viewBox={`0 0 ${BOX} ${BOX}`} className="size-full -rotate-90" aria-hidden>
+          <circle cx={BOX / 2} cy={BOX / 2} r={R} fill="none" stroke="var(--color-surface-2)" strokeWidth={STROKE} />
           <circle
-            cx="100"
-            cy="100"
+            cx={BOX / 2}
+            cy={BOX / 2}
             r={R}
+            pathLength={100}
             fill="none"
             stroke="var(--color-accent)"
-            strokeWidth="10"
+            strokeWidth={STROKE}
             strokeLinecap="round"
-            strokeDasharray={CIRC}
-            strokeDashoffset={CIRC * (1 - Math.min(percent, 100) / 100)}
+            strokeDasharray="100 100"
+            strokeDashoffset={100 - Math.max(percent, 3)}
             className="transition-[stroke-dashoffset] duration-700 ease-out"
           />
         </svg>
-        <svg viewBox="0 0 200 200" className="animate-spin-slow absolute inset-0 size-full overflow-visible" aria-hidden>
-          <circle
-            cx="100"
-            cy="100"
-            r={R + 9}
-            fill="none"
-            stroke="var(--color-accent)"
-            strokeOpacity="0.5"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeDasharray="40 570"
-          />
-        </svg>
-        <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="ml-num text-[5.5rem] text-accent">
-            {Math.min(percent, 100)}
-            <span className="text-[2.6rem]">%</span>
-          </span>
+        <div className="absolute inset-0 flex items-center justify-center" aria-hidden>
+          <span className="ml-num text-[3.5rem]">{percent}</span>
+          <span className="ml-1 pt-4 text-base font-semibold text-muted">%</span>
         </div>
       </div>
 
-      <ol className="ml-card mt-6 p-2" aria-live="polite">
+      <ol className="ml-card mt-8 px-5" aria-live="polite">
         {STEPS.map((key, i) => {
           const state = i < current ? "done" : i === current ? "active" : "todo";
           return (
-            <li
-              key={key}
-              className={`flex min-h-[4.6rem] items-center gap-4 rounded-3xl px-4 py-3 transition-colors duration-300 ${
-                state === "active" ? "bg-surface-2" : ""
-              } ${i > 0 && state !== "active" && i - 1 !== current ? "border-t border-white/[0.06]" : ""}`}
-            >
-              <span className={`ml-mono w-6 shrink-0 ${state === "todo" ? "text-muted" : "text-accent"}`}>
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className={`block text-lg leading-tight font-semibold tracking-[-0.02em] ${state === "todo" ? "text-muted" : ""}`}>
-                  {t(key)}
-                  {state === "done" ? <span className="sr-only"> : {t("done")}</span> : null}
-                </span>
-                <span className="mt-0.5 block text-base leading-snug text-muted">{t(`${key}Text`)}</span>
-              </span>
+            <li key={key} className={`flex min-h-14 items-center gap-3.5 ${i > 0 ? "border-t border-line" : ""}`}>
               <span
                 aria-hidden
-                className={`ml-round size-10 ${state === "done" ? "!border-accent !bg-accent text-ink" : ""}`}
+                className={`flex size-6 shrink-0 items-center justify-center rounded-full ${
+                  state === "done" ? "bg-accent text-ink" : "border-[1.5px] border-[#4b5060]"
+                }`}
               >
                 {state === "done" ? (
-                  <Icon name="check" className="size-4" strokeWidth={3} />
+                  <Icon name="check" className="size-3.5" strokeWidth={3} />
                 ) : state === "active" ? (
-                  <span className="size-5 animate-spin rounded-full border-[2.5px] border-accent border-t-transparent" />
-                ) : (
-                  <span className="size-2 rounded-full bg-white/20" />
-                )}
+                  <span className="size-3.5 animate-spin rounded-full border-2 border-accent border-t-transparent" />
+                ) : null}
+              </span>
+              <span className={`text-[0.9375rem] font-semibold ${state === "todo" ? "text-label" : ""}`}>
+                {t(key)}
+                {state === "done" ? <span className="sr-only"> : {t("done")}</span> : null}
               </span>
             </li>
           );

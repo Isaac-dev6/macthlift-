@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Icon } from "./Icon";
 
+/** Secondary pill « Copier »; turns lime for a moment once copied. */
 export function CopyButton({ text }: { text: string }) {
   const t = useTranslations("report");
   const [copied, setCopied] = useState(false);
@@ -23,9 +24,9 @@ export function CopyButton({ text }: { text: string }) {
       type="button"
       onClick={copy}
       data-copy={text}
-      className={`ml-pill min-h-11 shrink-0 transition active:scale-95 ${copied ? "!bg-accent !text-ink" : "hover:border-accent/50"}`}
+      className={`ml-btn-2 min-h-12 shrink-0 px-4 text-sm ${copied ? "!bg-accent !text-ink" : ""}`}
     >
-      <Icon name={copied ? "check" : "copy"} className="size-4" strokeWidth={2.5} />
+      <Icon name={copied ? "check" : "copy"} className="size-4" strokeWidth={2} />
       <span data-label>{copied ? t("copied") : t("copy")}</span>
     </button>
   );

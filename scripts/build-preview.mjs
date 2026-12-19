@@ -19,7 +19,7 @@ const { chromium, devices } = require("playwright");
 
 const BASE = process.env.PREVIEW_BASE ?? "http://localhost:3000";
 const LOCALES = ["fr", "en"];
-const QUESTION_COUNT = 5;
+const QUESTION_COUNT = 4;
 const ANALYZING_STEPS = 4;
 const messages = Object.fromEntries(
   LOCALES.map((l) => [l, JSON.parse(readFileSync(`messages/${l}.json`, "utf8"))]),
@@ -45,13 +45,15 @@ async function capture(page, id, kind, extra = {}) {
       });
 
       if (kind === "question") {
-        body.querySelectorAll('[role="radio"]').forEach((b) => b.setAttribute("data-go", extra.next));
-        body.querySelectorAll("main button:not([role])").forEach((b) => b.setAttribute("data-go", extra.prev));
+        // Tap an answer to select it, then « Continuer » goes to the next question.
+        body.querySelectorAll('[role="radio"]').forEach((b) => b.setAttribute("data-act", "answer"));
+        body.querySelector("[data-next]")?.setAttribute("data-go", extra.next);
+        body.querySelectorAll("main button[aria-label]").forEach((b) => b.setAttribute("data-go", extra.prev));
       }
       if (kind === "upload") {
         body.querySelector('input[type="file"]')?.setAttribute("data-act", "files");
         body.querySelector('input[type="checkbox"]')?.setAttribute("data-act", "consent");
-        const submit = [...body.querySelectorAll("button")].find((b) => b.closest(".sticky"));
+        const submit = [...body.querySelectorAll("button")].find((b) => b.closest(".ml-bottom-bar"));
         submit?.setAttribute("data-act", "upload-submit");
         submit?.nextElementSibling?.setAttribute("data-act", "consent-hint");
         body.querySelector('[aria-live="polite"]')?.setAttribute("data-act", "count");
@@ -108,6 +110,7 @@ for (const locale of LOCALES) {
     await capture(page, id, "question", { prev, next });
     if (k < QUESTION_COUNT) {
       await page.getByRole("radio").first().click();
+      await page.locator("[data-next]").click();
       await page.waitForTimeout(100);
     }
   }
@@ -129,6 +132,9 @@ for (const locale of LOCALES) {
     ["result", "result"],
     ["unlock", "unlock"],
     ["report", "report"],
+    ["parcours", "page"],
+    ["mission", "page"],
+    ["progres", "page"],
     ["privacy", "page"],
     ["terms", "page"],
   ]) {
@@ -156,7 +162,8 @@ const strings = Object.fromEntries(
         errorWaiver: m.unlock.errorWaiver,
         copied: m.report.copied,
         demoDone: m.deleteData.demoDone,
-        maxImages: 9,
+        swipeDone: m.mission.swipeDone,
+        maxImages: 9, // productConfig.upload.maxImages
       },
     ];
   }),
@@ -193,8 +200,21 @@ const runtime = `
 
   const sectionOf = (el) => el.closest('section[data-state]');
   document.addEventListener('click', (e) => {
+    const answer = e.target.closest('[data-act=answer]');
+    if (answer) {
+      const sec = sectionOf(answer);
+      sec.querySelectorAll('[data-act=answer]').forEach((b) => {
+        const on = b === answer;
+        b.setAttribute('aria-checked', String(on));
+        const dot = b.querySelector('[data-dot]');
+        dot.classList.toggle('border-accent', on); dot.classList.toggle('bg-accent', on); dot.classList.toggle('text-ink', on);
+        dot.classList.toggle('border-[#4b5060]', !on); dot.classList.toggle('text-transparent', !on);
+      });
+      sec.querySelector('[data-next]').disabled = false;
+      return;
+    }
     const go = e.target.closest('[data-go]');
-    if (go) { location.hash = go.dataset.go; return; }
+    if (go) { if (!go.disabled) location.hash = go.dataset.go; return; }
     const copy = e.target.closest('[data-act=copy]');
     if (copy) {
       const span = copy.querySelector('[data-label]') || copy;
@@ -232,11 +252,11 @@ const runtime = `
       if (!grid) {
         grid = document.createElement('ul');
         grid.className = 'preview-grid grid grid-cols-3 gap-2.5';
-        sec.querySelector('[data-act=count]').closest('label').after(grid);
+        sec.querySelector('[data-act=count]').closest('p').after(grid);
       }
       for (const f of [...e.target.files].slice(0, s.maxImages - grid.children.length)) {
         const li = document.createElement('li');
-        li.className = 'relative aspect-[3/4] overflow-hidden rounded-[20px] border border-white/10 bg-surface-2';
+        li.className = 'relative aspect-square overflow-hidden rounded-2xl bg-surface-2';
         const img = document.createElement('img');
         img.src = URL.createObjectURL(f); img.alt = ''; img.className = 'size-full object-cover';
         li.append(img); grid.append(li);
@@ -247,6 +267,38 @@ const runtime = `
       sec.querySelector('[data-act=upload-submit] [data-label]').textContent = n ? s.submit : s.submitDemo;
       e.target.value = '';
     }
+  });
+
+  // Swipe to confirm (mission of the day): same behaviour as src/components/SwipeConfirm.tsx.
+  let drag = null;
+  const room = (h) => h.parentElement.clientWidth - h.offsetWidth - 8;
+  const finish = (h) => {
+    h.style.transform = 'translateX(' + room(h) + 'px)';
+    h.closest('[data-mission]')?.setAttribute('data-done', 'true');
+    const label = h.parentElement.querySelector('[data-swipe-label]');
+    if (label) label.textContent = S[lang(sectionOf(h).dataset.state)].swipeDone;
+    h.setAttribute('aria-pressed', 'true');
+  };
+  document.addEventListener('pointerdown', (e) => {
+    const h = e.target.closest('.ml-swipe__handle');
+    if (!h || h.closest('[data-mission]')?.dataset.done === 'true') return;
+    drag = { h, x: e.clientX }; h.classList.remove('is-back'); h.setPointerCapture(e.pointerId);
+  });
+  document.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    drag.h.style.transform = 'translateX(' + Math.max(0, Math.min(room(drag.h), e.clientX - drag.x)) + 'px)';
+  });
+  const release = (e) => {
+    if (!drag) return;
+    const { h, x } = drag; drag = null;
+    if (e.clientX - x >= room(h) * 0.9) finish(h);
+    else { h.classList.add('is-back'); h.style.transform = 'translateX(0)'; }
+  };
+  document.addEventListener('pointerup', release);
+  document.addEventListener('pointercancel', release);
+  document.addEventListener('keydown', (e) => {
+    const h = e.target.closest?.('.ml-swipe__handle');
+    if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); finish(h); }
   });
 
   document.addEventListener('submit', (e) => {
@@ -279,8 +331,8 @@ const doc = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MatchLift, aperçu de l'étape 1.7 (design)</title>
-<meta name="claude:search" content="Clickable mobile preview of MatchLift, a dating-profile review app, in French and English. You tap through the whole journey: home, questions, photo upload, analysis, free score, unlock screen and full report. Deep-black design with electric lime accents, very large titles, a huge condensed score, a fixed lime button at the bottom and red only for errors. All data is made up.">
+<title>MatchLift, aperçu de l'étape 1.8 (système de design)</title>
+<meta name="claude:search" content="Clickable mobile preview of MatchLift, a dating-profile review app, in French and English. You tap through the audit (home, questions, photo upload, analysis, free score, unlock screen, full report) and three level-2 concept screens (journey, mission of the day with swipe to confirm, progress). Deep black, anthracite cards, one lime accent, Inter type, an animated score ring, a lime pill button fixed at the bottom and red only for errors. All data is made up.">
 <style>${css}
 section[hidden]{display:none!important}
 </style>

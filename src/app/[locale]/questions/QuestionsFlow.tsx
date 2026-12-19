@@ -3,13 +3,13 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
+import { BottomAction, ProgressBar, Screen } from "@/components/ui";
 import { Link, useRouter } from "@/i18n/navigation";
 
 // Each question: an id, its label key and its answer keys (all in messages/*.json under "questions").
 const QUESTIONS = [
   { id: "app", label: "app.label", options: ["app.tinder", "app.hinge", "app.bumble", "app.several"] },
   { id: "age", label: "age.label", options: ["age.a20", "age.a25", "age.a30", "age.other"] },
-  { id: "lookingFor", label: "lookingFor.label", options: ["lookingFor.women", "lookingFor.men", "lookingFor.everyone"] },
   { id: "goal", label: "goal.label", options: ["goal.serious", "goal.open", "goal.casual"] },
   { id: "matches", label: "matches.label", options: ["matches.m0", "matches.m1", "matches.m4", "matches.m10"] },
 ] as const;
@@ -21,66 +21,51 @@ export function QuestionsFlow() {
   const tc = useTranslations("common");
   const router = useRouter();
   const [index, setIndex] = useState(0);
-  // Step 1: answers stay in memory only. Step 2 will save them with the analysis.
+  // Answers stay in memory only for now. The storage step will save them with the analysis.
   const [answers, setAnswers] = useState<Answers>({});
 
   const question = QUESTIONS[index];
   const isLast = index === QUESTIONS.length - 1;
   const selected = answers[question.id];
 
-  function choose(option: string) {
-    setAnswers((prev) => ({ ...prev, [question.id]: option }));
-    if (isLast) {
-      router.push("/upload");
-    } else {
-      setIndex(index + 1);
-    }
+  function next() {
+    if (!selected) return;
+    if (isLast) router.push("/upload");
+    else setIndex(index + 1);
   }
 
-  const backClass = "inline-flex items-center gap-3 text-base font-semibold text-muted hover:text-fg";
-  const backInner = (
-    <>
-      <span className="ml-round size-10">
-        <Icon name="arrowLeft" className="size-4" />
-      </span>
-      {tc("back")}
-    </>
+  const back = (
+    <span className="ml-round">
+      <Icon name="arrowLeft" className="size-5" strokeWidth={1.75} />
+    </span>
   );
-  const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
-    <div className="pt-2 pb-6">
-      <div className="flex items-center justify-between">
+    <Screen key={question.id} fill className="pt-1">
+      <div className="flex items-center gap-4">
         {index === 0 ? (
-          <Link href="/" className={backClass}>
-            {backInner}
+          <Link href="/" aria-label={tc("back")}>
+            {back}
           </Link>
         ) : (
-          <button type="button" onClick={() => setIndex(index - 1)} className={backClass}>
-            {backInner}
+          <button type="button" aria-label={tc("back")} onClick={() => setIndex(index - 1)}>
+            {back}
           </button>
         )}
-        <p className="ml-mono text-muted" aria-label={tc("stepOf", { current: index + 1, total: QUESTIONS.length })}>
-          <span className="text-accent">{pad(index + 1)}</span> / {pad(QUESTIONS.length)}
-        </p>
+        <ProgressBar
+          value={index + 1}
+          max={QUESTIONS.length}
+          label={tc("stepOf", { current: index + 1, total: QUESTIONS.length })}
+          className="flex-1"
+        />
+        <span className="ml-label w-8 text-right">
+          {index + 1}/{QUESTIONS.length}
+        </span>
       </div>
 
-      <div className="mt-5 flex gap-1.5" aria-hidden>
-        {QUESTIONS.map((q, i) => (
-          <span
-            key={q.id}
-            className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${
-              i <= index ? "bg-accent shadow-[0_0_12px_rgb(198_255_62/0.5)]" : "bg-surface-2"
-            }`}
-          />
-        ))}
-      </div>
+      <h1 className="ml-h1 mt-8">{t(question.label)}</h1>
 
-      <h1 key={question.id} className="ml-title animate-fade-up mt-10">
-        <span>{t(question.label)}</span>
-      </h1>
-
-      <div className="mt-8 space-y-3" role="radiogroup" aria-label={t(question.label)}>
+      <div className="mt-6 mb-10 space-y-3" role="radiogroup" aria-label={t(question.label)}>
         {question.options.map((option) => {
           const active = selected === option;
           return (
@@ -89,24 +74,30 @@ export function QuestionsFlow() {
               type="button"
               role="radio"
               aria-checked={active}
-              onClick={() => choose(option)}
-              className={`ml-card group flex min-h-[4.6rem] w-full items-center justify-between gap-4 rounded-[24px] py-3 pr-3 pl-6 text-left text-lg font-semibold tracking-[-0.02em] transition active:scale-[0.98] ${
-                active ? "!border-accent/70 shadow-[0_0_0_1px_rgb(198_255_62/0.4),0_0_30px_rgb(198_255_62/0.1)]" : "hover:!border-white/20"
-              }`}
+              onClick={() => setAnswers((prev) => ({ ...prev, [question.id]: option }))}
+              className="ml-card ml-option flex min-h-16 w-full items-center justify-between gap-4 px-5 text-left text-[1.0625rem] font-semibold"
             >
               {t(option)}
               <span
                 aria-hidden
-                className={`ml-round transition ${active ? "!border-accent !bg-accent text-ink" : "text-muted group-hover:text-fg"}`}
+                data-dot
+                className={`flex size-6 shrink-0 items-center justify-center rounded-full border-[1.5px] ${
+                  active ? "border-accent bg-accent text-ink" : "border-[#4b5060] text-transparent"
+                }`}
               >
-                <Icon name={active ? "check" : "arrowRight"} className="size-4" strokeWidth={2.5} />
+                <Icon name="check" className="size-3.5" strokeWidth={3} />
               </span>
             </button>
           );
         })}
       </div>
 
-      {isLast ? <p className="ml-mono mt-6 text-center text-muted">{t("finish")}</p> : null}
-    </div>
+      <BottomAction>
+        <button type="button" disabled={!selected} onClick={next} className="ml-cta" data-next>
+          <span data-label>{t("continue")}</span>
+          <Icon name="arrowRight" className="size-5" strokeWidth={2.25} />
+        </button>
+      </BottomAction>
+    </Screen>
   );
 }

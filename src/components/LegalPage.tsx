@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { Icon } from "./Icon";
-import { Note, SectionHead } from "./ui";
+import { Note, Screen, ScreenHead } from "./ui";
 
-/** Legal text as a WIT-style FAQ accordion (native details/summary, works without JS). */
+/** Legal text as an accordion (native details/summary, works without JS). */
 export function LegalPage({
   tag,
   heading,
@@ -17,22 +17,22 @@ export function LegalPage({
   sections: { title: string; body: ReactNode }[];
 }) {
   return (
-    <div className="pt-4 pb-6">
-      <SectionHead tag={tag} first={heading} second={heading2} as="h1" />
-      <Note icon="alert">{draft}</Note>
-      <div className="ml-card mt-6 p-2">
+    <Screen className="pt-4 pb-6">
+      <ScreenHead label={tag} title={`${heading} ${heading2}`} />
+      <Note icon="alert" className="mt-4">
+        {draft}
+      </Note>
+      <div className="ml-card mt-6 px-5">
         {sections.map((s, i) => (
-          <details key={s.title} className="ml-faq group border-white/[0.06] [&+&]:border-t" open={i === 0}>
-            <summary className="flex min-h-16 items-center justify-between gap-4 rounded-3xl px-4 py-3 text-lg leading-snug font-semibold group-open:bg-surface-2">
+          <details key={s.title} className="group border-line [&+&]:border-t" open={i === 0}>
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-[0.9375rem] font-semibold [&::-webkit-details-marker]:hidden">
               {s.title}
-              <span className="ml-round ml-faq__plus size-9 transition-transform">
-                <Icon name="plus" className="size-4" strokeWidth={2.5} />
-              </span>
+              <Icon name="plus" className="size-4 text-muted transition-transform group-open:rotate-45" strokeWidth={2} />
             </summary>
-            <p className="px-4 pt-2 pb-5 text-base leading-relaxed text-muted">{s.body}</p>
+            <p className="ml-body pb-5">{s.body}</p>
           </details>
         ))}
       </div>
-    </div>
+    </Screen>
   );
 }

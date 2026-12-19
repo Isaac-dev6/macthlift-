@@ -54,6 +54,9 @@ npm run build   # build de production (vérifie aussi les types)
 | Résultat gratuit | `/fr/result` |
 | Avant paiement | `/fr/unlock` |
 | Résultat complet | `/fr/report` |
+| Parcours (concept niveau 2, données fictives) | `/fr/parcours` |
+| Mission du jour (concept, swipe pour valider) | `/fr/mission` |
+| Progrès (concept, avant/après et historique) | `/fr/progres` |
 | Confidentialité | `/fr/privacy` |
 | CGV et mentions légales | `/fr/terms` |
 | Erreur 404 | toute adresse inconnue, par exemple `/fr/xyz` |
@@ -68,12 +71,14 @@ Remplace `/fr` par `/en` pour l'anglais, ou utilise le bouton de langue en haut 
 | Les textes de l'accueil | bloc `"home"` dans ces deux fichiers |
 | Le prix (aucun affiché pour l'instant) | `unlockPriceLabel` dans `src/config/product.ts` |
 | Le mode démo, les durées de conservation | `src/config/product.ts` |
-| Les couleurs et les composants (étiquettes, grands titres blanc + lime, bouton lime, cartes, score géant) | `src/app/globals.css` (bloc `@theme` et classes `.ml-*`) |
-| Les briques réutilisables | `src/components/ui.tsx` |
-| Les polices (Inter Tight pour le texte, Barlow Condensed pour le score, hébergées dans le projet) | `src/app/fonts.ts` |
+| Le système de design : couleurs, typo, rayons, bouton pilule lime, barre fixe en bas, pastilles, barre de progression, swipe | `src/app/globals.css` (bloc `@theme` et classes `.ml-*`) |
+| Les briques réutilisables (écran, titres, carte, bouton, pastille, ligne de liste, carte stat) | `src/components/ui.tsx` |
+| L'anneau de score, les graphiques, l'avant/après, la barre de navigation, le swipe | `ScoreRing.tsx`, `Charts.tsx`, `BeforeAfter.tsx`, `BottomNav.tsx`, `SwipeConfirm.tsx` dans `src/components/` |
+| La police (Inter 400/600/800, hébergée dans le projet) | `src/app/fonts.ts` |
 | Les icônes | `src/components/Icon.tsx` (SVG, pas d'emoji) |
 | Les fausses miniatures photo | `src/components/FakePhoto.tsx` |
-| Les données fictives (score, erreurs, bios…) | `src/mock/analysis.ts` |
+| Les données fictives d'Alex, 26 ans (score 42 → 78, erreurs, bios…) | `src/mock/analysis.ts` |
+| Les données fictives du parcours (Lift Score 54, série de 4 jours, mission, scans) | `src/mock/journey.ts` |
 | Le prestataire de paiement | `src/lib/payments/` (point d'intégration, prestataire « demo » uniquement) |
 
 ## Structure
@@ -81,7 +86,7 @@ Remplace `/fr` par `/en` pour l'anglais, ou utilise le bouton de langue en haut 
 ```
 messages/              textes FR et EN
 src/app/[locale]/      un dossier par écran
-src/components/        éléments partagés (boutons, jauge de score, en-tête…)
+src/components/        éléments partagés (boutons, anneau de score, navigation…)
 src/config/product.ts  réglages produit
 src/i18n/              configuration des langues
 src/lib/payments/      interface de paiement, indépendante du prestataire
@@ -91,7 +96,7 @@ scripts/               génération de l'aperçu cliquable
 preview/               aperçu cliquable généré (ne pas modifier à la main)
 docs/briefs/           un brief par étape, à transmettre à un autre agent
 docs/vision.md         vision produit en 3 niveaux et ordre de construction
-docs/captures/         captures iPhone de chaque écran (dernière version : etape-1.7)
+docs/captures/         captures iPhone de chaque écran (dernière version : etape-1.8)
 ```
 
 Stack : Next.js 16, TypeScript, Tailwind CSS 4, next-intl.

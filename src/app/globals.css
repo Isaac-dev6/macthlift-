@@ -1,51 +1,48 @@
 @import "tailwindcss";
 
 /*
- * MatchLift design tokens (colours chosen by the owner).
- * Components below are the WIT site's components (tag, two-tone title, pill CTA,
- * cards, dot band, rail, FAQ) adapted to a dark theme and a lime accent.
+ * MatchLift design system ("coach premium dans une poche").
+ * Tokens: exact values of the design brief. One accent (lime), red only for diagnosed errors.
+ * Components are the .ml-* classes below and the React pieces in src/components/ui.tsx.
  */
 @theme {
-  --color-ink: #0a0a0b; /* background */
-  --color-surface: #16181d; /* cards */
-  --color-surface-2: #1e2128; /* raised parts inside cards */
-  --color-line: #2a2e37;
-  --color-fg: #ffffff;
-  --color-muted: #9ca3af;
-  --color-accent: #c6ff3e;
+  --color-ink: #0a0a0b; /* bg */
+  --color-surface: #17181c; /* cards */
+  --color-surface-2: #1f2126; /* secondary cards, list rows, inactive pills */
+  --color-line: #26282e; /* 1px card borders */
+  --color-fg: #ffffff; /* titles, big numbers */
+  --color-muted: #9ca3af; /* secondary text */
+  --color-label: #6b7280; /* small capital labels */
+  --color-accent: #c6ff3e; /* lime */
   --color-accent-strong: #d6ff74;
-  --color-good: #c6ff3e;
-  --color-bad: #ff4d4d;
+  --color-bad: #ff4d4d; /* diagnosed errors only */
+  --color-good: #3ddc84; /* rare confirmations (mission done) */
 
-  --font-sans: var(--font-tight), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: var(--font-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --animate-fade-up: fade-up 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  --animate-gauge: gauge 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  --animate-spin-slow: spin 2.4s linear infinite;
-  --animate-gauge-bar: gauge-bar 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-screen: screen-in 0.2s ease-out both;
+  --animate-fill: ring-fill 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-bar: bar-fill 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 
-  @keyframes fade-up {
+  @keyframes screen-in {
     from {
       opacity: 0;
-      transform: translateY(22px);
+      transform: translateY(8px);
     }
   }
-  @keyframes gauge-bar {
-    from {
-      width: 0;
-    }
-  }
-  @keyframes gauge {
+  @keyframes ring-fill {
     from {
       stroke-dashoffset: 100;
+    }
+  }
+  @keyframes bar-fill {
+    from {
+      transform: scaleX(0);
     }
   }
 }
 
 html {
-  /* 17px base: nothing on the page is tiny. */
-  font-size: 106.25%;
   background: var(--color-ink);
   color-scheme: dark;
 }
@@ -54,7 +51,8 @@ body {
   background: var(--color-ink);
   color: var(--color-fg);
   font-family: var(--font-sans);
-  letter-spacing: -0.015em;
+  font-size: 0.9375rem; /* 15px body */
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   overflow-x: clip;
@@ -65,270 +63,294 @@ body {
   outline-offset: 3px;
 }
 
-/* ---------- Background ---------- */
-
-/* Plain deep black now: the grain, dot grid and perspective grid are switched off. */
-.ml-grain,
-.ml-dots {
-  display: none;
+/* Counter used by .ml-count (registered so it can animate as an integer). */
+@property --ml-n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@keyframes ml-count {
+  from {
+    --ml-n: 0;
+  }
 }
 
-/* A single faint lime glow behind a hero, nothing else. */
-.ml-hero-bg {
-  position: absolute;
-  inset: -2rem -1.25rem auto;
-  height: 22rem;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(ellipse 70% 55% at 85% 0, rgb(198 255 62 / 0.07), transparent 70%);
-}
+/* Components live in a layer so Tailwind utilities (hidden, mt-*, …) can always override them. */
+@layer components {
+  /* ---------- Type scale ---------- */
 
-/* ---------- Label: tracked uppercase, like « TON SCORE » ---------- */
+  /* 11px capitals, +8% tracking: « TON SCORE », « AUJOURD'HUI ». */
+  .ml-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+    text-transform: uppercase;
+    color: var(--color-label);
+  }
 
-.ml-tag {
-  display: inline-flex;
-  max-width: 100%;
-}
-.ml-tag > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-}
-.ml-tag--accent > span {
-  color: var(--color-accent);
-}
-.ml-tag--bad > span {
-  color: var(--color-bad);
-}
+  /* Screen title: 34px / 800 / 1.05. */
+  .ml-h1 {
+    font-size: 2.125rem;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
 
-/* ---------- Very large title, second line in lime ---------- */
+  /* Card title: 20px / 700. */
+  .ml-h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
 
-.ml-title {
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1;
-  font-size: clamp(2.1rem, 10vw, 2.75rem);
-  text-wrap: balance;
-}
-.ml-title > span {
-  display: block;
-}
-.ml-title > span + span {
-  color: var(--color-accent);
-}
+  .ml-body {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
 
-.ml-lead {
-  color: var(--color-muted);
-  font-size: 1.05rem;
-  line-height: 1.5;
-}
+  /* Big numbers: white 800, tight. */
+  .ml-num {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
 
-/* Small tracked uppercase labels, never below 13px. */
-.ml-mono {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 0.78rem;
-}
+  /* Number that counts up from 0 to --to (CSS only, so it also runs in the static preview). */
+  .ml-count {
+    --ml-n: var(--to);
+    counter-reset: n var(--ml-n);
+    animation: ml-count 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .ml-count::after {
+    content: counter(n);
+  }
 
-/* Huge condensed figures (score). */
-.ml-num {
-  font-family: var(--font-barlow), "Arial Narrow", var(--font-sans);
-  font-weight: 800;
-  line-height: 0.82;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-}
+  /* ---------- Surfaces ---------- */
 
-/* Hand-drawn lime underline under one word. */
-.ml-swoosh {
-  position: relative;
-  color: var(--color-accent);
-  white-space: nowrap;
-}
-.ml-swoosh > svg {
-  position: absolute;
-  left: 2%;
-  right: 6%;
-  bottom: -0.16em;
-  width: 92%;
-  height: 0.22em;
-  overflow: visible;
-}
+  .ml-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 24px;
+  }
+  .ml-card-2 {
+    background: var(--color-surface-2);
+    border-radius: 24px;
+  }
 
-/* ---------- Cards ---------- */
+  /* ---------- Buttons ---------- */
 
-.ml-card {
-  background: var(--color-surface);
-  border: 1px solid rgb(255 255 255 / 0.07);
-  border-radius: 22px;
-}
+  .ml-cta {
+    display: flex;
+    width: 100%;
+    min-height: 3.5rem; /* 56px */
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: 999px;
+    padding: 0.5rem 1.25rem;
+    background: var(--color-accent);
+    color: var(--color-ink);
+    font-size: 1.0625rem; /* 17px */
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      transform 0.15s,
+      background 0.15s;
+  }
+  .ml-cta:hover {
+    background: var(--color-accent-strong);
+  }
+  .ml-cta:active {
+    transform: scale(0.98);
+  }
+  .ml-cta:disabled,
+  .ml-cta[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.35;
+    transform: none;
+  }
 
-/* Panel: same flat card. Lime or red only on the content, never as a glow. */
-.ml-panel {
-  position: relative;
-  overflow: clip;
-  background: var(--color-surface);
-  border: 1px solid rgb(255 255 255 / 0.07);
-  border-radius: 22px;
-}
-.ml-panel--bad {
-  border-color: rgb(255 255 255 / 0.07);
-}
+  /* Secondary: surface-2 pill, white text, smaller. */
+  .ml-btn-2 {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0 1.25rem;
+    background: var(--color-surface-2);
+    color: var(--color-fg);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .ml-btn-2:active {
+    transform: scale(0.98);
+  }
 
-/* Small chip, like the interest tags of a profile. */
-.ml-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 2.2rem;
-  border-radius: 10px;
-  padding: 0 0.8rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--color-fg);
-  background: var(--color-surface-2);
-  border: 1px solid rgb(255 255 255 / 0.08);
-}
+  /* The one "glass" element: floating bar that holds the main button. */
+  .ml-bottom-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    margin-inline: -1.25rem;
+    padding: 0.75rem 1.25rem max(0.75rem, env(safe-area-inset-bottom));
+    background: rgb(10 10 11 / 0.85);
+    border-top: 1px solid var(--color-line);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 -12px 32px -12px rgb(0 0 0 / 0.7);
+  }
 
-/* Round icon button (header buttons, back). */
-.ml-round {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 999px;
-  background: var(--color-surface);
-  border: 1px solid rgb(255 255 255 / 0.1);
-}
+  /* Round icon button (back, language). */
+  .ml-round {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    background: var(--color-surface-2);
+    color: var(--color-fg);
+  }
 
-/* Red outlined "!" used on error rows. */
-.ml-alert {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 2.1rem;
-  height: 2.1rem;
-  border-radius: 999px;
-  border: 2px solid var(--color-bad);
-  color: var(--color-bad);
-}
+  /* ---------- Small parts ---------- */
 
-/* Round lime check boxes. */
-.ml-check {
-  appearance: none;
-  flex-shrink: 0;
-  width: 1.6rem;
-  height: 1.6rem;
-  border-radius: 999px;
-  border: 2px solid rgb(255 255 255 / 0.25);
-  background: transparent center / 70% no-repeat;
-  cursor: pointer;
-}
-.ml-check:checked {
-  border-color: var(--color-accent);
-  background-color: var(--color-accent);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0a0b' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
-}
+  /* Status pill: « À GARDER », « À SUPPRIMER », « N°1 », « 10 MIN ». */
+  .ml-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 1.5rem;
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    background: var(--color-surface-2);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
 
-/* ---------- Lime button: flat, bold, fixed at the bottom on key screens ---------- */
+  /* Thin progress bar: 6px, surface-2 track, lime fill. */
+  .ml-bar {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--color-surface-2);
+  }
+  .ml-bar > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-accent);
+    transform-origin: left;
+  }
 
-.ml-cta {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  width: 100%;
-  min-height: 4rem;
-  align-items: center;
-  justify-content: center;
-  gap: 0.7rem;
-  border-radius: 18px;
-  padding: 0.5rem 1.1rem;
-  font-size: 1.02rem;
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  text-align: center;
-  color: var(--color-ink);
-  cursor: pointer;
-  transition: transform 0.2s;
-}
-.ml-cta:active {
-  transform: scale(0.98);
-}
-.ml-cta__bg {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: var(--color-accent);
-  box-shadow: 0 14px 40px -14px rgb(198 255 62 / 0.55);
-  transition: background 0.2s;
-}
-.ml-cta__ring {
-  display: none;
-}
-.ml-cta:hover .ml-cta__bg {
-  background: var(--color-accent-strong);
-}
-.ml-cta--dark,
-.ml-cta--light {
-  color: var(--color-fg);
-}
-.ml-cta--dark .ml-cta__bg,
-.ml-cta--light .ml-cta__bg {
-  background: var(--color-surface);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
-}
-.ml-cta:disabled,
-.ml-cta[aria-disabled="true"] {
-  cursor: not-allowed;
-  opacity: 0.38;
-}
+  /* Round check box, lime once ticked. */
+  .ml-check {
+    appearance: none;
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: 0.05rem;
+    border-radius: 999px;
+    border: 1.5px solid #4b5060;
+    background: transparent center / 70% no-repeat;
+    cursor: pointer;
+  }
+  .ml-check:checked {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0a0b' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  }
 
-/* ---------- Horizontal rail of cards (WIT .p-rail) ---------- */
+  /* Selectable answer row: lime border once chosen. */
+  .ml-option {
+    transition:
+      border-color 0.15s,
+      transform 0.15s;
+  }
+  .ml-option:active {
+    transform: scale(0.98);
+  }
+  .ml-option[aria-checked="true"] {
+    border-color: var(--color-accent);
+  }
 
-.ml-rail {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  margin-inline: -1.25rem;
-  padding: 4px 1.25rem 22px;
-  scroll-padding-inline: 1.25rem;
-}
-.ml-rail::-webkit-scrollbar {
-  display: none;
-}
-.ml-rail > * {
-  flex: 0 0 80%;
-  min-width: 0;
-  scroll-snap-align: start;
-}
+  /* ---------- Swipe to confirm (the one spectacular gesture) ---------- */
 
-/* ---------- FAQ accordion (WIT FAQ) ---------- */
+  .ml-swipe {
+    position: relative;
+    height: 3.5rem;
+    border-radius: 999px;
+    background: var(--color-surface-2);
+    user-select: none;
+    touch-action: pan-y;
+  }
+  .ml-swipe__label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 3rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-muted);
+    pointer-events: none;
+  }
+  .ml-swipe__handle {
+    position: absolute;
+    top: 0.25rem;
+    left: 0.25rem;
+    display: flex;
+    width: 3.5rem;
+    height: 3rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: var(--color-ink);
+    cursor: grab;
+    touch-action: none;
+  }
+  .ml-swipe__handle.is-back {
+    transition: transform 0.2s ease-out;
+  }
 
-.ml-faq summary {
-  list-style: none;
-  cursor: pointer;
-}
-.ml-faq summary::-webkit-details-marker {
-  display: none;
-}
-.ml-faq[open] .ml-faq__plus {
-  transform: rotate(45deg);
+  /* Two-digit ghost numbers behind the home steps. */
+  .ml-ghost {
+    font-size: 5.5rem;
+    font-weight: 800;
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+    color: transparent;
+    -webkit-text-stroke: 1px #2f323a;
+  }
+
+  /* ---------- "Parcours" zone: bottom navigation ---------- */
+
+  /* The fixed nav covers the page end: make room for it, and lift the button bar above it. */
+  body:has(.ml-nav) {
+    padding-bottom: calc(4.1rem + env(safe-area-inset-bottom));
+  }
+  .ml-nav ~ .ml-bottom-bar,
+  .ml-bottom-bar--nav {
+    bottom: calc(4.1rem + env(safe-area-inset-bottom));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

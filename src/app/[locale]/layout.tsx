@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { productConfig } from "@/config/product";
 import { routing } from "@/i18n/routing";
-import { barlowCondensed, interTight } from "../fonts";
+import { inter } from "../fonts";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} className={`${interTight.variable} ${barlowCondensed.variable}`}>
+    <html lang={locale} className={inter.variable}>
       <body className="flex min-h-dvh flex-col">
         <NextIntlClientProvider>
           <SiteHeader />

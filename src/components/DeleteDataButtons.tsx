@@ -9,7 +9,7 @@ export function DeleteDataButtons() {
   const t = useTranslations("deleteData");
   const [message, setMessage] = useState<string | null>(null);
   const link =
-    "inline-flex min-h-11 items-center gap-2 text-base font-semibold text-muted underline-offset-4 hover:text-bad hover:underline";
+    "inline-flex min-h-12 items-center gap-2 text-[0.8125rem] font-semibold text-label underline-offset-4 hover:text-fg hover:underline";
 
   return (
     <div className="flex flex-col items-center gap-0.5 pt-2">
@@ -22,7 +22,7 @@ export function DeleteDataButtons() {
         {t("all")}
       </button>
       {message ? (
-        <p role="status" className="mt-2 text-center text-base text-muted">
+        <p role="status" className="mt-1 text-center text-[0.8125rem] text-muted">
           {message}
         </p>
       ) : null}

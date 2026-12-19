@@ -2,7 +2,7 @@
  * Elegant stand-ins for profile photos (demo only): a tinted scene and a soft silhouette.
  * From step 3 on, real thumbnails replace them.
  */
-export type PhotoScene = "portrait" | "cooking" | "hike" | "group" | "bar" | "car" | "full" | "friends";
+export type PhotoScene = "portrait" | "cooking" | "hike" | "group" | "bar" | "car" | "full" | "friends" | "mirror" | "sport";
 
 const SCENES: Record<PhotoScene, { from: string; to: string; figure: string }> = {
   portrait: { from: "#e1b072", to: "#4b3626", figure: "#1d140e" },
@@ -13,6 +13,8 @@ const SCENES: Record<PhotoScene, { from: string; to: string; figure: string }> =
   car: { from: "#3c4046", to: "#0c0d0f", figure: "#050506" },
   full: { from: "#d7c6a8", to: "#5a4d3b", figure: "#221c14" },
   friends: { from: "#c99a6b", to: "#3b2a1d", figure: "#1a120b" },
+  mirror: { from: "#8a8f96", to: "#2b2e33", figure: "#16171a" },
+  sport: { from: "#7da0b8", to: "#1f2b33", figure: "#0f151a" },
 };
 
 function Person({ x = 50, y = 0, scale = 1, color }: { x?: number; y?: number; scale?: number; color: string }) {
@@ -69,6 +71,24 @@ export function FakePhoto({ scene, className = "" }: { scene: PhotoScene; classN
         ) : null}
         {scene === "portrait" || scene === "cooking" || scene === "bar" || scene === "car" ? (
           <Person x={scene === "cooking" ? 42 : 50} y={scene === "car" ? 18 : 10} color={s.figure} />
+        ) : null}
+        {scene === "mirror" ? (
+          <>
+            {/* Mirror frame, phone and flash in front of the face. */}
+            <rect x="6" y="6" width="88" height="121" rx="6" fill="none" stroke="#d9dde2" strokeOpacity="0.35" strokeWidth="2" />
+            <Person x={50} y={14} color={s.figure} />
+            <rect x="38" y="48" width="18" height="28" rx="3" fill="#0b0c0e" />
+            <circle cx="47" cy="53" r="6" fill="#fff" opacity="0.85" />
+          </>
+        ) : null}
+        {scene === "sport" ? (
+          <>
+            <rect x="0" y="104" width="100" height="29" fill="#14202a" opacity="0.8" />
+            <Person x={48} y={16} scale={0.95} color={s.figure} />
+            <rect x="12" y="60" width="16" height="9" rx="4.5" fill="#0a0f13" />
+            <rect x="70" y="60" width="16" height="9" rx="4.5" fill="#0a0f13" />
+            <rect x="26" y="62" width="46" height="4" rx="2" fill="#0a0f13" />
+          </>
         ) : null}
         {scene === "cooking" ? <rect x="60" y="96" width="40" height="40" rx="3" fill="#5a3a24" opacity="0.8" /> : null}
         {scene === "car" ? (
