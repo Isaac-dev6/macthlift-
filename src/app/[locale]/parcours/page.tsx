@@ -3,96 +3,127 @@ import { BottomNav } from "@/components/BottomNav";
 import { Sparkline } from "@/components/Charts";
 import { Icon } from "@/components/Icon";
 import { ScoreRing } from "@/components/ScoreRing";
-import { BottomAction, Card, CtaLink, Label, Screen, ScreenHead, StatusPill } from "@/components/ui";
+import {
+  BottomAction,
+  Card,
+  CtaLink,
+  Label,
+  Screen,
+  ScreenHead,
+  StatusPill,
+} from "@/components/ui";
 import { resolveLocale } from "@/i18n/locale-param";
 import { getMockAnalysis } from "@/mock/analysis";
 import { getMockJourney } from "@/mock/journey";
 
 /** Level 2 concept (made-up data): the journey after the profile is fixed. */
-export default async function JourneyPage({ params }: PageProps<"/[locale]/parcours">) {
+export default async function JourneyPage({
+  params,
+}: PageProps<"/[locale]/parcours">) {
   const locale = await resolveLocale(params);
   const t = await getTranslations("journey");
   const a = getMockAnalysis(locale);
   const j = getMockJourney(locale);
 
   return (
-    <Screen className="pt-2">
-      <ScreenHead label={t("label")} title={t("title")} />
+    <>
+      <Screen className="pt-2">
+        <ScreenHead label={t("label")} title={t("title")} />
 
-      {/* Lift Score: small ring + sparkline. */}
-      <div className="ml-card mt-6 flex items-center gap-4 p-4">
-        <ScoreRing score={j.liftScore} size="sm" tone="accent" label={`${t("liftLabel")} : ${j.liftScore}/100`} />
-        <div className="min-w-0 flex-1">
-          <Label>{t("liftLabel")}</Label>
-          <p className="mt-1 text-[0.8125rem] leading-snug text-muted">{t("liftHint")}</p>
-        </div>
-        <Sparkline values={j.liftHistory} />
-      </div>
-
-      <ol className="mt-3 space-y-3">
-        {/* Level 1: done. */}
-        <li>
-          <Card className="flex items-center gap-4">
-            <div className="min-w-0 flex-1">
-              <Label>{t("level", { n: 1 })}</Label>
-              <h2 className="ml-h2 mt-1">{t("level1Title")}</h2>
-              <StatusPill tone="done" className="mt-2.5">
-                <Icon name="check" className="size-3" strokeWidth={3} />
-                {t("done")}
-              </StatusPill>
-            </div>
-            <p className="ml-num text-[2rem]">
-              {a.targetScore}
-              <span className="ml-0.5 text-sm font-semibold text-muted">/100</span>
+        {/* Lift Score: small ring + sparkline. */}
+        <div className="ml-card mt-6 flex items-center gap-4 p-4">
+          <ScoreRing
+            score={j.liftScore}
+            size="sm"
+            tone="accent"
+            label={`${t("liftLabel")} : ${j.liftScore}/100`}
+          />
+          <div className="min-w-0 flex-1">
+            <Label>{t("liftLabel")}</Label>
+            <p className="mt-1 text-[0.8125rem] leading-snug text-muted">
+              {t("liftHint")}
             </p>
-          </Card>
-        </li>
+          </div>
+          <Sparkline values={j.liftHistory} />
+        </div>
 
-        {/* Level 2: in progress, one focus at a time. */}
-        <li>
-          <Card className="!border-accent/60">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <Label>{t("level", { n: 2 })}</Label>
-                <h2 className="ml-h2 mt-1">{t("level2Title")}</h2>
+        <ol className="mt-3 space-y-3">
+          {/* Level 1: done. */}
+          <li>
+            <Card className="flex items-center gap-4">
+              <div className="min-w-0 flex-1">
+                <Label>{t("level", { n: 1 })}</Label>
+                <h2 className="ml-h2 mt-1">{t("level1Title")}</h2>
+                <StatusPill tone="done" className="mt-2.5">
+                  <Icon name="check" className="size-3" strokeWidth={3} />
+                  {t("done")}
+                </StatusPill>
               </div>
-              <StatusPill tone="first">{t("inProgress")}</StatusPill>
-            </div>
-            <div className="ml-card-2 mt-4 px-4 py-3.5">
-              <Label tone="accent">{t("trackLabel")}</Label>
-              <p className="mt-1 text-[1.0625rem] font-semibold">{t("track1")}</p>
-            </div>
-            <Label className="mt-4 mb-1">{t("nextLabel")}</Label>
-            <ul>
-              {(["track2", "track3"] as const).map((k) => (
-                <li key={k} className="flex min-h-11 items-center justify-between text-[0.9375rem] text-label">
-                  {t(k)}
-                  <Icon name="lock" className="size-4" strokeWidth={1.5} />
-                </li>
-              ))}
-            </ul>
-          </Card>
-        </li>
+              <p className="ml-num text-[2rem]">
+                {a.targetScore}
+                <span className="ml-0.5 text-sm font-semibold text-muted">
+                  /100
+                </span>
+              </p>
+            </Card>
+          </li>
 
-        {/* Level 3: locked. */}
-        <li>
-          <Card className="flex items-center gap-4">
-            <div className="min-w-0 flex-1">
-              <Label>{t("level", { n: 3 })}</Label>
-              <h2 className="ml-h2 mt-1 text-muted">{t("level3Title")}</h2>
-              <p className="ml-body mt-1">{t("level3Text")}</p>
-            </div>
-            <span className="ml-round" aria-label={t("locked")}>
-              <Icon name="lock" className="size-5 text-muted" strokeWidth={1.5} />
-            </span>
-          </Card>
-        </li>
-      </ol>
+          {/* Level 2: in progress, one focus at a time. */}
+          <li>
+            <Card className="!border-accent/60">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <Label>{t("level", { n: 2 })}</Label>
+                  <h2 className="ml-h2 mt-1">{t("level2Title")}</h2>
+                </div>
+                <StatusPill tone="first">{t("inProgress")}</StatusPill>
+              </div>
+              <div className="ml-card-2 mt-4 px-4 py-3.5">
+                <Label tone="accent">{t("trackLabel")}</Label>
+                <p className="mt-1 text-[1.0625rem] font-semibold">
+                  {t("track1")}
+                </p>
+              </div>
+              <Label className="mt-4 mb-1">{t("nextLabel")}</Label>
+              <ul>
+                {(["track2", "track3"] as const).map((k) => (
+                  <li
+                    key={k}
+                    className="flex min-h-11 items-center justify-between text-[0.9375rem] text-label"
+                  >
+                    {t(k)}
+                    <Icon name="lock" className="size-4" strokeWidth={1.5} />
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          </li>
 
+          {/* Level 3: locked. */}
+          <li>
+            <Card className="flex items-center gap-4">
+              <div className="min-w-0 flex-1">
+                <Label>{t("level", { n: 3 })}</Label>
+                <h2 className="ml-h2 mt-1 text-muted">{t("level3Title")}</h2>
+                <p className="ml-body mt-1">{t("level3Text")}</p>
+              </div>
+              <span className="ml-round" aria-label={t("locked")}>
+                <Icon
+                  name="lock"
+                  className="size-5 text-muted"
+                  strokeWidth={1.5}
+                />
+              </span>
+            </Card>
+          </li>
+        </ol>
+
+        <BottomAction className="!mt-6">
+          <CtaLink href="/mission">{t("cta")}</CtaLink>
+        </BottomAction>
+      </Screen>
+      {/* Outside the animated screen: a transformed parent would break position: fixed. */}
       <BottomNav active="journey" />
-      <BottomAction className="!mt-6">
-        <CtaLink href="/mission">{t("cta")}</CtaLink>
-      </BottomAction>
-    </Screen>
+    </>
   );
 }

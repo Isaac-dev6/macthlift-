@@ -107,7 +107,10 @@
     "lockedMore": "+ {n} more mistakes found",
     "lockedBio": "Your bio, rewritten",
     "lockedOrder": "Your ideal photo order",
-    "scoreAria": "Your score: {score} out of 100"
+    "scoreAria": "Your score: {score} out of 100",
+    "verdictCta": "See my 2 mistakes",
+    "statPhotos": "Photo quality",
+    "statBio": "Bio"
   },
   "unlock": {
     "title": "Unlock your diagnosis.",
@@ -156,7 +159,11 @@
     "openersTitle": "3 opening lines",
     "planTitle": "Your 7-day plan",
     "dayOf": "Day {day} of 7",
-    "cta": "Start my journey"
+    "cta": "Start my journey",
+    "categoriesLabel": "By category",
+    "photoScore": "Score",
+    "toTake": "To take",
+    "orderLink": "See my ideal order up close"
   },
   "deleteData": {
     "photos": "Delete my photos now",
@@ -225,7 +232,7 @@
   },
   "mission": {
     "label": "Today",
-    "title": "One action. Today.",
+    "title": "What are we doing, {name}?",
     "coach": "Your coach",
     "missionLabel": "Today's mission",
     "minutes": "{n} min",
@@ -236,7 +243,16 @@
     "streakUnit": "days",
     "tomorrowLabel": "Tomorrow",
     "weekLabel": "This week",
-    "weekValue": "{done}/{total} missions this week"
+    "weekValue": "{done}/{total} missions this week",
+    "question": "Your question",
+    "letsGo": "Let's go",
+    "short": "Short version",
+    "long": "Long version",
+    "quickTitle": "Quick actions",
+    "streakAria": "{n}-day streak",
+    "stateDone": "Done",
+    "stateToday": "Today",
+    "stateLocked": "Soon"
   },
   "progress": {
     "label": "Progress",
@@ -254,6 +270,21 @@
     "journey": "Journey",
     "mission": "Mission",
     "progress": "Progress",
-    "profile": "Profile"
+    "profile": "Profile",
+    "profileAria": "Your profile"
+  },
+  "photos": {
+    "label": "Your ideal order",
+    "title": "Your photos, in order.",
+    "pick": "Pick a photo",
+    "first": "Put it first",
+    "position": "In position {n}",
+    "add": "Take it, then add it",
+    "remove": "Remove",
+    "photoN": "Photo {n}",
+    "example": "Example",
+    "prev": "Previous",
+    "next": "Next",
+    "factsAria": "What the analysis sees on this photo"
   }
 }

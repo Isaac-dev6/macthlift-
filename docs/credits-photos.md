@@ -16,4 +16,4 @@ Limite : « Alex » est une personne fictive. Les photos « à garder » montren
 | `bar.webp` | bar, floutée (à supprimer) | photo-1514933651103-005eec06c04b |
 | `drink.webp` | gros plan sur un verre (à supprimer) | photo-1470337458703-46ad1756a187 |
 
-Chaque image est servie depuis `https://images.unsplash.com/<id>`. Elles ont été recadrées et compressées en WebP, et le bar a été flouté.
+Chaque photo existe en trois recadrages : vignette, `-lg` (4:5, écran « ordre idéal ») et `-hero` pour l'accueil. Chaque image est servie depuis `https://images.unsplash.com/<id>`. Elles ont été recadrées et compressées en WebP, et le bar a été flouté.

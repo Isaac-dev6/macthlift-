@@ -69,6 +69,12 @@ body {
   inherits: false;
   initial-value: 0;
 }
+@keyframes ml-seg-in {
+  from {
+    opacity: 0;
+  }
+}
+
 @keyframes ml-count {
   from {
     --ml-n: 0;
@@ -344,12 +350,64 @@ body {
   /* ---------- "Parcours" zone: bottom navigation ---------- */
 
   /* The fixed nav covers the page end: make room for it, and lift the button bar above it. */
+  /* The floating nav pill is 3.75rem tall, 0.75rem off the bottom edge. */
   body:has(.ml-nav) {
-    padding-bottom: calc(4.1rem + env(safe-area-inset-bottom));
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
   }
-  .ml-nav ~ .ml-bottom-bar,
-  .ml-bottom-bar--nav {
-    bottom: calc(4.1rem + env(safe-area-inset-bottom));
+  /* With the nav, the button bar reaches down behind it, so nothing shows between the two. */
+  body:has(.ml-nav) .ml-bottom-bar {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+
+  /* Thick, glowing progress bar (week of missions). */
+  .ml-bar--thick {
+    height: 10px;
+  }
+  .ml-bar--thick > span {
+    box-shadow: 0 0 14px rgb(198 255 62 / 0.55);
+  }
+
+  /* Segmented score bar: small vertical segments that light up one after the other. */
+  .ml-seg {
+    display: flex;
+    gap: 3px;
+    height: 1.25rem;
+  }
+  .ml-seg > span {
+    flex: 1;
+    border-radius: 2px;
+    background: var(--color-surface-2);
+  }
+  .ml-seg > span[data-on] {
+    background: currentColor;
+    animation: ml-seg-in 0.25s both;
+  }
+
+  /* Finding pinned on a photo: solid dark pill (no blur: blur stays on the bottom bar). */
+  .ml-fact {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    max-width: 46%;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 999px;
+    background: rgb(10 10 11 / 0.82);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .ml-pin {
+    position: absolute;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin: -0.375rem 0 0 -0.375rem;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: rgb(10 10 11 / 0.5);
+    box-shadow: 0 0 0 4px rgb(255 255 255 / 0.18);
   }
 }
 

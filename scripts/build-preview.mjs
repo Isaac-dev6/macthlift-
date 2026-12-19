@@ -70,10 +70,18 @@ async function capture(page, id, kind, extra = {}) {
           if (extra.deleteLabels.includes(b.textContent)) b.setAttribute("data-act", "delete");
         });
       }
-      // Stable ids for form fields (lets the viewer restore typed values).
-      body.querySelectorAll("input:not([type=hidden]):not([type=file])").forEach((input, i) => {
+      // The photo gallery's radios (ph-*) are wired to labels and a <style> by id: give them a
+      // per-screen prefix, since the FR and EN screens share one document.
+      body.querySelectorAll('[id^="ph-"]').forEach((el) => (el.id = `${id}-${el.id}`));
+      body.querySelectorAll('label[for^="ph-"]').forEach((el) => el.setAttribute("for", `${id}-${el.getAttribute("for")}`));
+      body.querySelectorAll("style").forEach((el) => {
+        el.textContent = el.textContent.replace(/(#|for=")ph-/g, `$1${id}-ph-`);
+      });
+      // Stable ids for the other form fields (lets the viewer restore typed values).
+      body.querySelectorAll('input:not([type=hidden]):not([type=file]):not([id*="-ph-"])').forEach((input, i) => {
         input.id = `${id}-f${i}`;
       });
+      body.querySelectorAll('input[name="ml-photo"]').forEach((el) => el.setAttribute("name", `${id}-ml-photo`));
       return body.innerHTML;
     },
     { id, kind, extra },
@@ -132,6 +140,7 @@ for (const locale of LOCALES) {
     ["result", "result"],
     ["unlock", "unlock"],
     ["report", "report"],
+    ["photos", "page"],
     ["parcours", "page"],
     ["mission", "page"],
     ["progres", "page"],
@@ -173,6 +182,9 @@ const strings = Object.fromEntries(
 // runtime sets the src of every <img data-photo>.
 const photos = {};
 const sections = states
+  // SVG ids (the wave's mask) repeat across screens; a hidden screen's defs don't paint,
+  // so each screen gets its own id suffix.
+  .map((s, n) => ({ ...s, html: s.html.replace(/(id="|url\(#|href="#)(ml-wave-[\w-]+)/g, `$1$2-s${n}`) }))
   .map((s) => ({
     ...s,
     html: s.html.replace(/src="\/photos\/([\w-]+)\.webp"/g, (_, name) => {
@@ -222,6 +234,8 @@ const runtime = `
       sec.querySelector('[data-next]').disabled = false;
       return;
     }
+    const scroll = e.target.closest('[data-scroll]');
+    if (scroll) { sectionOf(scroll).querySelector(scroll.dataset.scroll)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     const go = e.target.closest('[data-go]');
     if (go) { if (!go.disabled) location.hash = go.dataset.go; return; }
     const copy = e.target.closest('[data-act=copy]');

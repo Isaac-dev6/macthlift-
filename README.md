@@ -54,6 +54,7 @@ npm run build   # build de production (vérifie aussi les types)
 | Résultat gratuit | `/fr/result` |
 | Avant paiement | `/fr/unlock` |
 | Résultat complet | `/fr/report` |
+| Ordre idéal et détail d'une photo | `/fr/photos` |
 | Parcours (concept niveau 2, données fictives) | `/fr/parcours` |
 | Mission du jour (concept, swipe pour valider) | `/fr/mission` |
 | Progrès (concept, avant/après et historique) | `/fr/progres` |
@@ -73,7 +74,9 @@ Remplace `/fr` par `/en` pour l'anglais, ou utilise le bouton de langue en haut 
 | Le mode démo, les durées de conservation | `src/config/product.ts` |
 | Le système de design : couleurs, typo, rayons, bouton pilule lime, barre fixe en bas, pastilles, barre de progression, swipe | `src/app/globals.css` (bloc `@theme` et classes `.ml-*`) |
 | Les briques réutilisables (écran, titres, carte, bouton, pastille, ligne de liste, carte stat) | `src/components/ui.tsx` |
-| L'anneau de score, les graphiques, l'avant/après, la barre de navigation, le swipe | `ScoreRing.tsx`, `Charts.tsx`, `BeforeAfter.tsx`, `BottomNav.tsx`, `SwipeConfirm.tsx` dans `src/components/` |
+| L'anneau de score, les graphiques et la vague, l'avant/après, la navigation flottante, le swipe | `ScoreRing.tsx`, `Charts.tsx`, `BeforeAfter.tsx`, `BottomNav.tsx`, `SwipeConfirm.tsx` dans `src/components/` |
+| Barre de score segmentée, pastille de statut ronde, phrase à mot-clé, texte du coach en gras | `SegmentedBar`, `StatusDot`, `KeywordPhrase`, `RichText` dans `src/components/ui.tsx` |
+| Les constats posés sur chaque photo (texte et position) | `facts` et `PIN` dans `src/mock/analysis.ts` |
 | La police (Inter 400/600/800, hébergée dans le projet) | `src/app/fonts.ts` |
 | Les icônes | `src/components/Icon.tsx` (SVG, pas d'emoji) |
 | Les photos d'exemple (Unsplash, libres de droits) | `public/photos/` et `src/components/Photo.tsx`, sources dans `docs/credits-photos.md` |
@@ -96,7 +99,7 @@ scripts/               génération de l'aperçu cliquable
 preview/               aperçu cliquable généré (ne pas modifier à la main)
 docs/briefs/           un brief par étape, à transmettre à un autre agent
 docs/vision.md         vision produit en 3 niveaux et ordre de construction
-docs/captures/         captures iPhone de chaque écran (dernière version : etape-1.9)
+docs/captures/         captures iPhone de chaque écran (dernière version : etape-1.10)
 ```
 
 Stack : Next.js 16, TypeScript, Tailwind CSS 4, next-intl.

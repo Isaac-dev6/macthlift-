@@ -1,7 +1,9 @@
 import { getTranslations } from "next-intl/server";
 import { DeleteDataButtons } from "@/components/DeleteDataButtons";
 import { Icon } from "@/components/Icon";
+import { Wave } from "@/components/Charts";
 import { ScoreRing } from "@/components/ScoreRing";
+import { ScrollButton } from "@/components/ScrollButton";
 import { BottomAction, CtaLink, IconTile, Label, ListRow, Screen, StatusPill, Thumb } from "@/components/ui";
 import { resolveLocale } from "@/i18n/locale-param";
 import { getMockAnalysis } from "@/mock/analysis";
@@ -14,15 +16,42 @@ export default async function ResultPage({ params }: PageProps<"/[locale]/result
 
   return (
     <Screen className="pt-2">
+      {/* One giant element: the score. Label under it, a thin wave, then the verdict card. */}
       <section className="flex flex-col items-center text-center">
-        <Label>{t("title")}</Label>
-        <ScoreRing score={a.score} size="xl" label={t("scoreAria", { score: a.score })} className="mt-4" />
-        <h1 className="ml-h1 mt-6">{a.verdict}</h1>
-        <p className="ml-body mt-2">{t("scoreHint")}</p>
+        <ScoreRing score={a.score} size="xl" label={t("scoreAria", { score: a.score })} className="mt-2" />
+        <Label className="mt-4">{t("title")}</Label>
+        <Wave className="mt-3 h-10 w-[85%]" />
       </section>
 
+      <div className="ml-card mt-4 p-5">
+        <h1 className="ml-h1 !text-[1.75rem]">{a.verdict}</h1>
+        <p className="ml-body mt-2">{t("scoreHint")}</p>
+        <ScrollButton target="[data-errors]" className="ml-btn-2 mt-5 w-full justify-between !pr-2 !pl-5">
+          {t("verdictCta")}
+          <span className="flex size-9 items-center justify-center rounded-full bg-ink text-fg">
+            <Icon name="arrowRight" className="size-4 rotate-90" strokeWidth={2.25} />
+          </span>
+        </ScrollButton>
+      </div>
+
+      {/* Two mini cards, one big number each. */}
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        {[
+          { label: t("statPhotos"), value: a.subscores[0].value },
+          { label: t("statBio"), value: a.subscores[2].value },
+        ].map((stat) => (
+          <div key={stat.label} className="ml-card p-4">
+            <Label>{stat.label}</Label>
+            <p className="ml-num mt-2 text-[2.5rem] leading-none">
+              {stat.value}
+              <span className="ml-1 text-base font-semibold text-label">/100</span>
+            </p>
+          </div>
+        ))}
+      </div>
+
       {/* Exactly two errors, as list rows. */}
-      <section className="mt-8">
+      <section className="mt-8 scroll-mt-6" data-errors>
         <Label className="mb-3">{t("errorsLabel")}</Label>
         <ul className="space-y-3">
           {a.freeErrors.map((error) => (

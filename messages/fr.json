@@ -107,7 +107,10 @@
     "lockedMore": "+ {n} erreurs détectées",
     "lockedBio": "Ta bio réécrite",
     "lockedOrder": "Ton ordre de photos idéal",
-    "scoreAria": "Ton score : {score} sur 100"
+    "scoreAria": "Ton score : {score} sur 100",
+    "verdictCta": "Voir mes 2 erreurs",
+    "statPhotos": "Qualité photos",
+    "statBio": "Bio"
   },
   "unlock": {
     "title": "Débloque ton diagnostic.",
@@ -156,7 +159,11 @@
     "openersTitle": "3 premières phrases",
     "planTitle": "Ton plan sur 7 jours",
     "dayOf": "Jour {day} sur 7",
-    "cta": "Commencer mon parcours"
+    "cta": "Commencer mon parcours",
+    "categoriesLabel": "Par catégorie",
+    "photoScore": "Score",
+    "toTake": "À prendre",
+    "orderLink": "Voir mon ordre idéal en grand"
   },
   "deleteData": {
     "photos": "Supprimer mes photos maintenant",
@@ -225,7 +232,7 @@
   },
   "mission": {
     "label": "Aujourd'hui",
-    "title": "Une action. Aujourd'hui.",
+    "title": "On fait quoi, {name} ?",
     "coach": "Ton coach",
     "missionLabel": "Mission du jour",
     "minutes": "{n} min",
@@ -236,7 +243,16 @@
     "streakUnit": "jours",
     "tomorrowLabel": "Demain",
     "weekLabel": "Cette semaine",
-    "weekValue": "{done}/{total} missions cette semaine"
+    "weekValue": "{done}/{total} missions cette semaine",
+    "question": "Ta question",
+    "letsGo": "C'est parti",
+    "short": "Version courte",
+    "long": "Version longue",
+    "quickTitle": "Actions rapides",
+    "streakAria": "Série de {n} jours",
+    "stateDone": "Faite",
+    "stateToday": "Aujourd'hui",
+    "stateLocked": "Bientôt"
   },
   "progress": {
     "label": "Progrès",
@@ -254,6 +270,21 @@
     "journey": "Parcours",
     "mission": "Mission",
     "progress": "Progrès",
-    "profile": "Profil"
+    "profile": "Profil",
+    "profileAria": "Ton profil"
+  },
+  "photos": {
+    "label": "Ton ordre idéal",
+    "title": "Tes photos, dans l'ordre.",
+    "pick": "Choisis une photo",
+    "first": "À mettre en premier",
+    "position": "En position {n}",
+    "add": "À prendre, puis à ajouter",
+    "remove": "À supprimer",
+    "photoN": "Photo {n}",
+    "example": "Exemple",
+    "prev": "Précédente",
+    "next": "Suivante",
+    "factsAria": "Ce que l'analyse voit sur cette photo"
   }
 }

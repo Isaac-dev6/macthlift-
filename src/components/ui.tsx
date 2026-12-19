@@ -131,12 +131,24 @@ export function StatusPill({ tone = "neutral", children, className = "" }: { ton
   return <span className={`ml-pill ${styles[tone]} ${className}`}>{children}</span>;
 }
 
-/** Thin progress bar: 6px, lime fill, animated. */
-export function ProgressBar({ value, max = 100, label, className = "" }: { value: number; max?: number; label?: string; className?: string }) {
+/** Progress bar: 6px, lime fill, animated. thick: 10px with a lime glow (the week of missions). */
+export function ProgressBar({
+  value,
+  max = 100,
+  label,
+  thick = false,
+  className = "",
+}: {
+  value: number;
+  max?: number;
+  label?: string;
+  thick?: boolean;
+  className?: string;
+}) {
   const pct = Math.max(0, Math.min(1, value / max));
   return (
     <div
-      className={`ml-bar ${className}`}
+      className={`ml-bar ${thick ? "ml-bar--thick" : ""} ${className}`}
       role="progressbar"
       aria-valuemin={0}
       aria-valuemax={max}
@@ -245,5 +257,95 @@ export function CheckDot({ tone = "accent" }: { tone?: "accent" | "good" }) {
     >
       <Icon name="check" className="size-3.5" strokeWidth={3} />
     </span>
+  );
+}
+
+/** Segmented score bar: 24 small vertical segments, lime (or red) up to the score. */
+export function SegmentedBar({
+  value,
+  tone = "accent",
+  label,
+  segments = 24,
+  className = "",
+}: {
+  value: number;
+  tone?: "accent" | "bad";
+  label?: string;
+  segments?: number;
+  className?: string;
+}) {
+  const on = Math.round((Math.max(0, Math.min(100, value)) / 100) * segments);
+  return (
+    <div
+      className={`ml-seg ${tone === "bad" ? "text-bad" : "text-accent"} ${className}`}
+      role="meter"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={value}
+      aria-label={label}
+    >
+      {Array.from({ length: segments }, (_, i) => (
+        <span key={i} data-on={i < on ? "" : undefined} style={i < on ? { animationDelay: `${i * 25}ms` } : undefined} />
+      ))}
+    </div>
+  );
+}
+
+type DotTone = "keep" | "first" | "remove" | "add" | "done" | "today" | "locked";
+
+/** Round status mark on the right of a row: lime check, lime « 1 », red cross, dashed plus, lock. */
+export function StatusDot({ tone, label }: { tone: DotTone; label: string }) {
+  const base = "flex size-8 shrink-0 items-center justify-center rounded-full";
+  const body: Record<DotTone, ReactNode> = {
+    keep: <Icon name="check" className="size-4" strokeWidth={3} />,
+    done: <Icon name="check" className="size-4" strokeWidth={3} />,
+    first: <span className="text-[0.875rem] font-extrabold">1</span>,
+    remove: <Icon name="x" className="size-4" strokeWidth={3} />,
+    add: <Icon name="plus" className="size-4" strokeWidth={2.5} />,
+    today: null,
+    locked: <Icon name="lock" className="size-3.5" strokeWidth={2} />,
+  };
+  const look: Record<DotTone, string> = {
+    keep: "bg-accent text-ink",
+    done: "bg-accent text-ink",
+    first: "bg-accent text-ink",
+    remove: "bg-bad text-ink",
+    add: "border-2 border-dashed border-accent text-accent",
+    today: "border-2 border-accent",
+    locked: "bg-surface-2 text-label",
+  };
+  return (
+    <span className={`${base} ${look[tone]}`} role="img" aria-label={label}>
+      {body[tone]}
+    </span>
+  );
+}
+
+/** A sentence whose keyword sits in a pill: « Tes [photos] sont à revoir ». {k} marks the keyword. */
+export function KeywordPhrase({ phrase, keyword, className = "" }: { phrase: string; keyword: string; className?: string }) {
+  const [before, after = ""] = phrase.split("{k}");
+  return (
+    <p className={`text-[1.0625rem] leading-relaxed ${className}`}>
+      {before}
+      <span className="mx-0.5 rounded-full bg-surface-2 px-3 py-1 font-semibold whitespace-nowrap text-fg">{keyword}</span>
+      {after}
+    </p>
+  );
+}
+
+/** Text where **words** are bold (coach messages). */
+export function RichText({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\*\*[^*]+\*\*)/).map((part, i) =>
+        part.startsWith("**") ? (
+          <strong key={i} className="font-bold text-fg">
+            {part.slice(2, -2)}
+          </strong>
+        ) : (
+          part
+        ),
+      )}
+    </>
   );
 }

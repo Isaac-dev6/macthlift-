@@ -19,7 +19,52 @@ export type MockPhoto = {
   /** Position in the recommended order (kept and added photos); removed photos have none. */
   position?: number;
   reason: string;
+  /** Photo score out of 100 (none for a photo still to take). */
+  score?: number;
+  /** What the analysis sees on the photo, pinned on it in the detail view. */
+  facts: PhotoFact[];
 };
+
+/** A finding pinned on a photo: dot at (x, y), pill centred on (px, py), in % of the photo. */
+export type PhotoFact = { text: string; tone: "good" | "bad"; x: number; y: number; px: number; py: number };
+
+/** Where each finding sits on the example photos (same in every language). */
+const PIN: Record<PhotoScene, Omit<PhotoFact, "text" | "tone">[]> = {
+  portrait: [
+    { x: 49, y: 34, px: 74, py: 22 },
+    { x: 50, y: 45, px: 26, py: 56 },
+    { x: 18, y: 12, px: 28, py: 7 },
+  ],
+  cooking: [
+    { x: 32, y: 22, px: 30, py: 7 },
+    { x: 42, y: 80, px: 66, py: 91 },
+    { x: 76, y: 38, px: 72, py: 56 },
+  ],
+  sport: [
+    { x: 76, y: 16, px: 46, py: 7 },
+    { x: 34, y: 60, px: 28, py: 80 },
+    { x: 78, y: 70, px: 70, py: 91 },
+  ],
+  full: [
+    { x: 50, y: 58, px: 74, py: 46 },
+    { x: 48, y: 25, px: 28, py: 9 },
+  ],
+  group: [
+    { x: 45, y: 58, px: 28, py: 40 },
+    { x: 64, y: 47, px: 72, py: 27 },
+  ],
+  bar: [
+    { x: 50, y: 38, px: 72, py: 22 },
+    { x: 30, y: 74, px: 30, py: 89 },
+  ],
+  drink: [
+    { x: 60, y: 66, px: 70, py: 87 },
+    { x: 40, y: 30, px: 28, py: 13 },
+  ],
+};
+
+const pin = (scene: PhotoScene, facts: [string, PhotoFact["tone"]][]): PhotoFact[] =>
+  facts.map(([text, tone], i) => ({ text, tone, ...PIN[scene][i] }));
 
 export type MockAnalysis = {
   id: string;
@@ -30,6 +75,8 @@ export type MockAnalysis = {
   /** Verdict, the H1 of the free result. */
   verdict: string;
   subscores: { label: string; value: number }[];
+  /** The three big category cards of the full diagnosis. phrase: {k} is the keyword, shown in a pill. */
+  categories: { key: string; value: number; phrase: string }[];
   /** Exactly two, shown free. pill: the red status; scene: thumbnail (no scene = text icon). */
   freeErrors: { title: string; short: string; pill: string; scene?: PhotoScene }[];
   /** How many more errors the full diagnosis lists (teaser on the free result). */
@@ -56,6 +103,11 @@ const fr: MockAnalysis = {
     { label: "Ordre des photos", value: 35 },
     { label: "Facilité d'engager", value: 61 },
   ],
+  categories: [
+    { key: "photos", value: 38, phrase: "Tes {k} sont à revoir" },
+    { key: "bio", value: 30, phrase: "Ta {k} est à réécrire" },
+    { key: "prompts", value: 61, phrase: "Tes {k} tiennent la route" },
+  ],
   freeErrors: [
     {
       title: "Ta première photo est une photo de groupe",
@@ -71,13 +123,13 @@ const fr: MockAnalysis = {
   ],
   moreErrors: 5,
   photos: [
-    { id: "p3", scene: "portrait", label: "Portrait en extérieur", verdict: "keep", position: 1, reason: "Visage net, lumière douce, sourire. Ta meilleure photo : en premier." },
-    { id: "p6", scene: "cooking", label: "En cuisine chez toi", verdict: "keep", position: 2, reason: "Montre une activité et donne un sujet de conversation." },
-    { id: "p4", scene: "sport", label: "À la salle de sport", verdict: "keep", position: 3, reason: "Preuve de mode de vie. Garde-la en 3e, pas avant." },
-    { id: "new1", scene: "full", label: "Photo en pied, de jour", verdict: "add", position: 4, reason: "Il manque une photo en entier, prise par quelqu'un d'autre." },
-    { id: "p2", scene: "group", label: "Photo de groupe, de dos", verdict: "remove", reason: "On ne sait pas lequel tu es. En première photo, c'est le pire choix." },
-    { id: "p1", scene: "drink", label: "Gros plan sur ton verre", verdict: "remove", reason: "Aucun visage : elle ne dit rien de toi et prend la place d'une vraie photo." },
-    { id: "p5", scene: "bar", label: "Au bar, photo floue", verdict: "remove", reason: "Floue et sombre : elle tire tout le profil vers le bas." },
+    { id: "p3", scene: "portrait", label: "Portrait en extérieur", verdict: "keep", position: 1, reason: "Visage net, lumière douce, sourire. Ta meilleure photo : en premier.", score: 88, facts: pin("portrait", [["Visage net", "good"], ["Sourire", "good"], ["Lumière douce", "good"]]) },
+    { id: "p6", scene: "cooking", label: "En cuisine chez toi", verdict: "keep", position: 2, reason: "Montre une activité et donne un sujet de conversation.", score: 74, facts: pin("cooking", [["Une activité", "good"], ["Sujet de conversation", "good"], ["Qui est-ce ?", "bad"]]) },
+    { id: "p4", scene: "sport", label: "À la salle de sport", verdict: "keep", position: 3, reason: "Preuve de mode de vie. Garde-la en 3e, pas avant.", score: 61, facts: pin("sport", [["De l'énergie", "good"], ["Mode de vie", "good"], ["Pas en premier", "bad"]]) },
+    { id: "new1", scene: "full", label: "Photo en pied, de jour", verdict: "add", position: 4, reason: "Il manque une photo en entier, prise par quelqu'un d'autre.", facts: pin("full", [["En pied", "good"], ["De jour", "good"]]) },
+    { id: "p2", scene: "group", label: "Photo de groupe, de dos", verdict: "remove", reason: "On ne sait pas lequel tu es. En première photo, c'est le pire choix.", score: 22, facts: pin("group", [["4 personnes", "bad"], ["De dos", "bad"]]) },
+    { id: "p1", scene: "drink", label: "Gros plan sur ton verre", verdict: "remove", reason: "Aucun visage : elle ne dit rien de toi et prend la place d'une vraie photo.", score: 15, facts: pin("drink", [["Aucun visage", "bad"], ["Hors sujet", "bad"]]) },
+    { id: "p5", scene: "bar", label: "Au bar, photo floue", verdict: "remove", reason: "Floue et sombre : elle tire tout le profil vers le bas.", score: 18, facts: pin("bar", [["Floue", "bad"], ["Trop sombre", "bad"]]) },
   ],
   bios: [
     { style: "Direct", text: "Ingénieur le jour, cuisinier du dimanche. Je cherche quelqu'un avec qui tester les adresses que je note depuis deux ans. Tu choisis le quartier, je choisis le dessert." },
@@ -109,6 +161,11 @@ const en: MockAnalysis = {
     { label: "Photo order", value: 35 },
     { label: "Easy to reply to", value: 61 },
   ],
+  categories: [
+    { key: "photos", value: 38, phrase: "Your {k} need work" },
+    { key: "bio", value: 30, phrase: "Your {k} needs a rewrite" },
+    { key: "prompts", value: 61, phrase: "Your {k} hold up" },
+  ],
   freeErrors: [
     {
       title: "Your first photo is a group shot",
@@ -124,13 +181,13 @@ const en: MockAnalysis = {
   ],
   moreErrors: 5,
   photos: [
-    { id: "p3", scene: "portrait", label: "Outdoor portrait", verdict: "keep", position: 1, reason: "Sharp face, soft light, smiling. Your best photo: it goes first." },
-    { id: "p6", scene: "cooking", label: "Cooking at home", verdict: "keep", position: 2, reason: "Shows an activity and hands people a conversation starter." },
-    { id: "p4", scene: "sport", label: "At the gym", verdict: "keep", position: 3, reason: "Lifestyle proof. Keep it third, not earlier." },
-    { id: "new1", scene: "full", label: "Full-length photo, daylight", verdict: "add", position: 4, reason: "You're missing a full-length photo taken by someone else." },
-    { id: "p2", scene: "group", label: "Group shot, from behind", verdict: "remove", reason: "Nobody can tell which one is you. As a first photo, it's the worst pick." },
-    { id: "p1", scene: "drink", label: "Close-up of your drink", verdict: "remove", reason: "No face: it says nothing about you and takes the place of a real photo." },
-    { id: "p5", scene: "bar", label: "At a bar, blurry", verdict: "remove", reason: "Blurry and dark: it drags the whole profile down." },
+    { id: "p3", scene: "portrait", label: "Outdoor portrait", verdict: "keep", position: 1, reason: "Sharp face, soft light, smiling. Your best photo: it goes first.", score: 88, facts: pin("portrait", [["Sharp face", "good"], ["Smiling", "good"], ["Soft light", "good"]]) },
+    { id: "p6", scene: "cooking", label: "Cooking at home", verdict: "keep", position: 2, reason: "Shows an activity and hands people a conversation starter.", score: 74, facts: pin("cooking", [["An activity", "good"], ["Conversation starter", "good"], ["Who is she?", "bad"]]) },
+    { id: "p4", scene: "sport", label: "At the gym", verdict: "keep", position: 3, reason: "Lifestyle proof. Keep it third, not earlier.", score: 61, facts: pin("sport", [["Energy", "good"], ["Lifestyle", "good"], ["Not first", "bad"]]) },
+    { id: "new1", scene: "full", label: "Full-length photo, daylight", verdict: "add", position: 4, reason: "You're missing a full-length photo taken by someone else.", facts: pin("full", [["Full length", "good"], ["Daylight", "good"]]) },
+    { id: "p2", scene: "group", label: "Group shot, from behind", verdict: "remove", reason: "Nobody can tell which one is you. As a first photo, it's the worst pick.", score: 22, facts: pin("group", [["4 people", "bad"], ["From behind", "bad"]]) },
+    { id: "p1", scene: "drink", label: "Close-up of your drink", verdict: "remove", reason: "No face: it says nothing about you and takes the place of a real photo.", score: 15, facts: pin("drink", [["No face", "bad"], ["Off topic", "bad"]]) },
+    { id: "p5", scene: "bar", label: "At a bar, blurry", verdict: "remove", reason: "Blurry and dark: it drags the whole profile down.", score: 18, facts: pin("bar", [["Blurry", "bad"], ["Too dark", "bad"]]) },
   ],
   bios: [
     { style: "Direct", text: "Engineer by day, Sunday cook. Looking for someone to try the places I've been saving for two years. You pick the neighborhood, I pick dessert." },

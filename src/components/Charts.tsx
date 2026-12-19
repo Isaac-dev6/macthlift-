@@ -47,3 +47,33 @@ export function AreaChart({ values, labels }: { values: number[]; labels: string
     </div>
   );
 }
+
+/** Decorative thin wave under a big score: two lime lines that fade at both ends, one dot. */
+export function Wave({ tone = "accent", className = "h-10 w-full" }: { tone?: "accent" | "bad"; className?: string }) {
+  const color = tone === "bad" ? "var(--color-bad)" : "var(--color-accent)";
+  const wave = (amp: number, phase: number) =>
+    Array.from({ length: 81 }, (_, i) => {
+      const x = (i / 80) * 320;
+      const y = 20 + Math.sin((i / 80) * Math.PI * 4 + phase) * amp * Math.sin((i / 80) * Math.PI);
+      return `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`;
+    }).join(" ");
+  return (
+    <svg viewBox="0 0 320 40" preserveAspectRatio="none" className={className} aria-hidden>
+      <defs>
+        <linearGradient id="ml-wave-fade" x1="0" x2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity="0" />
+          <stop offset="0.5" stopColor="#fff" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+        <mask id="ml-wave-mask">
+          <rect width="320" height="40" fill="url(#ml-wave-fade)" />
+        </mask>
+      </defs>
+      <g mask="url(#ml-wave-mask)" fill="none" stroke={color} strokeLinecap="round">
+        <path d={wave(14, 0)} strokeWidth="2" />
+        <path d={wave(9, 1.4)} strokeWidth="1.25" opacity="0.45" />
+      </g>
+      <circle cx="198" cy={20 + Math.sin((198 / 320) * Math.PI * 4) * 14 * Math.sin((198 / 320) * Math.PI)} r="3.5" fill={color} />
+    </svg>
+  );
+}

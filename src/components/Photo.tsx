@@ -10,12 +10,15 @@ export type PhotoScene = "portrait" | "cooking" | "sport" | "full" | "group" | "
 export function Photo({
   scene,
   hero = false,
+  large = false,
   className = "",
   priority = false,
 }: {
   scene: PhotoScene;
   /** The large home visual (wider crop). */
   hero?: boolean;
+  /** Portrait 4:5 crop for the photo detail view. */
+  large?: boolean;
   className?: string;
   priority?: boolean;
 }) {
@@ -23,12 +26,12 @@ export function Photo({
   return (
     <span className={`relative block overflow-hidden bg-surface-2 ${className}`}>
       <Image
-        src={`/photos/${hero ? `${scene}-hero` : scene}.webp`}
+        src={`/photos/${scene}${hero ? "-hero" : large ? "-lg" : ""}.webp`}
         alt=""
         fill
         unoptimized
         priority={priority}
-        sizes={hero ? "448px" : "56px"}
+        sizes={hero || large ? "448px" : "56px"}
         className="object-cover"
       />
     </span>
