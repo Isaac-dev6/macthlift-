@@ -90,6 +90,7 @@ src/proxy.ts           redirection vers /fr ou /en
 scripts/               génération de l'aperçu cliquable
 preview/               aperçu cliquable généré (ne pas modifier à la main)
 docs/briefs/           un brief par étape, à transmettre à un autre agent
+docs/vision.md         vision produit en 3 niveaux et ordre de construction
 docs/captures/         captures iPhone de chaque écran (dernière version : etape-1.7)
 ```
 
