@@ -109,7 +109,10 @@
     "lockedOrder": "Ton ordre de photos idéal",
     "scoreAria": "Ton score : {score} sur 100",
     "verdictCta": "Voir mes 2 erreurs",
-    "pillarsLabel": "Tes 3 piliers"
+    "pillarsLabel": "Tes 3 piliers",
+    "pillarsHint": "Ton point le plus faible : {k}",
+    "statShots": "Photos",
+    "statErrors": "Erreurs"
   },
   "unlock": {
     "title": "Débloque ton diagnostic.",
@@ -166,7 +169,8 @@
     "beforeAfterAria": "Score affiché",
     "now": "Aujourd'hui",
     "after": "Après corrections",
-    "todayShort": "ton score actuel"
+    "todayShort": "ton score actuel",
+    "detailTitle": "Détail du score"
   },
   "deleteData": {
     "photos": "Supprimer mes photos maintenant",
@@ -270,7 +274,9 @@
     "after": "Après",
     "chartLabel": "Lift Score, 7 derniers jours",
     "historyTitle": "Tes scans",
-    "cta": "Nouveau re-scan"
+    "cta": "Nouveau re-scan",
+    "heroText": "{name}, ton profil est passé de {before} à {after}. Ce sont surtout tes photos qui ont fait la différence.",
+    "coachCta": "Parler à ton coach"
   },
   "nav": {
     "label": "Navigation du parcours",

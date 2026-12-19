@@ -7,20 +7,19 @@ import {
   BottomAction,
   Card,
   CtaLink,
-  DeltaPill,
   KeywordPhrase,
   Label,
-  ListRow,
-  Meter,
   Note,
   ProgressBar,
   Screen,
   SecondaryLink,
   SectionTitle,
-  SegmentedControl,
+  SegmentedBar,
   StatusDot,
-  Thumb,
 } from "@/components/ui";
+import { DotNumber } from "@/components/DotNumber";
+import { Icon } from "@/components/Icon";
+import { Photo } from "@/components/Photo";
 import { resolveLocale } from "@/i18n/locale-param";
 import { getMockAnalysis, type MockPhoto } from "@/mock/analysis";
 
@@ -49,148 +48,152 @@ export default async function ReportPage({
           ? "first"
           : "keep";
 
+  const subs = a.subscores;
+  const glow = [
+    "bg-[radial-gradient(90%_100%_at_50%_100%,rgb(105_71_206/0.55),transparent_70%)]",
+    "bg-[radial-gradient(90%_100%_at_50%_100%,rgb(61_227_166/0.38),transparent_70%)]",
+    "bg-[radial-gradient(90%_100%_at_50%_100%,rgb(61_99_240/0.5),transparent_70%)]",
+  ];
+  const ringTone = ["violet", "accent", "blue"] as const;
+
   return (
     <Screen className="pt-1">
       <AppBar title={tb("report")} icon="list" />
 
-      {/* Target score, with a segmented control to see today's score instead (no JS). */}
-      <section className="group/ba ml-tex-mosaic -mx-2 mt-3 flex flex-col items-center rounded-[28px] px-2 pt-5 text-center">
-        <Label>{t("label")}</Label>
-        <SegmentedControl
-          name="ml-ba"
-          label={t("beforeAfterAria")}
-          defaultIndex={1}
-          className="mt-3 w-full max-w-[17rem]"
-          options={[
-            { label: t("now"), inputClass: "ba-now" },
-            { label: t("after"), inputClass: "ba-after" },
-          ]}
-        />
-        <div className="mt-4 hidden flex-col items-center group-has-[.ba-after:checked]/ba:flex">
-          <ScoreRing
-            score={a.targetScore}
-            size="lg"
-            tone="accent"
-            label={t("ringAria", { score: a.targetScore })}
-          />
-          <p className="mt-3 text-[0.875rem] font-semibold text-accent">
-            {t("reachable")}
-          </p>
-          <p className="ml-body">{t("today", { score: a.score })}</p>
+      {/* Profile header: Alex's photo in a progress ring, name + score in chrome, a dashed gauge,
+          then underline tabs « Aujourd'hui / Après corrections » that switch the score (no JS). */}
+      <section className="group/ba relative -mx-5 mt-0 flex flex-col items-center overflow-hidden px-5 pt-6 text-center">
+        <span aria-hidden className="pointer-events-none absolute inset-x-0 -top-10 h-64 bg-[radial-gradient(45%_60%_at_50%_0%,rgb(255_220_150/0.16),transparent)]" />
+        <span className="relative block size-[8.5rem] rounded-full p-[4px] [background:conic-gradient(var(--color-blue)_0_78%,rgb(255_255_255/0.1)_78%_100%)] shadow-[0_0_30px_-6px_rgb(61_99_240/0.6)]">
+          <Photo scene="portrait" className="size-full rounded-full ring-4 ring-black" />
+        </span>
+        <p className="relative mt-4 flex items-baseline gap-2">
+          <span className="text-[2.25rem] font-extrabold tracking-[-0.03em]">{a.name}</span>
+          <span className="ml-chrome text-[2.25rem] group-has-[.ba-now:checked]/ba:hidden">{a.targetScore}</span>
+          <span className="ml-chrome hidden text-[2.25rem] group-has-[.ba-now:checked]/ba:inline">{a.score}</span>
+        </p>
+        <div className="relative mt-2 flex items-center gap-3 text-[0.75rem] font-semibold tracking-[0.12em] text-muted uppercase">
+          {t("label")}
+          <SegmentedBar value={a.targetScore} segments={10} className="!h-1.5 w-28 !gap-1.5 !text-blue group-has-[.ba-now:checked]/ba:hidden" label={t("ringAria", { score: a.targetScore })} />
+          <SegmentedBar value={a.score} segments={10} className="hidden !h-1.5 w-28 !gap-1.5 !text-blue group-has-[.ba-now:checked]/ba:flex" label={t("today", { score: a.score })} />
         </div>
-        <div className="mt-4 hidden flex-col items-center group-has-[.ba-now:checked]/ba:flex">
-          <ScoreRing
-            score={a.score}
-            size="lg"
-            label={t("today", { score: a.score })}
-          />
-          <p className="mt-3 text-[0.875rem] font-semibold text-bad">
-            {t("todayShort")}
-          </p>
-          <p className="ml-body">{t("ringAria", { score: a.targetScore })}</p>
+        <p className="relative mt-2 text-[0.875rem] text-fg/70">
+          <span className="group-has-[.ba-now:checked]/ba:hidden">{t("reachable")} · {t("today", { score: a.score })}</span>
+          <span className="hidden group-has-[.ba-now:checked]/ba:inline">{t("todayShort")} · {t("ringAria", { score: a.targetScore })}</span>
+        </p>
+        <div role="radiogroup" aria-label={t("beforeAfterAria")} className="relative mt-5 flex w-full gap-6 border-b border-white/[0.08]">
+          {[
+            { label: t("after"), cls: "ba-after", on: true },
+            { label: t("now"), cls: "ba-now", on: false },
+          ].map((o) => (
+            <label
+              key={o.cls}
+              className="-mb-px cursor-pointer border-b-2 border-transparent pb-2.5 text-[1.125rem] font-semibold text-fg/40 has-[:checked]:border-fg has-[:checked]:text-fg has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent"
+            >
+              <input type="radio" name="ml-ba" defaultChecked={o.on} className={`sr-only ${o.cls}`} />
+              {o.label}
+            </label>
+          ))}
         </div>
-        <h1 className="ml-h1 mt-4">{t("title")}</h1>
       </section>
+      <h1 className="sr-only">{t("title")}</h1>
 
-      {/* One card per category: ring between its faded neighbouring values, a sentence with the keyword
-          in a pill, and a glow from the bottom in the score's colour. */}
+      {/* One card per category: ring between dot-matrix neighbouring values, a sentence with the
+          keyword in a glass pill, and a coloured glow rising from the bottom. */}
       <section className="mt-6">
         <Label className="mb-2.5">{t("categoriesLabel")}</Label>
-        <ul className="space-y-2.5">
-          {a.categories.map((c) => {
-            const bad = c.value < 40;
-            return (
-              <li
-                key={c.key}
-                className="ml-card relative overflow-hidden px-4 pt-4 pb-3.5 text-center"
-              >
-                <span
-                  aria-hidden
-                  className={`pointer-events-none absolute inset-x-0 bottom-0 h-2/3 ${
-                    bad
-                      ? "bg-[radial-gradient(80%_100%_at_50%_100%,rgb(255_77_77/0.22),transparent)]"
-                      : "bg-[radial-gradient(80%_100%_at_50%_100%,rgb(198_255_62/0.2),transparent)]"
-                  }`}
-                />
-                <div className="relative flex items-center justify-center gap-4">
-                  <Neighbours values={[c.value - 2, c.value - 1]} side="left" />
-                  <ScoreRing
-                    score={c.value}
-                    size="card"
-                    label={`${c.key} : ${c.value}/100`}
-                  />
-                  <Neighbours
-                    values={[c.value + 1, c.value + 2]}
-                    side="right"
-                  />
-                </div>
-                <KeywordPhrase
-                  phrase={c.phrase}
-                  keyword={c.key}
-                  className="relative mt-3"
-                />
-                {/* Footer band: what the fixes bring, as a change pill. */}
-                <div className="relative mt-3.5 flex items-center justify-between border-t border-white/[0.07] pt-3 text-[0.75rem]">
-                  <span className="font-semibold text-muted">
-                    {t("after")} :{" "}
-                    <span className="text-fg tabular-nums">{c.target}/100</span>
-                  </span>
-                  <DeltaPill value={c.target - c.value} />
-                </div>
-              </li>
-            );
-          })}
+        <ul className="space-y-3">
+          {a.categories.map((c, i) => (
+            <li key={c.key} className="ml-card relative overflow-hidden px-4 pt-5 pb-4 text-center">
+              <span aria-hidden className={`pointer-events-none absolute inset-x-0 bottom-0 h-3/4 ${glow[i % 3]}`} />
+              <div className="relative flex items-center justify-center gap-3">
+                <span className="flex gap-2 opacity-25">
+                  <DotNumber value={Math.max(0, c.value - 2)} dot={3} glow={false} />
+                  <DotNumber value={Math.max(0, c.value - 1)} dot={3} glow={false} className="opacity-70" />
+                </span>
+                <ScoreRing score={c.value} size="card" unit="%" tone={ringTone[i % 3]} label={`${c.key} : ${c.value}/100`} />
+                <span className="flex gap-2 opacity-25">
+                  <DotNumber value={Math.min(100, c.value + 1)} dot={3} glow={false} className="opacity-70" />
+                  <DotNumber value={Math.min(100, c.value + 2)} dot={3} glow={false} />
+                </span>
+              </div>
+              <KeywordPhrase phrase={c.phrase} keyword={c.key} className="relative mt-3 [&>span]:border-white/25 [&>span]:bg-white/10" />
+            </li>
+          ))}
         </ul>
       </section>
 
-      {/* Every photo, in the recommended order: round thumbnail with its status mark,
-          title and reason, then a dashed meter with the score on the right. */}
+      {/* Score detail, like heart-rate zones: one row per criterion, a thin track, the value. */}
+      <section className="ml-card mt-3 p-4">
+        <div className="flex items-center justify-between">
+          <span className="flex items-center gap-2 text-[1rem] font-medium text-fg/85">
+            <Icon name="chart" className="size-5" strokeWidth={1.75} />
+            {t("detailTitle")}
+          </span>
+          <span className="ml-num text-[1.375rem]">{a.score}<span className="text-[0.75rem] font-semibold text-muted">/100</span></span>
+        </div>
+        <ul className="mt-3 space-y-2.5">
+          {subs.map((sc) => (
+            <li key={sc.label} className="flex items-center gap-3 text-[0.75rem]">
+              <span className="w-[6.5rem] shrink-0 truncate font-semibold text-muted">{sc.label}</span>
+              <span className="relative h-1.5 flex-1 rounded-full bg-white/[0.07]">
+                <span
+                  className={`animate-bar absolute inset-y-0 left-0 rounded-full ${sc.value < 40 ? "bg-bad shadow-[0_0_8px_rgb(255_77_77/0.6)]" : "bg-blue shadow-[0_0_8px_rgb(61_99_240/0.7)]"}`}
+                  style={{ width: `${sc.value}%`, transformOrigin: "left" }}
+                />
+              </span>
+              <span className="w-7 text-right font-bold tabular-nums">{sc.value}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Every photo, like a performance card: the picture on the left, its name and an optional tag,
+          a big score with its unit, then a glowing line. */}
       <section className="mt-6">
         <SectionTitle title={t("photosTitle")} />
-        <ul className="ml-card px-3.5">
-          {a.photos.map((p, i) => {
+        <ul className="space-y-2.5">
+          {a.photos.map((p) => {
             const bad = p.verdict === "remove";
             return (
-              <li
-                key={p.id}
-                className={`py-2.5 ${i > 0 ? "border-t border-white/[0.06]" : ""}`}
-              >
-                <ListRow
-                  lead={
-                    <span className="relative shrink-0">
-                      <Thumb
-                        scene={p.scene}
-                        className={p.verdict === "add" ? "opacity-50" : ""}
-                      />
-                      <span className="absolute -right-1 -bottom-1 rounded-full ring-[3px] ring-[#16171b]">
-                        <StatusDot tone={dot(p)} label={status(p)} />
+              <li key={p.id} className="ml-card flex items-center gap-3.5 !rounded-[22px] p-2.5 pr-4">
+                <span className="relative block size-[5.5rem] shrink-0 overflow-hidden rounded-[16px] bg-surface-2">
+                  <Photo scene={p.scene} className={`size-full ${p.verdict === "add" ? "opacity-50" : ""}`} />
+                  <span className="absolute top-1.5 left-1.5">
+                    <StatusDot tone={dot(p)} label={status(p)} />
+                  </span>
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="truncate text-[0.875rem] font-medium text-fg/85">{p.label}</span>
+                    {bad || p.verdict === "add" || p.position === 1 ? (
+                      <span className={`rounded-full px-2 py-0.5 text-[0.625rem] font-bold whitespace-nowrap ${bad ? "bg-bad/15 text-bad" : "bg-white/90 text-ink"}`}>
+                        {status(p)}
                       </span>
-                    </span>
-                  }
-                  top={
+                    ) : null}
+                  </div>
+                  <p className="mt-1 flex items-baseline gap-1">
+                    {p.score !== undefined ? (
+                      <>
+                        <span className="ml-num text-[2rem]">{p.score}</span>
+                        <span className="text-[0.875rem] font-medium text-muted">/100</span>
+                      </>
+                    ) : (
+                      <span className="text-[1.25rem] font-bold text-muted">{t("toTake")}</span>
+                    )}
+                  </p>
+                  <span className="mt-2 block h-[3px] rounded-full bg-white/[0.08]">
                     <span
-                      className={`text-[0.625rem] font-bold tracking-[0.08em] uppercase ${bad ? "text-bad" : "text-accent"}`}
-                    >
-                      {status(p)}
-                    </span>
-                  }
-                  title={p.label}
-                  sub={p.reason}
-                />
-                <Meter
-                  className="mt-2 pl-[3.75rem]"
-                  label={t("photoScore")}
-                  valueText={
-                    p.score !== undefined ? `${p.score}/100` : t("toTake")
-                  }
-                  value={p.score ?? 0}
-                  tone={bad ? "bad" : "accent"}
-                />
+                      className={`animate-bar block h-full rounded-full ${bad ? "bg-bad shadow-[0_0_8px_rgb(255_77_77/0.7)]" : "bg-fg shadow-[0_0_8px_rgb(255_255_255/0.6)]"}`}
+                      style={{ width: `${p.score ?? 0}%`, transformOrigin: "left" }}
+                    />
+                  </span>
+                </div>
               </li>
             );
           })}
         </ul>
-        <SecondaryLink href="/photos" icon="image" className="mt-2.5 w-full">
+        <SecondaryLink href="/photos" icon="image" className="mt-3 w-full">
           {t("orderLink")}
         </SecondaryLink>
       </section>
@@ -267,29 +270,5 @@ export default async function ReportPage({
         <CtaLink href="/parcours">{t("cta")}</CtaLink>
       </BottomAction>
     </Screen>
-  );
-}
-
-/** Faded neighbouring values beside a category ring, like a dial. */
-function Neighbours({
-  values,
-  side,
-}: {
-  values: number[];
-  side: "left" | "right";
-}) {
-  // The value nearest the ring is a little brighter.
-  const far = side === "left" ? 0 : 1;
-  return (
-    <span
-      aria-hidden
-      className="flex gap-2 text-[0.9375rem] font-bold tabular-nums"
-    >
-      {values.map((v, i) => (
-        <span key={i} className={i === far ? "text-white/10" : "text-white/25"}>
-          {Math.max(0, Math.min(100, v))}
-        </span>
-      ))}
-    </span>
   );
 }

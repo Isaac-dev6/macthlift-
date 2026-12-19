@@ -96,7 +96,7 @@ export default async function JourneyPage({
 
             {/* Level 2: in progress, one focus at a time. */}
             <li className="group-has-[.lv-next:checked]/lv:hidden">
-              <Card className="relative overflow-hidden !border-accent/50 shadow-[0_0_24px_-8px_rgb(198_255_62/0.35)]">
+              <Card className="relative overflow-hidden !border-accent/50 shadow-[0_0_24px_-8px_rgb(61_227_166/0.35)]">
                 <span
                   aria-hidden
                   className="ml-ghost pointer-events-none absolute -bottom-4 right-2 !text-[4.5rem]"

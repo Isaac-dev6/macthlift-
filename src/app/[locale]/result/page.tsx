@@ -2,16 +2,18 @@ import { getTranslations } from "next-intl/server";
 import { AppBar } from "@/components/AppBar";
 import { DeleteDataButtons } from "@/components/DeleteDataButtons";
 import { Icon } from "@/components/Icon";
-import { ActivityRings, RING_SHADE, Wave } from "@/components/Charts";
-import { ScoreRing } from "@/components/ScoreRing";
+import { Wave } from "@/components/Charts";
+import { DotNumber } from "@/components/DotNumber";
 import { ScrollButton } from "@/components/ScrollButton";
 import {
   BottomAction,
+  CoachMark,
   CtaLink,
   IconTile,
   Label,
   ListRow,
   Screen,
+  SegmentedBar,
   StatusPill,
   Thumb,
 } from "@/components/ui";
@@ -31,72 +33,85 @@ export default async function ResultPage({
     t("lockedOrder"),
   ];
 
+  const pillars = a.categories;
+  const weakest = pillars.reduce((m, c) => (c.value < m.value ? c : m), pillars[0]);
+
   return (
     <Screen className="pt-1">
-      <AppBar title={tb("result")} icon="target" />
+      <AppBar title={tb("result")} icon="calendar" />
 
-      {/* The score on a soft pixel mosaic: ring, label under it, a thin wave. */}
-      <section className="ml-tex-mosaic -mx-2 mt-3 flex flex-col items-center rounded-[28px] pt-5 text-center">
-        <ScoreRing
-          score={a.score}
-          size="lg"
-          label={t("scoreAria", { score: a.score })}
-        />
-        <Label className="mt-3">{t("title")}</Label>
-        <Wave className="mt-2 h-9 w-[85%]" />
+      {/* The score as a dot-matrix number, its label, then the signal line. */}
+      <section className="mt-7 flex flex-col items-center text-center">
+        <DotNumber value={a.score} dot={10} label={t("scoreAria", { score: a.score })} />
+        <Label className="mt-3 !text-[0.75rem] !tracking-[0.14em] !text-[#a1a1a8]">{t("title")}</Label>
+        <Wave className="mt-6 h-12 w-[calc(100%+2.5rem)]" />
       </section>
 
-      <div className="ml-card ml-tex-dots mt-3 p-4">
-        <h1 className="text-[1.25rem] leading-tight font-extrabold tracking-[-0.02em]">
-          {a.verdict}
-        </h1>
-        <p className="ml-body mt-1.5">{t("scoreHint")}</p>
-        <ScrollButton
-          target="[data-errors]"
-          className="ml-btn-2 mt-4 !min-h-11 w-full border border-white/[0.06]"
-        >
-          <span className="flex size-6 items-center justify-center rounded-full bg-bad text-ink">
-            <Icon name="bang" className="size-3.5" strokeWidth={2.75} />
-          </span>
+      {/* Verdict card with the wide dark pill button. */}
+      <div className="ml-card mt-6 p-5">
+        <h1 className="text-[1rem] leading-snug font-semibold">{a.verdict}</h1>
+        <p className="mt-0.5 text-[1rem] leading-snug">{t("scoreHint")}</p>
+        <ScrollButton target="[data-errors]" className="ml-pillbtn mt-5">
+          <CoachMark />
           {t("verdictCta")}
         </ScrollButton>
       </div>
 
-      {/* The score's three pillars: concentric activity rings, one small tile each. */}
-      <div className="ml-card mt-3 p-4">
-        <Label>{t("pillarsLabel")}</Label>
-        <div className="mt-3 flex items-center gap-4">
-          <ActivityRings
-            values={a.categories.map((c) => c.value)}
-            size={116}
-            className="shrink-0"
-          />
-          <ul className="min-w-0 flex-1 space-y-1.5">
-            {a.categories.map((c, i) => (
+      {/* The three pillars, like a sleep card: icon + title, a violet gauge top right,
+          a faint line with the weakest point, then one tile per pillar (the weakest in violet). */}
+      <div className="ml-card mt-3 overflow-hidden p-4">
+        <div className="flex items-start justify-between gap-3">
+          <span className="flex items-center gap-2 text-[1rem] font-medium text-fg/85">
+            <Icon name="image" className="size-5" strokeWidth={1.75} />
+            {t("pillarsLabel")}
+          </span>
+          <span className="flex flex-col items-end gap-1">
+            <SegmentedBar value={a.score} segments={18} className="!h-3.5 w-24 !text-violet" label={t("scoreAria", { score: a.score })} />
+            <span className="text-[0.8125rem] font-bold tabular-nums">
+              {a.score} <span className="font-medium text-muted">/ 100</span>
+            </span>
+          </span>
+        </div>
+        <div className="relative my-3 h-20">
+          <svg viewBox="0 0 300 80" preserveAspectRatio="none" className="absolute inset-0 size-full" aria-hidden>
+            <path d="M0 50 C 50 10, 90 10, 140 45 S 230 80, 300 30" fill="none" stroke="#fff" strokeOpacity="0.18" strokeWidth="1.5" />
+          </svg>
+          <p className="relative flex h-full items-center justify-center text-center text-[0.875rem] text-fg/80">
+            {t("pillarsHint", { k: weakest.key })}
+          </p>
+        </div>
+        <ul className="grid grid-cols-3 gap-2">
+          {pillars.map((c) => {
+            const low = c.key === weakest.key;
+            return (
               <li
                 key={c.key}
-                className="flex items-center gap-2.5 rounded-xl bg-surface-2 px-3 py-2"
+                className={`flex flex-col items-center rounded-[18px] px-2 py-2.5 text-center ${
+                  low ? "bg-violet text-fg shadow-[0_0_20px_-4px_rgb(105_71_206/0.8)]" : "bg-surface-2 text-fg/70"
+                }`}
               >
-                <span
-                  aria-hidden
-                  className="size-2.5 shrink-0 rounded-full"
-                  style={{ background: RING_SHADE[i] }}
-                />
-                <span className="min-w-0 flex-1 truncate text-[0.8125rem] font-semibold capitalize">
-                  {c.key}
-                </span>
-                <span
-                  className={`ml-num text-[0.9375rem] ${c.value < 40 ? "text-bad" : ""}`}
-                >
-                  {c.value}
-                  <span className="text-[0.625rem] font-semibold text-label">
-                    /100
-                  </span>
-                </span>
+                <span className="text-[0.8125rem] font-semibold capitalize">{c.key}</span>
+                <span className="text-[0.8125rem] tabular-nums">{c.value}/100</span>
               </li>
-            ))}
-          </ul>
-        </div>
+            );
+          })}
+        </ul>
+      </div>
+
+      {/* Two small stat cards, one number each. */}
+      <div className="mt-3 grid grid-cols-2 gap-3">
+        {[
+          { icon: "camera" as const, label: t("statShots"), value: a.photos.filter((p) => p.verdict !== "add").length },
+          { icon: "alert" as const, label: t("statErrors"), value: a.freeErrors.length + a.moreErrors },
+        ].map((stat) => (
+          <div key={stat.label} className="ml-card p-4">
+            <span className="flex items-center gap-2 text-[0.9375rem] font-medium text-fg/85">
+              <Icon name={stat.icon} className="size-[1.125rem]" strokeWidth={1.75} />
+              {stat.label}
+            </span>
+            <p className="ml-num mt-3 text-[2.5rem]">{stat.value}</p>
+          </div>
+        ))}
       </div>
 
       {/* Exactly two errors, packed in one list card. */}

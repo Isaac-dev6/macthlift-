@@ -109,7 +109,10 @@
     "lockedOrder": "Your ideal photo order",
     "scoreAria": "Your score: {score} out of 100",
     "verdictCta": "See my 2 mistakes",
-    "pillarsLabel": "Your 3 pillars"
+    "pillarsLabel": "Your 3 pillars",
+    "pillarsHint": "Your weakest point: {k}",
+    "statShots": "Photos",
+    "statErrors": "Errors"
   },
   "unlock": {
     "title": "Unlock your diagnosis.",
@@ -166,7 +169,8 @@
     "beforeAfterAria": "Score shown",
     "now": "Today",
     "after": "After fixes",
-    "todayShort": "your current score"
+    "todayShort": "your current score",
+    "detailTitle": "Score breakdown"
   },
   "deleteData": {
     "photos": "Delete my photos now",
@@ -270,7 +274,9 @@
     "after": "After",
     "chartLabel": "Lift Score, last 7 days",
     "historyTitle": "Your scans",
-    "cta": "New re-scan"
+    "cta": "New re-scan",
+    "heroText": "{name}, your profile went from {before} to {after}. Your photos made most of the difference.",
+    "coachCta": "Talk to your coach"
   },
   "nav": {
     "label": "Journey navigation",

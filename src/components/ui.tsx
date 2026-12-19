@@ -413,7 +413,7 @@ export function StatusDot({ tone, label }: { tone: DotTone; label: string }) {
     first: "bg-accent text-ink",
     remove: "bg-bad text-ink",
     add: "border-[1.5px] border-dashed border-accent text-accent",
-    today: "border-2 border-accent shadow-[0_0_8px_rgb(198_255_62/0.5)]",
+    today: "border-2 border-accent shadow-[0_0_8px_rgb(61_227_166/0.5)]",
     locked: "bg-surface-2 text-label",
   };
   return (
@@ -462,28 +462,18 @@ export function RichText({ text }: { text: string }) {
   );
 }
 
-/** MatchLift's coach mark: a lime disc with a double chevron pointing up ("lift"), softly glowing. */
-export function CoachMark({
-  big = false,
-  className = "",
-}: {
-  big?: boolean;
-  className?: string;
-}) {
+/** MatchLift's coach mark: a small glowing blue-violet orb with a double chevron pointing up ("lift"). */
+export function CoachMark({ big = false, className = "" }: { big?: boolean; className?: string }) {
   return (
     <span
       aria-hidden
-      className={`flex shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#e4ff9a,var(--color-accent)_55%,#8fc21c)] text-ink ${
+      className={`flex shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#b9c2ff,#6d6cf0_45%,#3b2f9e)] text-white ${
         big
-          ? "size-14 shadow-[0_0_28px_rgb(198_255_62/0.45),inset_0_-3px_6px_rgb(0_0_0/0.18)]"
-          : "size-8 shadow-[0_0_12px_rgb(198_255_62/0.35)]"
+          ? "size-14 shadow-[0_0_28px_rgb(105_71_206/0.6),inset_0_-3px_6px_rgb(0_0_0/0.3)]"
+          : "size-7 shadow-[0_0_12px_rgb(105_71_206/0.55)]"
       } ${className}`}
     >
-      <Icon
-        name="chevrons"
-        className={`-rotate-90 ${big ? "size-6" : "size-4"}`}
-        strokeWidth={2.75}
-      />
+      <Icon name="chevrons" className={`-rotate-90 ${big ? "size-6" : "size-3.5"}`} strokeWidth={2.75} />
     </span>
   );
 }

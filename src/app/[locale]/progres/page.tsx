@@ -6,13 +6,14 @@ import { AreaChart } from "@/components/Charts";
 import {
   BottomAction,
   Card,
+  CoachMark,
   CtaLink,
   Label,
   ListRow,
   Screen,
-  ScreenHead,
   SectionTitle,
 } from "@/components/ui";
+import { Link } from "@/i18n/navigation";
 import { resolveLocale } from "@/i18n/locale-param";
 import { getMockAnalysis } from "@/mock/analysis";
 import { getMockJourney } from "@/mock/journey";
@@ -30,17 +31,27 @@ export default async function ProgressPage({
   return (
     <>
       <Screen className="pt-1">
-        <AppBar title={tb("progress")} icon="chart" className="mb-4" />
-        <ScreenHead label={t("label")} title={t("title")} />
+        <AppBar title={tb("progress")} icon="chart" />
+        <h1 className="sr-only">{t("title")}</h1>
 
-        <div className="mt-5">
+        <div className="-mx-2 mt-1">
           <BeforeAfter
             before={a.score}
             after={a.targetScore}
             beforeLabel={t("before")}
             afterLabel={t("after")}
             title={t("rescanTitle")}
-          />
+            text={t("heroText", {
+              name: a.name,
+              before: a.score,
+              after: a.targetScore,
+            })}
+          >
+            <Link href="/mission" className="ml-pillbtn">
+              <CoachMark />
+              {t("coachCta")}
+            </Link>
+          </BeforeAfter>
         </div>
 
         <Card className="mt-3">

@@ -26,7 +26,7 @@ export function AppBar({
   return (
     <div
       data-appbar
-      className={`flex items-center justify-between gap-3 ${className}`}
+      className={`-mx-5 flex items-center justify-between gap-3 border-b border-white/[0.07] px-5 pb-3 ${className}`}
     >
       {back ? (
         <BackLink href={back} />
@@ -34,13 +34,13 @@ export function AppBar({
         <Link
           href="/report"
           aria-label={t("profileAria")}
-          className="block size-11 shrink-0 overflow-hidden rounded-full p-[2px] ring-2 ring-accent/70"
+          className="block size-11 shrink-0 overflow-hidden rounded-full p-[2.5px] [background:conic-gradient(var(--color-blue)_0_70%,rgb(255_255_255/0.12)_70%_100%)]"
         >
-          <Photo scene="portrait" className="size-full rounded-full" />
+          <Photo scene="portrait" className="size-full rounded-full ring-2 ring-black" />
         </Link>
       )}
-      <p className="flex h-9 min-w-0 items-center gap-2 rounded-full border border-white/[0.07] bg-surface-2/80 px-3.5 text-[0.8125rem] font-semibold">
-        <Icon name={icon} className="size-4 text-muted" strokeWidth={1.75} />
+      <p className="flex min-w-0 items-center gap-2 text-[1rem] font-semibold">
+        <Icon name={icon} className="size-[1.125rem] text-fg/80" strokeWidth={1.75} />
         <span className="truncate">{title}</span>
       </p>
       <LanguageSwitcher />

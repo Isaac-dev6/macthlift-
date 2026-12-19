@@ -48,45 +48,48 @@ export function AreaChart({ values, labels }: { values: number[]; labels: string
   );
 }
 
-/** Decorative thin wave under a big score: two lime lines that fade at both ends, one dot. */
-export function Wave({ tone = "accent", className = "h-10 w-full" }: { tone?: "accent" | "bad"; className?: string }) {
-  const color = tone === "bad" ? "var(--color-bad)" : "var(--color-accent)";
-  const wave = (amp: number, phase: number) =>
-    Array.from({ length: 81 }, (_, i) => {
-      const x = (i / 80) * 320;
-      const y = 20 + Math.sin((i / 80) * Math.PI * 4 + phase) * amp * Math.sin((i / 80) * Math.PI);
+/**
+ * Signal line under a big score: two intertwined sine waves that grow from the left, end in a
+ * small triangle marker, then a thin flat line to the right edge. Decorative.
+ */
+export function Wave({ tone = "accent", className = "h-12 w-full" }: { tone?: "accent" | "blue" | "bad"; className?: string }) {
+  const color = tone === "bad" ? "var(--color-bad)" : tone === "blue" ? "var(--color-blue)" : "var(--color-accent)";
+  const end = 205;
+  const wave = (sign: number) =>
+    Array.from({ length: 91 }, (_, i) => {
+      const t = i / 90;
+      const x = 10 + t * (end - 10);
+      // Envelope: grows from the left, closes on the marker.
+      const env = Math.sin(t * Math.PI * 0.92) * 15;
+      const y = 25 + sign * Math.sin(t * Math.PI * 6.5) * env;
       return `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`;
     }).join(" ");
   return (
-    <svg viewBox="0 0 320 40" preserveAspectRatio="none" className={className} aria-hidden>
+    <svg viewBox="0 0 360 50" preserveAspectRatio="none" className={className} aria-hidden>
       <defs>
         <linearGradient id="ml-wave-fade" x1="0" x2="1">
           <stop offset="0" stopColor="#fff" stopOpacity="0" />
-          <stop offset="0.5" stopColor="#fff" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+          <stop offset="0.3" stopColor="#fff" />
         </linearGradient>
         <mask id="ml-wave-mask">
-          <rect width="320" height="40" fill="url(#ml-wave-fade)" />
+          <rect width="360" height="50" fill="url(#ml-wave-fade)" />
         </mask>
       </defs>
-      <g mask="url(#ml-wave-mask)" fill="none" stroke={color} strokeLinecap="round">
-        <path d={wave(14, 0)} strokeWidth="2" />
-        <path d={wave(9, 1.4)} strokeWidth="1.25" opacity="0.45" />
+      <g mask="url(#ml-wave-mask)" fill="none" strokeLinecap="round" style={{ filter: `drop-shadow(0 0 4px ${color})` }}>
+        <path d={wave(1)} stroke={color} strokeWidth="2" />
+        <path d={wave(-1)} stroke={color} strokeWidth="1.5" opacity="0.55" />
       </g>
-      <circle cx="198" cy={20 + Math.sin((198 / 320) * Math.PI * 4) * 14 * Math.sin((198 / 320) * Math.PI)} r="3.5" fill={color} />
+      <path d={`M${end} 25H352`} stroke="#fff" strokeOpacity="0.35" strokeWidth="1" />
+      <path d={`M${end - 5} 17h10l-5 7z`} fill="#fff" opacity="0.9" />
     </svg>
   );
 }
 
 /**
  * Activity rings: up to three thick concentric rings with round ends (outer = first value),
- * in three shades of lime. Decorative: the tiles beside it carry the numbers.
+ * in violet, teal and blue. Decorative: the tiles beside it carry the numbers.
  */
-const RING_SHADES = [
-  "var(--color-accent)",
-  "rgb(198 255 62 / 0.62)",
-  "rgb(198 255 62 / 0.34)",
-];
+const RING_SHADES = ["var(--color-violet)", "var(--color-accent)", "var(--color-blue)"];
 export function ActivityRings({
   values,
   size = 132,

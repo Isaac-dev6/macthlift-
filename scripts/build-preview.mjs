@@ -355,7 +355,7 @@ const doc = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MatchLift, aperçu de l'étape 1.12 (composants)</title>
+<title>MatchLift, aperçu de l'étape 1.13 (style Upgrade)</title>
 <meta name="claude:search" content="Clickable mobile preview of MatchLift, a dating-profile review app, in French and English. You tap through the audit (home, questions, photo upload, analysis, free score, unlock screen, full report) and three level-2 concept screens (journey, mission of the day with swipe to confirm, progress). Deep black, anthracite cards, one lime accent, Inter type, an animated score ring, a lime pill button fixed at the bottom and red only for errors. All data is made up.">
 <style>${css}
 section[hidden]{display:none!important}

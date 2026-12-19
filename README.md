@@ -72,7 +72,8 @@ Remplace `/fr` par `/en` pour l'anglais, ou utilise le bouton de langue en haut 
 | Les textes de l'accueil | bloc `"home"` dans ces deux fichiers |
 | Le prix (aucun affiché pour l'instant) | `unlockPriceLabel` dans `src/config/product.ts` |
 | Le mode démo, les durées de conservation | `src/config/product.ts` |
-| Le système de design : couleurs, typo, rayons, bouton pilule lime, barre fixe en bas, pastilles, barre de progression, swipe | `src/app/globals.css` (bloc `@theme` et classes `.ml-*`) |
+| Le système de design : couleurs (noir pur, vert d'eau, bleu, violet depuis l'étape 1.13), typo, rayons, bouton pilule blanc, titre chromé, barre fixe en bas, pastilles, barre de progression, swipe en verre | `src/app/globals.css` (bloc `@theme` et classes `.ml-*`) |
+| Chiffres en points (matrice 5×7) | `src/components/DotNumber.tsx` |
 | Les briques réutilisables (écran, titres, carte, bouton, pastille, ligne de liste, carte stat) | `src/components/ui.tsx` |
 | L'anneau de score, les graphiques et la vague, l'avant/après, la navigation flottante, le swipe | `ScoreRing.tsx`, `Charts.tsx`, `BeforeAfter.tsx`, `BottomNav.tsx`, `SwipeConfirm.tsx` dans `src/components/` |
 | Barre de score segmentée, pastille de statut ronde, phrase à mot-clé, texte du coach en gras | `SegmentedBar`, `StatusDot`, `KeywordPhrase`, `RichText` dans `src/components/ui.tsx` |
@@ -102,7 +103,7 @@ scripts/               génération de l'aperçu cliquable
 preview/               aperçu cliquable généré (ne pas modifier à la main)
 docs/briefs/           un brief par étape, à transmettre à un autre agent
 docs/vision.md         vision produit en 3 niveaux et ordre de construction
-docs/captures/         captures iPhone de chaque écran (dernière version : etape-1.12)
+docs/captures/         captures iPhone de chaque écran (dernière version : etape-1.13)
 ```
 
 Stack : Next.js 16, TypeScript, Tailwind CSS 4, next-intl.
