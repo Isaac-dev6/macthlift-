@@ -487,3 +487,122 @@ export function CoachMark({
     </span>
   );
 }
+
+/** Change pill: « ↗ +40 » in lime (up) or red (down). */
+export function DeltaPill({
+  value,
+  className = "",
+}: {
+  value: number;
+  className?: string;
+}) {
+  const up = value >= 0;
+  return (
+    <span
+      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.75rem] font-bold tabular-nums ${
+        up ? "bg-accent/15 text-accent" : "bg-bad/15 text-bad"
+      } ${className}`}
+    >
+      <Icon
+        name="arrowUpRight"
+        className={`size-3 ${up ? "" : "rotate-90"}`}
+        strokeWidth={2.75}
+      />
+      {up ? "+" : ""}
+      {value}
+    </span>
+  );
+}
+
+/** Meter: label on the left, value on the right, a dashed gauge underneath. */
+export function Meter({
+  label,
+  valueText,
+  value,
+  tone = "accent",
+  className = "",
+}: {
+  label: ReactNode;
+  valueText: ReactNode;
+  value: number;
+  tone?: "accent" | "bad";
+  className?: string;
+}) {
+  return (
+    <div className={className}>
+      <div className="mb-1.5 flex items-baseline justify-between gap-3 text-[0.75rem]">
+        <span className="font-semibold text-muted">{label}</span>
+        <span className="font-bold text-fg tabular-nums">{valueText}</span>
+      </div>
+      <SegmentedBar
+        value={value}
+        tone={tone}
+        segments={30}
+        label={typeof label === "string" ? label : undefined}
+        className="ml-seg--dash"
+      />
+    </div>
+  );
+}
+
+/**
+ * Segmented control: a dark pill track, the chosen option a light pill. Radios in labels, so it
+ * works without JS. Show the matching content with `group-has-[.<inputClass>:checked]/<group>:block`.
+ */
+export function SegmentedControl({
+  name,
+  label,
+  options,
+  defaultIndex = 0,
+  className = "",
+}: {
+  name: string;
+  label: string;
+  options: { label: ReactNode; inputClass: string }[];
+  defaultIndex?: number;
+  className?: string;
+}) {
+  return (
+    <div
+      role="radiogroup"
+      aria-label={label}
+      className={`ml-segctl ${className}`}
+    >
+      {options.map((o, i) => (
+        <label key={o.inputClass}>
+          <input
+            type="radio"
+            name={name}
+            defaultChecked={i === defaultIndex}
+            className={`sr-only ${o.inputClass}`}
+          />
+          {o.label}
+        </label>
+      ))}
+    </div>
+  );
+}
+
+/** Metadata chip (Linear-like): small bordered pill with an icon, read-only. */
+export function MetaChip({
+  icon,
+  children,
+  tone = "fg",
+}: {
+  icon: IconName;
+  children: ReactNode;
+  tone?: "fg" | "accent" | "bad";
+}) {
+  const color =
+    tone === "accent"
+      ? "text-accent"
+      : tone === "bad"
+        ? "text-bad"
+        : "text-muted";
+  return (
+    <span className="ml-chip">
+      <Icon name={icon} className={`size-3.5 ${color}`} strokeWidth={2.25} />
+      {children}
+    </span>
+  );
+}

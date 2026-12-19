@@ -100,8 +100,12 @@ export default async function MissionPage({
         <div className="scroll-mt-6">
           <MissionCard
             label={t("missionLabel")}
+            chips={[
+              { icon: "clock", text: t("minutes", { n: j.mission.minutes }) },
+              { icon: "calendar", text: t("stateToday") },
+              { icon: "camera", text: t("chipPhoto") },
+            ]}
             title={j.mission.title}
-            minutes={t("minutes", { n: j.mission.minutes })}
             text={j.mission.text}
             swipe={t("swipe")}
             swipeDone={t("swipeDone")}
@@ -109,7 +113,8 @@ export default async function MissionPage({
           />
         </div>
 
-        {/* This week: one row per mission, a lime check when done, then a thick glowing bar. */}
+        {/* This week, as a dense list: a small coloured icon, title and grey detail, a status mark,
+            then a thick glowing bar. */}
         <Card className="mt-3 !px-4">
           <div className="flex items-center justify-between gap-3 px-1">
             <Label>{t("weekLabel")}</Label>
@@ -117,21 +122,17 @@ export default async function MissionPage({
               {week.done}/{week.total}
             </span>
           </div>
-          <ul className="mt-2">
+          <ul className="mt-1.5">
             {j.week.map((m, i) => (
-              <li key={m.title} className={i > 0 ? "border-t border-line" : ""}>
+              <li key={m.title}>
                 <ListRow
-                  className="!min-h-[3.25rem] py-1.5"
+                  className="!min-h-11 gap-2.5 py-1"
                   lead={
-                    <span
-                      className={`flex size-10 shrink-0 items-center justify-center rounded-full ${m.state === "today" ? "bg-accent text-ink shadow-[0_0_12px_rgb(198_255_62/0.4)]" : "bg-surface-2 text-fg"}`}
-                    >
-                      <Icon
-                        name={WEEK_ICONS[i]}
-                        className="size-[1.125rem]"
-                        strokeWidth={1.75}
-                      />
-                    </span>
+                    <Icon
+                      name={WEEK_ICONS[i]}
+                      className={`size-4 ${m.state === "locked" ? "text-label" : "text-accent"} ${m.state === "today" ? "drop-shadow-[0_0_6px_rgb(198_255_62/0.7)]" : ""}`}
+                      strokeWidth={2}
+                    />
                   }
                   title={
                     <span

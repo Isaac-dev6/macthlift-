@@ -78,6 +78,7 @@ Remplace `/fr` par `/en` pour l'anglais, ou utilise le bouton de langue en haut 
 | Barre de score segmentée, pastille de statut ronde, phrase à mot-clé, texte du coach en gras | `SegmentedBar`, `StatusDot`, `KeywordPhrase`, `RichText` dans `src/components/ui.tsx` |
 | Barre du haut des écrans de l'app (photo ou retour, nom de l'écran en pilule, langue) | `src/components/AppBar.tsx` |
 | Marque du coach, tuiles d'action, carte claire, textures (points, mosaïque) | `CoachMark` dans `ui.tsx`, classes `.ml-tile`, `.ml-card-light`, `.ml-tex-dots`, `.ml-tex-mosaic` |
+| Anneaux d'activité (3 piliers), jauge en tirets, sélecteur segmenté, chips, pastille de variation | `ActivityRings` dans `Charts.tsx` ; `Meter`, `SegmentedControl`, `MetaChip`, `DeltaPill` dans `ui.tsx` ; classes `.ml-chip`, `.ml-segctl`, `.ml-grain`, `.ml-halo` |
 | Les constats posés sur chaque photo (texte et position) | `facts` et `PIN` dans `src/mock/analysis.ts` |
 | La police (Inter 400/600/800, hébergée dans le projet) | `src/app/fonts.ts` |
 | Les icônes | `src/components/Icon.tsx` (SVG, pas d'emoji) |
@@ -101,7 +102,7 @@ scripts/               génération de l'aperçu cliquable
 preview/               aperçu cliquable généré (ne pas modifier à la main)
 docs/briefs/           un brief par étape, à transmettre à un autre agent
 docs/vision.md         vision produit en 3 niveaux et ordre de construction
-docs/captures/         captures iPhone de chaque écran (dernière version : etape-1.11)
+docs/captures/         captures iPhone de chaque écran (dernière version : etape-1.12)
 ```
 
 Stack : Next.js 16, TypeScript, Tailwind CSS 4, next-intl.

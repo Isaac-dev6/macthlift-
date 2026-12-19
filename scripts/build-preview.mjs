@@ -81,7 +81,8 @@ async function capture(page, id, kind, extra = {}) {
       body.querySelectorAll('input:not([type=hidden]):not([type=file]):not([id*="-ph-"])').forEach((input, i) => {
         input.id = `${id}-f${i}`;
       });
-      body.querySelectorAll('input[name="ml-photo"]').forEach((el) => el.setAttribute("name", `${id}-ml-photo`));
+      // Radio groups (photo gallery, segmented controls): one group per screen.
+      body.querySelectorAll("input[type=radio][name]").forEach((el) => el.setAttribute("name", `${id}-${el.getAttribute("name")}`));
       return body.innerHTML;
     },
     { id, kind, extra },
@@ -354,7 +355,7 @@ const doc = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MatchLift, aperçu de l'étape 1.11 (finition)</title>
+<title>MatchLift, aperçu de l'étape 1.12 (composants)</title>
 <meta name="claude:search" content="Clickable mobile preview of MatchLift, a dating-profile review app, in French and English. You tap through the audit (home, questions, photo upload, analysis, free score, unlock screen, full report) and three level-2 concept screens (journey, mission of the day with swipe to confirm, progress). Deep black, anthracite cards, one lime accent, Inter type, an animated score ring, a lime pill button fixed at the bottom and red only for errors. All data is made up.">
 <style>${css}
 section[hidden]{display:none!important}

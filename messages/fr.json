@@ -109,8 +109,7 @@
     "lockedOrder": "Ton ordre de photos idéal",
     "scoreAria": "Ton score : {score} sur 100",
     "verdictCta": "Voir mes 2 erreurs",
-    "statPhotos": "Qualité photos",
-    "statBio": "Bio"
+    "pillarsLabel": "Tes 3 piliers"
   },
   "unlock": {
     "title": "Débloque ton diagnostic.",
@@ -163,7 +162,11 @@
     "categoriesLabel": "Par catégorie",
     "photoScore": "Score",
     "toTake": "À prendre",
-    "orderLink": "Voir mon ordre idéal en grand"
+    "orderLink": "Voir mon ordre idéal en grand",
+    "beforeAfterAria": "Score affiché",
+    "now": "Aujourd'hui",
+    "after": "Après corrections",
+    "todayShort": "ton score actuel"
   },
   "deleteData": {
     "photos": "Supprimer mes photos maintenant",
@@ -228,7 +231,11 @@
     "level3Title": "Les vraies rencontres",
     "level3Text": "Bientôt : sors, vis, rencontre.",
     "locked": "Verrouillé",
-    "cta": "Voir ma mission du jour"
+    "cta": "Voir ma mission du jour",
+    "tabsAria": "Niveaux affichés",
+    "tabAll": "Tous",
+    "tabNow": "En cours",
+    "tabNext": "À venir"
   },
   "mission": {
     "label": "Aujourd'hui",
@@ -252,7 +259,8 @@
     "streakAria": "Série de {n} jours",
     "stateDone": "Faite",
     "stateToday": "Aujourd'hui",
-    "stateLocked": "Bientôt"
+    "stateLocked": "Bientôt",
+    "chipPhoto": "Nouvelle photo"
   },
   "progress": {
     "label": "Progrès",
@@ -285,7 +293,12 @@
     "example": "Exemple",
     "prev": "Précédente",
     "next": "Suivante",
-    "factsAria": "Ce que l'analyse voit sur cette photo"
+    "factsAria": "Ce que l'analyse voit sur cette photo",
+    "criteria": "Critères relevés",
+    "criteriaHint": "Touche un défaut une fois corrigé.",
+    "fixed": "corrigé",
+    "count": "{n} / {total}",
+    "toTake": "À prendre"
   },
   "appbar": {
     "result": "Ton diagnostic",

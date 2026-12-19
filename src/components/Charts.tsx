@@ -77,3 +77,66 @@ export function Wave({ tone = "accent", className = "h-10 w-full" }: { tone?: "a
     </svg>
   );
 }
+
+/**
+ * Activity rings: up to three thick concentric rings with round ends (outer = first value),
+ * in three shades of lime. Decorative: the tiles beside it carry the numbers.
+ */
+const RING_SHADES = [
+  "var(--color-accent)",
+  "rgb(198 255 62 / 0.62)",
+  "rgb(198 255 62 / 0.34)",
+];
+export function ActivityRings({
+  values,
+  size = 132,
+  className = "",
+}: {
+  values: number[];
+  size?: number;
+  className?: string;
+}) {
+  const stroke = size * 0.105;
+  const gap = stroke * 0.28;
+  return (
+    <svg
+      viewBox={`0 0 ${size} ${size}`}
+      width={size}
+      height={size}
+      className={`-rotate-90 ${className}`}
+      aria-hidden
+    >
+      {values.slice(0, 3).map((v, i) => {
+        const r = size / 2 - stroke / 2 - i * (stroke + gap);
+        return (
+          <g key={i}>
+            <circle
+              cx={size / 2}
+              cy={size / 2}
+              r={r}
+              fill="none"
+              stroke="var(--color-surface-2)"
+              strokeWidth={stroke}
+            />
+            <circle
+              cx={size / 2}
+              cy={size / 2}
+              r={r}
+              fill="none"
+              stroke={RING_SHADES[i]}
+              strokeWidth={stroke}
+              strokeLinecap="round"
+              pathLength={100}
+              strokeDasharray="100 100"
+              strokeDashoffset={100 - Math.max(0, Math.min(100, v))}
+              className="animate-fill"
+              style={{ animationDelay: `${i * 120}ms` }}
+            />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+export const RING_SHADE = RING_SHADES;

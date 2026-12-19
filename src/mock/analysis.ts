@@ -75,8 +75,9 @@ export type MockAnalysis = {
   /** Verdict, the H1 of the free result. */
   verdict: string;
   subscores: { label: string; value: number }[];
-  /** The three big category cards of the full diagnosis. phrase: {k} is the keyword, shown in a pill. */
-  categories: { key: string; value: number; phrase: string }[];
+  /** The three big category cards of the full diagnosis. phrase: {k} is the keyword, shown in a pill.
+   *  target: the score this category can reach once the fixes are applied. */
+  categories: { key: string; value: number; target: number; phrase: string }[];
   /** Exactly two, shown free. pill: the red status; scene: thumbnail (no scene = text icon). */
   freeErrors: { title: string; short: string; pill: string; scene?: PhotoScene }[];
   /** How many more errors the full diagnosis lists (teaser on the free result). */
@@ -104,9 +105,9 @@ const fr: MockAnalysis = {
     { label: "Facilité d'engager", value: 61 },
   ],
   categories: [
-    { key: "photos", value: 38, phrase: "Tes {k} sont à revoir" },
-    { key: "bio", value: 30, phrase: "Ta {k} est à réécrire" },
-    { key: "prompts", value: 61, phrase: "Tes {k} tiennent la route" },
+    { key: "photos", value: 38, target: 81, phrase: "Tes {k} sont à revoir" },
+    { key: "bio", value: 30, target: 76, phrase: "Ta {k} est à réécrire" },
+    { key: "prompts", value: 61, target: 72, phrase: "Tes {k} tiennent la route" },
   ],
   freeErrors: [
     {
@@ -162,9 +163,9 @@ const en: MockAnalysis = {
     { label: "Easy to reply to", value: 61 },
   ],
   categories: [
-    { key: "photos", value: 38, phrase: "Your {k} need work" },
-    { key: "bio", value: 30, phrase: "Your {k} needs a rewrite" },
-    { key: "prompts", value: 61, phrase: "Your {k} hold up" },
+    { key: "photos", value: 38, target: 81, phrase: "Your {k} need work" },
+    { key: "bio", value: 30, target: 76, phrase: "Your {k} needs a rewrite" },
+    { key: "prompts", value: 61, target: 72, phrase: "Your {k} hold up" },
   ],
   freeErrors: [
     {

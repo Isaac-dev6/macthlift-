@@ -7,15 +7,17 @@ import {
   BottomAction,
   Card,
   CtaLink,
+  DeltaPill,
   KeywordPhrase,
   Label,
   ListRow,
+  Meter,
   Note,
   ProgressBar,
   Screen,
   SecondaryLink,
   SectionTitle,
-  SegmentedBar,
+  SegmentedControl,
   StatusDot,
   Thumb,
 } from "@/components/ui";
@@ -51,20 +53,42 @@ export default async function ReportPage({
     <Screen className="pt-1">
       <AppBar title={tb("report")} icon="list" />
 
-      {/* Target score: what these fixes can reach. */}
-      <section className="ml-tex-mosaic -mx-2 mt-3 flex flex-col items-center rounded-[28px] pt-5 text-center">
+      {/* Target score, with a segmented control to see today's score instead (no JS). */}
+      <section className="group/ba ml-tex-mosaic -mx-2 mt-3 flex flex-col items-center rounded-[28px] px-2 pt-5 text-center">
         <Label>{t("label")}</Label>
-        <ScoreRing
-          score={a.targetScore}
-          size="lg"
-          tone="accent"
-          label={t("ringAria", { score: a.targetScore })}
-          className="mt-3"
+        <SegmentedControl
+          name="ml-ba"
+          label={t("beforeAfterAria")}
+          defaultIndex={1}
+          className="mt-3 w-full max-w-[17rem]"
+          options={[
+            { label: t("now"), inputClass: "ba-now" },
+            { label: t("after"), inputClass: "ba-after" },
+          ]}
         />
-        <p className="mt-3 text-[0.875rem] font-semibold text-accent">
-          {t("reachable")}
-        </p>
-        <p className="ml-body">{t("today", { score: a.score })}</p>
+        <div className="mt-4 hidden flex-col items-center group-has-[.ba-after:checked]/ba:flex">
+          <ScoreRing
+            score={a.targetScore}
+            size="lg"
+            tone="accent"
+            label={t("ringAria", { score: a.targetScore })}
+          />
+          <p className="mt-3 text-[0.875rem] font-semibold text-accent">
+            {t("reachable")}
+          </p>
+          <p className="ml-body">{t("today", { score: a.score })}</p>
+        </div>
+        <div className="mt-4 hidden flex-col items-center group-has-[.ba-now:checked]/ba:flex">
+          <ScoreRing
+            score={a.score}
+            size="lg"
+            label={t("today", { score: a.score })}
+          />
+          <p className="mt-3 text-[0.875rem] font-semibold text-bad">
+            {t("todayShort")}
+          </p>
+          <p className="ml-body">{t("ringAria", { score: a.targetScore })}</p>
+        </div>
         <h1 className="ml-h1 mt-4">{t("title")}</h1>
       </section>
 
@@ -105,6 +129,14 @@ export default async function ReportPage({
                   keyword={c.key}
                   className="relative mt-3"
                 />
+                {/* Footer band: what the fixes bring, as a change pill. */}
+                <div className="relative mt-3.5 flex items-center justify-between border-t border-white/[0.07] pt-3 text-[0.75rem]">
+                  <span className="font-semibold text-muted">
+                    {t("after")} :{" "}
+                    <span className="text-fg tabular-nums">{c.target}/100</span>
+                  </span>
+                  <DeltaPill value={c.target - c.value} />
+                </div>
               </li>
             );
           })}
@@ -112,7 +144,7 @@ export default async function ReportPage({
       </section>
 
       {/* Every photo, in the recommended order: round thumbnail with its status mark,
-          title and reason, then the score and a small segmented gauge on the right. */}
+          title and reason, then a dashed meter with the score on the right. */}
       <section className="mt-6">
         <SectionTitle title={t("photosTitle")} />
         <ul className="ml-card px-3.5">
@@ -144,29 +176,15 @@ export default async function ReportPage({
                   }
                   title={p.label}
                   sub={p.reason}
-                  right={
-                    <span className="flex w-[3.75rem] shrink-0 flex-col items-end gap-1.5">
-                      {p.score !== undefined ? (
-                        <span className="ml-num text-[1.25rem]">
-                          {p.score}
-                          <span className="text-[0.625rem] font-semibold text-label">
-                            /100
-                          </span>
-                        </span>
-                      ) : (
-                        <span className="text-[0.75rem] font-semibold text-muted">
-                          {t("toTake")}
-                        </span>
-                      )}
-                      <SegmentedBar
-                        value={p.score ?? 0}
-                        tone={bad ? "bad" : "accent"}
-                        segments={10}
-                        label={`${t("photoScore")} : ${p.score ?? 0}/100`}
-                        className="!h-2 w-full"
-                      />
-                    </span>
+                />
+                <Meter
+                  className="mt-2 pl-[3.75rem]"
+                  label={t("photoScore")}
+                  valueText={
+                    p.score !== undefined ? `${p.score}/100` : t("toTake")
                   }
+                  value={p.score ?? 0}
+                  tone={bad ? "bad" : "accent"}
                 />
               </li>
             );

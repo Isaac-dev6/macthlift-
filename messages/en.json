@@ -109,8 +109,7 @@
     "lockedOrder": "Your ideal photo order",
     "scoreAria": "Your score: {score} out of 100",
     "verdictCta": "See my 2 mistakes",
-    "statPhotos": "Photo quality",
-    "statBio": "Bio"
+    "pillarsLabel": "Your 3 pillars"
   },
   "unlock": {
     "title": "Unlock your diagnosis.",
@@ -163,7 +162,11 @@
     "categoriesLabel": "By category",
     "photoScore": "Score",
     "toTake": "To take",
-    "orderLink": "See my ideal order up close"
+    "orderLink": "See my ideal order up close",
+    "beforeAfterAria": "Score shown",
+    "now": "Today",
+    "after": "After fixes",
+    "todayShort": "your current score"
   },
   "deleteData": {
     "photos": "Delete my photos now",
@@ -228,7 +231,11 @@
     "level3Title": "Real-life dating",
     "level3Text": "Coming soon: go out, live, meet people.",
     "locked": "Locked",
-    "cta": "See today's mission"
+    "cta": "See today's mission",
+    "tabsAria": "Levels shown",
+    "tabAll": "All",
+    "tabNow": "Current",
+    "tabNext": "Up next"
   },
   "mission": {
     "label": "Today",
@@ -252,7 +259,8 @@
     "streakAria": "{n}-day streak",
     "stateDone": "Done",
     "stateToday": "Today",
-    "stateLocked": "Soon"
+    "stateLocked": "Soon",
+    "chipPhoto": "New photo"
   },
   "progress": {
     "label": "Progress",
@@ -285,7 +293,12 @@
     "example": "Example",
     "prev": "Previous",
     "next": "Next",
-    "factsAria": "What the analysis sees on this photo"
+    "factsAria": "What the analysis sees on this photo",
+    "criteria": "What we spotted",
+    "criteriaHint": "Tap a flaw once you have fixed it.",
+    "fixed": "fixed",
+    "count": "{n} / {total}",
+    "toTake": "To take"
   },
   "appbar": {
     "result": "Your diagnosis",

@@ -11,7 +11,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const t = await getTranslations("home");
 
   return (
-    <Screen>
+    <Screen className="ml-grain">
       {/* One strong visual: a profile that matches (made-up example). */}
       <figure className="relative -mx-5 -mt-2 overflow-hidden rounded-b-[24px]" aria-label={t("heroAlt")}>
         <Photo scene="portrait" hero priority className="aspect-[5/4] w-full" />
@@ -24,31 +24,35 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       <section className="pt-6">
         <Label className="mb-3">{t("label")}</Label>
-        <h1 className="ml-h1">{t("title")}</h1>
+        <h1 className="ml-h1 ml-halo">{t("title")}</h1>
         <p className="ml-body mt-3">{t("subtitle")}</p>
 
-        {/* Proof in figures: three mini stat cards. */}
-        <ul className="mt-6 grid grid-cols-3 gap-2">
+        {/* Proof in figures: one band, big numbers separated by hairlines. */}
+        <ul className="ml-card mt-6 grid grid-cols-3 divide-x divide-white/[0.07] py-4">
           {STATS.map((n) => (
-            <li key={n} className="ml-card flex flex-col px-3 py-3.5">
-              <span className={`ml-num text-[1.375rem] ${n === 1 ? "text-accent" : ""}`}>{t(`stat${n}Value`)}</span>
-              <span className="mt-1.5 text-[0.75rem] leading-snug text-muted">{t(`stat${n}Text`)}</span>
+            <li key={n} className="flex flex-col px-3">
+              <span className={`ml-num text-[1.5rem] tracking-[-0.03em] ${n === 1 ? "text-accent" : ""}`}>
+                {t(`stat${n}Value`)}
+              </span>
+              <span className="mt-1.5 text-[0.6875rem] leading-snug text-muted">{t(`stat${n}Text`)}</span>
             </li>
           ))}
         </ul>
       </section>
 
       {/* The journey in 3 numbered steps, giant ghost numbers behind. */}
-      <section className="mt-10">
+      <section className="mt-8">
         <Label className="mb-1.5">{t("stepsLabel")}</Label>
         <h2 className="ml-h2">{t("stepsTitle")}</h2>
         <ol className="mt-4 space-y-3">
           {STEPS.map((n) => (
-            <li key={n} className="ml-card relative overflow-hidden p-5">
+            <li key={n} className="ml-card relative overflow-hidden p-4">
               <span aria-hidden className="ml-ghost absolute -top-1 right-3">
                 {String(n).padStart(2, "0")}
               </span>
-              <p className="ml-label !text-accent">{String(n).padStart(2, "0")}</p>
+              <span className="flex size-7 items-center justify-center rounded-full border border-accent/40 text-[0.6875rem] font-bold text-accent tabular-nums">
+                {String(n).padStart(2, "0")}
+              </span>
               <h3 className="ml-h2 relative mt-2">{t(`step${n}`)}</h3>
               <p className="ml-body relative mt-1 max-w-[16rem]">{t(`step${n}Text`)}</p>
             </li>

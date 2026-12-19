@@ -1,12 +1,12 @@
-import { Icon } from "@/components/Icon";
+import { Icon, type IconName } from "@/components/Icon";
 import { SwipeConfirm } from "@/components/SwipeConfirm";
-import { Label, StatusPill } from "@/components/ui";
+import { Label, MetaChip, StatusPill } from "@/components/ui";
 
 /** Mission of the day. Its done state is driven by data-done (set by the swipe), so the card itself needs no JS. */
 export function MissionCard({
   label,
   title,
-  minutes,
+  chips,
   text,
   swipe,
   swipeDone,
@@ -14,7 +14,8 @@ export function MissionCard({
 }: {
   label: string;
   title: string;
-  minutes: string;
+  /** Metadata chips under the title (duration, day, what it brings). */
+  chips: { icon: IconName; text: string }[];
   text: string;
   swipe: string;
   swipeDone: string;
@@ -28,9 +29,6 @@ export function MissionCard({
     >
       <div className="flex items-center justify-between gap-3">
         <Label>{label}</Label>
-        <StatusPill className="group-data-[done=true]:hidden">
-          {minutes}
-        </StatusPill>
         <StatusPill
           tone="done"
           className="hidden group-data-[done=true]:inline-flex"
@@ -42,7 +40,14 @@ export function MissionCard({
       <h2 className="ml-h2 mt-3 group-data-[done=true]:text-muted group-data-[done=true]:line-through">
         {title}
       </h2>
-      <p className="ml-body mt-1.5 line-clamp-2">{text}</p>
+      <div className="mt-2 flex flex-wrap gap-1.5">
+        {chips.map((c) => (
+          <MetaChip key={c.text} icon={c.icon}>
+            {c.text}
+          </MetaChip>
+        ))}
+      </div>
+      <p className="ml-body mt-2.5 line-clamp-2">{text}</p>
       <div className="mt-4">
         <SwipeConfirm label={swipe} doneLabel={swipeDone} />
       </div>

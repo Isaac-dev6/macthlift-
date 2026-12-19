@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { AppBar } from "@/components/AppBar";
 import { DeleteDataButtons } from "@/components/DeleteDataButtons";
 import { Icon } from "@/components/Icon";
-import { Wave } from "@/components/Charts";
+import { ActivityRings, RING_SHADE, Wave } from "@/components/Charts";
 import { ScoreRing } from "@/components/ScoreRing";
 import { ScrollButton } from "@/components/ScrollButton";
 import {
@@ -12,7 +12,6 @@ import {
   Label,
   ListRow,
   Screen,
-  SegmentedBar,
   StatusPill,
   Thumb,
 } from "@/components/ui";
@@ -63,42 +62,41 @@ export default async function ResultPage({
         </ScrollButton>
       </div>
 
-      {/* Two mini cards: icon + label, a small segmented gauge top right, one big number. */}
-      <div className="mt-3 grid grid-cols-2 gap-3">
-        {[
-          {
-            label: t("statPhotos"),
-            value: a.subscores[0].value,
-            icon: "image" as const,
-          },
-          {
-            label: t("statBio"),
-            value: a.subscores[2].value,
-            icon: "text" as const,
-          },
-        ].map((stat) => (
-          <div key={stat.label} className="ml-card ml-tex-dots p-3.5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="flex min-w-0 items-center gap-1.5 text-[0.8125rem] font-semibold text-muted">
-                <Icon name={stat.icon} className="size-4" strokeWidth={1.75} />
-                <span className="truncate">{stat.label}</span>
-              </span>
-            </div>
-            <p className="ml-num mt-3 text-[2rem]">
-              {stat.value}
-              <span className="ml-1 text-[0.8125rem] font-semibold text-label">
-                /100
-              </span>
-            </p>
-            <SegmentedBar
-              value={stat.value}
-              tone={stat.value < 40 ? "bad" : "accent"}
-              segments={16}
-              label={`${stat.label} : ${stat.value}/100`}
-              className="mt-2"
-            />
-          </div>
-        ))}
+      {/* The score's three pillars: concentric activity rings, one small tile each. */}
+      <div className="ml-card mt-3 p-4">
+        <Label>{t("pillarsLabel")}</Label>
+        <div className="mt-3 flex items-center gap-4">
+          <ActivityRings
+            values={a.categories.map((c) => c.value)}
+            size={116}
+            className="shrink-0"
+          />
+          <ul className="min-w-0 flex-1 space-y-1.5">
+            {a.categories.map((c, i) => (
+              <li
+                key={c.key}
+                className="flex items-center gap-2.5 rounded-xl bg-surface-2 px-3 py-2"
+              >
+                <span
+                  aria-hidden
+                  className="size-2.5 shrink-0 rounded-full"
+                  style={{ background: RING_SHADE[i] }}
+                />
+                <span className="min-w-0 flex-1 truncate text-[0.8125rem] font-semibold capitalize">
+                  {c.key}
+                </span>
+                <span
+                  className={`ml-num text-[0.9375rem] ${c.value < 40 ? "text-bad" : ""}`}
+                >
+                  {c.value}
+                  <span className="text-[0.625rem] font-semibold text-label">
+                    /100
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       {/* Exactly two errors, packed in one list card. */}
