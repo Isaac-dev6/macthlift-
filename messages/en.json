@@ -85,7 +85,14 @@
     "privacy": "Private. Your photos are deleted after 7 days. Never shared, never sold.",
     "tag": "Your photos",
     "tip": "Screenshots of your profile work too.",
-    "tipLabel": "Tip"
+    "tipLabel": "Tip",
+    "storedNote": "Your photos go to a private space in Europe, are cleaned (GPS position and metadata removed) and deleted after 7 days. The result is still made up at this stage.",
+    "needPhoto": "Add at least one photo to start the analysis.",
+    "sending": "Sending…",
+    "errorTooBig": "One photo is too large (15 MB max).",
+    "errorTooMany": "9 photos max.",
+    "errorUnsupported": "A file isn't a readable image. Try JPEG or PNG.",
+    "errorServer": "Sending failed. Check your connection and try again."
   },
   "analyzing": {
     "eyebrow": "Analyzing",
@@ -112,7 +119,8 @@
     "pillarsLabel": "Your 3 pillars",
     "pillarsHint": "Your weakest point: {k}",
     "statShots": "Photos",
-    "statErrors": "Errors"
+    "statErrors": "Errors",
+    "linkNote": "Keep this page's link: it's the only way to get back to your result. It stops working after 90 days."
   },
   "unlock": {
     "title": "Unlock your diagnosis.",
@@ -175,7 +183,11 @@
   "deleteData": {
     "photos": "Delete my photos now",
     "all": "Delete my whole analysis",
-    "demoDone": "Demo: nothing was stored, so there is nothing to delete."
+    "demoDone": "Demo: nothing was stored, so there is nothing to delete.",
+    "donePhotos": "Your photos are deleted.",
+    "doneAll": "Your analysis is deleted. This link no longer works.",
+    "error": "Deletion failed. Try again in a moment.",
+    "confirmAll": "Delete your whole analysis? Photos, answers and result are erased right away, and this link will stop working."
   },
   "privacy": {
     "title": "Privacy",
@@ -189,7 +201,7 @@
     "deleteTitle": "Delete everything, right now",
     "deleteText": "On your diagnosis there are two buttons: \"Delete my photos now\" and \"Delete my whole analysis\". Deletion is immediate.",
     "whereTitle": "Where your data lives",
-    "whereText": "On servers in the European Union, in private storage. Photo metadata (including GPS location) is removed before upload.",
+    "whereText": "On servers in the European Union, in a private space. Your photos' metadata (including GPS position) is removed before they are stored.",
     "heading": "Your data.",
     "heading2": "Our commitments."
   },

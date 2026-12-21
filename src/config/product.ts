@@ -6,8 +6,9 @@ export const productConfig = {
   name: "MatchLift",
 
   /**
-   * Demo mode: every screen shows made-up data and a "demo" banner.
-   * Nothing is uploaded, analysed, stored or charged.
+   * Demo mode: the results are made up and a "demo" banner is shown. Nothing is analysed or
+   * charged. Photos and answers are stored for real only when Supabase is configured
+   * (SUPABASE_URL and SUPABASE_SECRET_KEY, see .env.example).
    */
   demoMode: true,
 
@@ -24,7 +25,7 @@ export const productConfig = {
     resultsDays: 90,
   },
 
-  /** Upload limits (enforced for real from step 3). */
+  /** Upload limits (also enforced by the server: src/lib/storage/photos.ts). */
   upload: {
     maxImages: 9,
   },

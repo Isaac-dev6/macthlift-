@@ -2,7 +2,7 @@
 
 Application web mobile qui analyse et répare un profil de dating (Tinder, Hinge, Bumble).
 
-**État actuel : étape 1, le squelette.** Tous les écrans existent et sont reliés, en français et en anglais, avec des **données fictives**. Pas de base de données, pas d'upload réel, pas d'IA, pas de paiement, pas de clé.
+**État actuel : étape 2, le stockage réel.** Tous les écrans existent, en français et en anglais. Avec Supabase branché, les photos et les réponses sont stockées pour de vrai (photos nettoyées, suppression automatique) et le résultat gratuit s'ouvre avec un lien secret. Le **résultat reste fictif** (pas encore d'IA) et le **paiement reste en démo**. Sans Supabase, l'app tourne en mode démo : rien n'est envoyé ni stocké.
 
 ## Lancer le projet
 
@@ -36,6 +36,62 @@ npm run preview:build          # dans un second terminal
 
 Le script utilise Playwright avec Chromium (déjà présent dans l'environnement cloud ; ailleurs : `npm i -D playwright && npx playwright install chromium`).
 
+### Stockage réel en local (étape 2)
+
+Il faut Docker. Tout tourne sur ta machine : aucun compte, aucune clé réelle.
+
+```bash
+npx supabase start                            # base, stockage, fonctions (Docker), schéma appliqué
+cp supabase/functions/.env.example supabase/functions/.env
+npx supabase stop && npx supabase start       # recharge la fonction avec son secret local
+npx supabase status                           # affiche API_URL et SECRET_KEY
+```
+
+Crée `.env.local` (jamais commité, modèle dans `.env.example`) :
+
+```
+SUPABASE_URL=http://127.0.0.1:54321
+SUPABASE_SECRET_KEY=<SECRET_KEY affichée par supabase status>
+```
+
+Puis `npm run build && npm start`. Le tableau de bord local est sur http://127.0.0.1:54323.
+
+Tests (l'app doit tourner sur le port 3000) :
+
+```bash
+npm run test:storage   # parcours complet + contrôles en base, droits d'accès, suppression immédiate
+npm run test:purge     # preuve de la suppression programmée (dates forcées dans le passé)
+```
+
+Résultats de la dernière exécution : `docs/preuves/`.
+
+### Données et confidentialité (étape 2)
+
+| Quoi | Où | Combien de temps |
+|---|---|---|
+| Photos (1600 px max, JPEG ré-encodé, sans EXIF ni GPS) | bucket privé `photos` | 7 jours, puis suppression automatique |
+| Réponses, consentement 18+, résultat gratuit et complet | table `analyses` | 90 jours, puis suppression automatique |
+| Paiements (étape 4, table vide pour l'instant) | table `payments` | supprimés avec l'analyse |
+| Mesure des visites : totaux par jour, langue et étape | table `events` | totaux anonymes, sans limite |
+
+- Aucune lecture publique : sécurité au niveau ligne activée sans aucune règle d'accès, droits retirés à la clé publique, bucket privé. Seules les routes serveur de l'app (clé secrète) lisent et écrivent.
+- Le lien du résultat est `/fr/r/<secret>` (ou `/en/r/<secret>`). Seule l'empreinte SHA-256 du secret est stockée. Les photos s'affichent via des URL signées valables 10 minutes.
+- Suppression immédiate : boutons « Supprimer mes photos maintenant » et « Supprimer toute mon analyse » sur le résultat.
+- Suppression programmée : toutes les heures (minute 17), pg_cron appelle la fonction `purge-expired` (`supabase/functions/purge-expired/`), qui efface les fichiers par l'API Storage puis les lignes expirées.
+- Le diagnostic complet n'est jamais lu par les pages publiques : seuls le score, le verdict, les 3 piliers et les 2 erreurs partent au navigateur.
+
+### Mise en ligne du stockage (actions à faire sur ton compte)
+
+1. Créer le projet Supabase, région UE (par exemple Frankfurt `eu-central-1` ou Paris `eu-west-3`).
+2. Lier et envoyer le schéma : `npx supabase login`, `npx supabase link --project-ref <ref>`, `npx supabase db push`.
+3. Envoyer la fonction : `npx supabase functions deploy purge-expired --no-verify-jwt`.
+4. Choisir un secret de purge aléatoire (par exemple `openssl rand -base64 32`) et le déclarer deux fois :
+   - `npx supabase secrets set PURGE_SECRET=<valeur>` ;
+   - dans l'éditeur SQL du projet :
+     `select vault.create_secret('https://<ref>.supabase.co', 'matchlift_project_url');`
+     `select vault.create_secret('<valeur>', 'matchlift_purge_secret');`
+5. Copier l'URL du projet et la clé secrète (`sb_secret_…`) dans les variables d'environnement de l'hébergeur de l'app (`SUPABASE_URL`, `SUPABASE_SECRET_KEY`).
+
 ### Vérifications
 
 ```bash
@@ -50,8 +106,9 @@ npm run build   # build de production (vérifie aussi les types)
 | Accueil | `/fr` |
 | Questions | `/fr/questions` |
 | Upload | `/fr/upload` |
-| Analyse en cours | `/fr/analyzing` |
-| Résultat gratuit | `/fr/result` |
+| Analyse en cours | `/fr/analyzing` (démo) ou `/fr/r/<secret>/analyzing` (réel) |
+| Résultat gratuit | `/fr/result` (démo) ou `/fr/r/<secret>` (réel, lien secret) |
+| Avant paiement, depuis un vrai résultat | `/fr/r/<secret>/unlock` |
 | Avant paiement | `/fr/unlock` |
 | Résultat complet | `/fr/report` |
 | Ordre idéal et détail d'une photo | `/fr/photos` |
@@ -87,6 +144,12 @@ Remplace `/fr` par `/en` pour l'anglais, ou utilise le bouton de langue en haut 
 | Les données fictives d'Alex, 26 ans (score 42 → 78, erreurs, bios…) | `src/mock/analysis.ts` |
 | Les données fictives du parcours (Lift Score 54, série de 4 jours, mission, scans) | `src/mock/journey.ts` |
 | Le prestataire de paiement | `src/lib/payments/` (point d'intégration, prestataire « demo » uniquement) |
+| Le schéma de la base, les droits, le bucket, la tâche planifiée | `supabase/migrations/` |
+| La suppression programmée | `supabase/functions/purge-expired/index.ts` |
+| L'accès aux données côté serveur (analyses, photos, mesure) | `src/lib/storage/` |
+| Le traitement des photos (taille, métadonnées) | `src/lib/storage/photos.ts` |
+| Le résultat fictif stocké en attendant l'IA (étape 3) | `src/lib/storage/placeholder-result.ts` |
+| Les questions et leurs réponses autorisées | `src/config/questions.ts` |
 
 ## Structure
 
@@ -97,13 +160,17 @@ src/components/        éléments partagés (boutons, anneau de score, navigatio
 src/config/product.ts  réglages produit
 src/i18n/              configuration des langues
 src/lib/payments/      interface de paiement, indépendante du prestataire
+src/lib/storage/       accès Supabase côté serveur (jamais côté navigateur)
+src/app/api/           réception des photos (analyses) et des totaux de visite (events)
+supabase/              schéma (migrations), fonction de suppression, config locale
 src/mock/              données fictives de l'étape 1
 src/proxy.ts           redirection vers /fr ou /en
-scripts/               génération de l'aperçu cliquable
+scripts/               aperçu cliquable, tests du stockage et de la suppression
 preview/               aperçu cliquable généré (ne pas modifier à la main)
 docs/briefs/           un brief par étape, à transmettre à un autre agent
 docs/vision.md         vision produit en 3 niveaux et ordre de construction
+docs/preuves/          résultats des tests de l'étape 2
 docs/captures/         captures iPhone de chaque écran (dernière version : etape-1.13)
 ```
 
-Stack : Next.js 16, TypeScript, Tailwind CSS 4, next-intl.
+Stack : Next.js 16, TypeScript, Tailwind CSS 4, next-intl, Supabase (Postgres, Storage, Edge Functions, pg_cron), sharp.

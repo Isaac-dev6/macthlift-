@@ -85,7 +85,14 @@
     "privacy": "Privé. Tes photos sont supprimées après 7 jours. Jamais partagées, jamais revendues.",
     "tag": "Tes photos",
     "tip": "Les captures d'écran de ton profil marchent aussi.",
-    "tipLabel": "Conseil"
+    "tipLabel": "Conseil",
+    "storedNote": "Tes photos sont envoyées dans un espace privé en Europe, nettoyées (position GPS et métadonnées retirées) et supprimées après 7 jours. Le résultat reste fictif à cette étape.",
+    "needPhoto": "Ajoute au moins une photo pour lancer l'analyse.",
+    "sending": "Envoi en cours…",
+    "errorTooBig": "Une photo est trop lourde (15 Mo maximum).",
+    "errorTooMany": "9 photos maximum.",
+    "errorUnsupported": "Un fichier n'est pas une image lisible. Essaie en JPEG ou PNG.",
+    "errorServer": "L'envoi n'a pas marché. Vérifie ta connexion et réessaie."
   },
   "analyzing": {
     "eyebrow": "Analyse en cours",
@@ -112,7 +119,8 @@
     "pillarsLabel": "Tes 3 piliers",
     "pillarsHint": "Ton point le plus faible : {k}",
     "statShots": "Photos",
-    "statErrors": "Erreurs"
+    "statErrors": "Erreurs",
+    "linkNote": "Garde le lien de cette page : c'est la seule façon de retrouver ton résultat. Il ne marche plus après 90 jours."
   },
   "unlock": {
     "title": "Débloque ton diagnostic.",
@@ -175,7 +183,11 @@
   "deleteData": {
     "photos": "Supprimer mes photos maintenant",
     "all": "Supprimer toute mon analyse",
-    "demoDone": "Démo : rien n'a été stocké, il n'y a rien à supprimer."
+    "demoDone": "Démo : rien n'a été stocké, il n'y a rien à supprimer.",
+    "donePhotos": "Tes photos sont supprimées.",
+    "doneAll": "Ton analyse est supprimée. Ce lien ne marche plus.",
+    "error": "La suppression n'a pas marché. Réessaie dans un instant.",
+    "confirmAll": "Supprimer toute ton analyse ? Photos, réponses et résultat seront effacés tout de suite, et ce lien ne marchera plus."
   },
   "privacy": {
     "title": "Confidentialité",
@@ -189,7 +201,7 @@
     "deleteTitle": "Supprimer tout, tout de suite",
     "deleteText": "Sur ton diagnostic, deux boutons : « Supprimer mes photos maintenant » et « Supprimer toute mon analyse ». La suppression est immédiate.",
     "whereTitle": "Où sont tes données",
-    "whereText": "Sur des serveurs situés dans l'Union européenne, dans un espace privé. Les métadonnées de tes photos (dont la position GPS) sont retirées avant l'envoi.",
+    "whereText": "Sur des serveurs situés dans l'Union européenne, dans un espace privé. Les métadonnées de tes photos (dont la position GPS) sont retirées avant leur stockage.",
     "heading": "Tes données.",
     "heading2": "Nos engagements."
   },

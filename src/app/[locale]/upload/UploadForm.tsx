@@ -1,17 +1,39 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { BottomAction, Label, Note } from "@/components/ui";
 import { productConfig } from "@/config/product";
+import { ANSWERS_KEY } from "@/config/questions";
 import { useRouter } from "@/i18n/navigation";
 
-type Preview = { id: string; url: string };
+type Preview = { id: string; url: string; file: File };
+type UploadError =
+  | "needPhoto"
+  | "errorTooBig"
+  | "errorTooMany"
+  | "errorUnsupported"
+  | "errorServer";
 
-export function UploadForm() {
+const ERRORS: Record<string, UploadError> = {
+  noPhotos: "needPhoto",
+  tooBig: "errorTooBig",
+  tooMany: "errorTooMany",
+  unsupported: "errorUnsupported",
+};
+
+/**
+ * Photo picker and consent. With storage on (stored=true), the photos, the answers and the
+ * consent are sent to the server, which cleans and stores them and returns the secret link.
+ * Without storage (demo), nothing leaves the phone.
+ */
+export function UploadForm({ stored }: { stored: boolean }) {
   const t = useTranslations("upload");
+  const locale = useLocale();
   const router = useRouter();
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<UploadError | null>(null);
   const max = productConfig.upload.maxImages;
   const [previews, setPreviews] = useState<Preview[]>([]);
   const [consent, setConsent] = useState(false);
@@ -26,13 +48,18 @@ export function UploadForm() {
   function addFiles(files: FileList | null) {
     if (!files) return;
     const room = max - previews.length;
-    // Local previews only for now. Nothing leaves the phone.
+    setError(null);
+    // Local previews; the files are only sent when the analysis starts.
     const next = Array.from(files)
       .slice(0, room)
       .map((file) => {
         const url = URL.createObjectURL(file);
         urls.current.push(url);
-        return { id: `${file.name}-${file.lastModified}-${Math.random()}`, url };
+        return {
+          id: `${file.name}-${file.lastModified}-${Math.random()}`,
+          url,
+          file,
+        };
       });
     setPreviews((prev) => [...prev, ...next]);
   }
@@ -46,6 +73,46 @@ export function UploadForm() {
   }
 
   const full = previews.length >= max;
+
+  async function submit() {
+    if (!stored) return router.push("/analyzing");
+    if (previews.length === 0) return setError("needPhoto");
+    setSending(true);
+    setError(null);
+    const form = new FormData();
+    form.set("locale", locale);
+    form.set("consent", consent ? "yes" : "no");
+    let answers = "{}";
+    try {
+      answers = sessionStorage.getItem(ANSWERS_KEY) ?? "{}";
+    } catch {
+      // No session storage: send without answers.
+    }
+    form.set("answers", answers);
+    previews.forEach((p) => form.append("photos", p.file, p.file.name));
+    try {
+      const res = await fetch("/api/analyses", { method: "POST", body: form });
+      const body = (await res.json().catch(() => ({}))) as {
+        secret?: string;
+        error?: string;
+      };
+      if (!res.ok || !body.secret) {
+        setError(ERRORS[body.error ?? ""] ?? "errorServer");
+        setSending(false);
+        return;
+      }
+      try {
+        sessionStorage.removeItem(ANSWERS_KEY);
+      } catch {
+        // Nothing to clean.
+      }
+      // The secret goes in the path, never in a query parameter.
+      router.replace(`/r/${body.secret}/analyzing`);
+    } catch {
+      setError("errorServer");
+      setSending(false);
+    }
+  }
 
   return (
     <>
@@ -74,7 +141,7 @@ export function UploadForm() {
         </label>
 
         <div>
-          <Label as="p" className="mb-2.5" >
+          <Label as="p" className="mb-2.5">
             <span aria-live="polite" data-count>
               {t("count", { count: previews.length, max })}
             </span>
@@ -82,10 +149,19 @@ export function UploadForm() {
           {previews.length > 0 ? (
             <ul className="preview-grid grid grid-cols-3 gap-2">
               {previews.map((preview, i) => (
-                <li key={preview.id} className="relative aspect-square overflow-hidden rounded-2xl bg-surface-2">
+                <li
+                  key={preview.id}
+                  className="relative aspect-square overflow-hidden rounded-2xl bg-surface-2"
+                >
                   {/* eslint-disable-next-line @next/next/no-img-element -- local blob preview, nothing to optimise */}
-                  <img src={preview.url} alt="" className="size-full object-cover" />
-                  <span className="ml-pill absolute bottom-1.5 left-1.5 !bg-ink/80">{i + 1}</span>
+                  <img
+                    src={preview.url}
+                    alt=""
+                    className="size-full object-cover"
+                  />
+                  <span className="ml-pill absolute bottom-1.5 left-1.5 !bg-ink/80">
+                    {i + 1}
+                  </span>
                   <button
                     type="button"
                     onClick={() => remove(preview.id)}
@@ -111,22 +187,56 @@ export function UploadForm() {
         </div>
 
         <label className="ml-card flex min-h-14 cursor-pointer items-start gap-3.5 p-4 text-[0.9375rem] leading-snug">
-          <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="ml-check" />
+          <input
+            type="checkbox"
+            checked={consent}
+            onChange={(e) => setConsent(e.target.checked)}
+            className="ml-check"
+          />
           <span>{t("consent")}</span>
         </label>
 
         <div className="space-y-2.5">
           <Note icon="shield">{t("privacy")}</Note>
-          {productConfig.demoMode ? <Note icon="phone">{t("demoNote")}</Note> : null}
+          {stored ? (
+            <Note icon="phone">{t("storedNote")}</Note>
+          ) : productConfig.demoMode ? (
+            <Note icon="phone">{t("demoNote")}</Note>
+          ) : null}
         </div>
       </div>
 
       <BottomAction>
-        <button type="button" disabled={!consent} onClick={() => router.push("/analyzing")} className="ml-cta">
-          <span data-label>{previews.length > 0 ? t("submit") : t("submitDemo")}</span>
-          <Icon name="arrowRight" className="size-5" strokeWidth={2.25} />
+        <button
+          type="button"
+          disabled={!consent || sending}
+          onClick={submit}
+          className="ml-cta"
+          aria-busy={sending}
+        >
+          <span data-label>
+            {sending
+              ? t("sending")
+              : previews.length > 0 || stored
+                ? t("submit")
+                : t("submitDemo")}
+          </span>
+          {sending ? null : (
+            <Icon name="arrowRight" className="size-5" strokeWidth={2.25} />
+          )}
         </button>
-        {!consent ? <p className="mt-2 text-center text-[0.8125rem] text-muted">{t("consentRequired")}</p> : null}
+        {error ? (
+          <p
+            role="alert"
+            className="mt-2 text-center text-[0.8125rem] text-bad"
+          >
+            {t(error)}
+          </p>
+        ) : !consent ? (
+          <p className="mt-2 text-center text-[0.8125rem] text-muted">
+            {t("consentRequired")}
+          </p>
+        ) : null}
       </BottomAction>
     </>
   );

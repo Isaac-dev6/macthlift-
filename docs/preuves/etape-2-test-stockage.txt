@@ -1,0 +1,43 @@
+
+> matchlift@0.1.0 test:storage
+> node scripts/test-storage.mjs
+
+✔ test photo has EXIF with GPS before upload (3000×2000)
+✔ result reached through the secret link in the path (/fr/r/<secret>)
+✔ free result shows the score and the 2 errors
+✔ user's first photo shown through a signed URL
+✔ no paid content in the page (bios, openers)
+✔ language switch keeps the secret link
+✔ analysis stored, secret stored only as a hash
+✔ questionnaire answers stored with it ({"age":"age.a25","app":"app.hinge","goal":"goal.open","matches":"matches.m1"})
+✔ consent time recorded
+✔ results to be deleted after 90 days
+✔ 2 images stored
+✔ images to be deleted after 7 days
+✔ photo 1: 1600 px max (1600×1067)
+✔ photo 1: no EXIF, no GPS
+✔ photo 2: 1600 px max (1600×1067)
+✔ photo 2: no EXIF, no GPS
+✔ counted: visit (+1)
+✔ counted: analysis started
+✔ counted: upload completed
+✔ counted: free result viewed (fr + en)
+✔ counted: unlock clicked
+✔ events hold totals only
+✔ public key cannot read analyses (42501)
+✔ public key cannot read images (42501)
+✔ public key cannot read payments (42501)
+✔ public key cannot read events (42501)
+✔ public key cannot write (42501)
+✔ public key cannot download a photo
+✔ no public URL for photos
+✔ signed URL serves the photo
+✔ unknown secret shows « Page introuvable »
+✔ upload refused without the 18+ consent
+✔ « Supprimer mes photos » deletes rows and files
+✔ « Supprimer toute mon analyse » deletes the analysis
+✔ the link no longer works
+✔ no browser errors
+Screenshot of the result: (temporary file, not kept)
+
+All checks passed.

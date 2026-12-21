@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Photo } from "@/components/Photo";
+import { TrackStep } from "@/components/TrackStep";
 import { BottomAction, CtaLink, Label, Note, Screen } from "@/components/ui";
 import { resolveLocale } from "@/i18n/locale-param";
 
@@ -12,6 +13,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <Screen className="ml-grain">
+      <TrackStep step="visit" />
       {/* One strong visual: a profile that matches (made-up example). */}
       <figure className="relative -mx-5 -mt-2 overflow-hidden rounded-b-[24px]" aria-label={t("heroAlt")}>
         <Photo scene="portrait" hero priority className="aspect-[5/4] w-full" />

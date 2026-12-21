@@ -208,10 +208,14 @@ export function ProgressBar({
 /** Photo thumbnail for list rows: 48px round by default, or a 56px rounded square. */
 export function Thumb({
   scene,
+  src,
   square = false,
   className = "",
 }: {
-  scene: PhotoScene;
+  /** Example photo (demo). */
+  scene?: PhotoScene;
+  /** The user's own photo, through a short-lived signed URL. */
+  src?: string;
   square?: boolean;
   className?: string;
 }) {
@@ -219,7 +223,17 @@ export function Thumb({
     <span
       className={`block shrink-0 overflow-hidden ring-1 ring-white/10 ${square ? "size-14 rounded-2xl" : "size-12 rounded-full"} ${className}`}
     >
-      <Photo scene={scene} className="size-full" />
+      {src ? (
+        // eslint-disable-next-line @next/next/no-img-element -- signed URL valid a few minutes: nothing to optimise or cache
+        <img
+          src={src}
+          alt=""
+          referrerPolicy="no-referrer"
+          className="size-full object-cover"
+        />
+      ) : scene ? (
+        <Photo scene={scene} className="size-full" />
+      ) : null}
     </span>
   );
 }
@@ -463,7 +477,13 @@ export function RichText({ text }: { text: string }) {
 }
 
 /** MatchLift's coach mark: a small glowing blue-violet orb with a double chevron pointing up ("lift"). */
-export function CoachMark({ big = false, className = "" }: { big?: boolean; className?: string }) {
+export function CoachMark({
+  big = false,
+  className = "",
+}: {
+  big?: boolean;
+  className?: string;
+}) {
   return (
     <span
       aria-hidden
@@ -473,7 +493,11 @@ export function CoachMark({ big = false, className = "" }: { big?: boolean; clas
           : "size-7 shadow-[0_0_12px_rgb(105_71_206/0.55)]"
       } ${className}`}
     >
-      <Icon name="chevrons" className={`-rotate-90 ${big ? "size-6" : "size-3.5"}`} strokeWidth={2.75} />
+      <Icon
+        name="chevrons"
+        className={`-rotate-90 ${big ? "size-6" : "size-3.5"}`}
+        strokeWidth={2.75}
+      />
     </span>
   );
 }

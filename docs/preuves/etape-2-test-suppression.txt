@@ -1,0 +1,21 @@
+
+> matchlift@0.1.0 test:purge
+> node scripts/test-purge.mjs
+
+Today: 2026-12-21T07:38:08.745Z
+Schedule: matchlift-purge-expired | 17 * * * * | select public.request_purge()
+Test data (dates forced into the past):
+  A: created 2026-12-13, photo deleted after 2026-12-20, result after 2027-03-13
+  B: created 2026-09-21, photo deleted after 2026-09-28, result after 2026-12-20
+  C: created 2026-12-21, photo deleted after 2026-12-28, result after 2027-03-21
+✔ before: B has its analysis, photo file and payment
+✔ purge function answered (200 {"imagesDeleted":2,"analysesDeleted":1})
+✔ A (8 days): photo file deleted
+✔ A (8 days): image row deleted
+✔ A (8 days): result kept, marked photos deleted
+✔ B (91 days): analysis deleted
+✔ B (91 days): photo file and row deleted
+✔ B (91 days): payment deleted with it
+✔ C (today): untouched
+
+All checks passed.
